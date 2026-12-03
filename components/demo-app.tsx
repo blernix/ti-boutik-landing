@@ -7,6 +7,7 @@
  * (Storefront + WhatsAppSim) ; les deux autres passent par DemandeSim.
  */
 
+import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Scissors, Sailboat, UtensilsCrossed } from "lucide-react";
@@ -128,6 +129,12 @@ export default function DemoApp() {
                 </button>
               ))}
             </div>
+            <Link
+              href="/modeles"
+              className="ml-auto shrink-0 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200 transition hover:bg-emerald-50"
+            >
+              Voir les 11 modèles →
+            </Link>
           </div>
         </div>
       )}

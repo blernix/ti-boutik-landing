@@ -21,7 +21,10 @@ const MAQUETTES = [
   { id: "woule", nom: "Woulé", fichier: "rdv-04-woule" },
 ];
 
-export default function GalerieRdv() {
+/* `integre` : la galerie est posée dans la page des modèles, sous les
+   habillages du comptoir. Elle ne remet alors ni en-tête, ni page entière,
+   ni barre collée en bas de l'écran. */
+export default function GalerieRdv({ integre = false }: { integre?: boolean } = {}) {
   const [actif, setActif] = useState(MAQUETTES[0].id);
   const choix = MAQUETTES.find((m) => m.id === actif) ?? MAQUETTES[0];
 
@@ -43,17 +46,23 @@ export default function GalerieRdv() {
   };
 
   return (
-    <div className="min-h-screen bg-cream pb-24">
-      <SiteHeader />
+    <div className={integre ? "" : "min-h-screen bg-cream pb-24"}>
+      {!integre && <SiteHeader />}
 
-      <div className="mx-auto max-w-6xl px-4 pb-4 pt-6">
-        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-          Quatre habillages, une page de réservation
-        </h1>
+      <div className={`mx-auto max-w-6xl px-4 pb-4 ${integre ? "pt-0" : "pt-6"}`}>
+        <h2
+          className={
+            integre
+              ? "text-2xl font-extrabold tracking-tight"
+              : "text-2xl font-extrabold tracking-tight sm:text-3xl"
+          }
+        >
+          Rendez-vous — prestations
+        </h2>
         <p className="mt-2 max-w-2xl text-sm text-zinc-600">
           Mêmes prestations, mêmes créneaux : seule l&apos;allure change. Prenez
-          la maquette en grand ci-dessous ; les pastilles en bas changent
-          d&apos;habillage.
+          la maquette en grand ci-dessous ; les pastilles sous l&apos;aperçu
+          changent d&apos;habillage.
         </p>
 
         <div className="mt-5 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/10">
@@ -81,25 +90,33 @@ export default function GalerieRdv() {
           />
         </div>
 
-        <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row">
-          <a
-            href="https://app.ti-boutik.fr/inscription?modele=rdv"
-            className="rounded-2xl bg-emerald-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800"
-          >
-            Créer ma boutique
-          </a>
-          <Link
-            href="/"
-            className="rounded-2xl bg-white px-5 py-3 text-sm font-bold text-emerald-800 ring-1 ring-emerald-200 transition hover:bg-emerald-50"
-          >
-            Retour à l&apos;accueil
-          </Link>
-        </div>
+        {!integre && (
+          <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row">
+            <a
+              href="https://app.ti-boutik.fr/inscription?modele=rdv"
+              className="rounded-2xl bg-emerald-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800"
+            >
+              Créer ma boutique
+            </a>
+            <Link
+              href="/"
+              className="rounded-2xl bg-white px-5 py-3 text-sm font-bold text-emerald-800 ring-1 ring-emerald-200 transition hover:bg-emerald-50"
+            >
+              Retour à l&apos;accueil
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* La barre de choix, comme dans l'application : une pastille par
           habillage, celle en cours en blanc. */}
-      <div className="fixed inset-x-0 bottom-0 z-50 flex items-center gap-3 overflow-x-auto border-t border-white/15 bg-[#0b0b0c] px-3 py-2 sm:justify-center">
+      <div
+        className={
+          integre
+            ? "mt-4 flex items-center gap-3 overflow-x-auto rounded-2xl bg-[#0b0b0c] px-3 py-2"
+            : "fixed inset-x-0 bottom-0 z-50 flex items-center gap-3 overflow-x-auto border-t border-white/15 bg-[#0b0b0c] px-3 py-2 sm:justify-center"
+        }
+      >
         <span className="shrink-0 text-[10px] font-extrabold uppercase tracking-[.14em] text-zinc-400">
           Habillage
         </span>

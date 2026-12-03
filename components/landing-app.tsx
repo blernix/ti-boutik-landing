@@ -707,7 +707,7 @@ export default function LandingApp() {
             </p>
             <p className="mt-2 text-center text-[13px] text-zinc-500">
               Sept habillages au choix, interchangeables à tout moment.{" "}
-              <Link href="/habillages" className="underline underline-offset-4">
+              <Link href="/modeles" className="underline underline-offset-4">
                 Les voir
               </Link>
             </p>
@@ -801,8 +801,8 @@ function Footer() {
           <Link href="/fonctions" className="hover:text-zinc-800">
             Fonctions
           </Link>
-          <Link href="/habillages" className="hover:text-zinc-800">
-            Habillages
+          <Link href="/modeles" className="hover:text-zinc-800">
+            Modèles
           </Link>
           <Link href="/mentions-legales" className="hover:text-zinc-800">
             Mentions légales

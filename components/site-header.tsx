@@ -66,7 +66,7 @@ export default function SiteHeader() {
     { href: "/fonctions", texte: "Fonctionnalités" },
     { href: "/demo", texte: "La démo" },
     { href: ancre("#tarif"), texte: "Prix" },
-    { href: "/habillages", texte: "Habillages" },
+    { href: "/modeles", texte: "Modèles" },
     { href: ancre("#faq"), texte: "Questions fréquentes" },
   ];
 
