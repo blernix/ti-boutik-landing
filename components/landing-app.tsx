@@ -1019,7 +1019,7 @@ function MobileBar() {
       <div className="flex items-center gap-2">
         <Link
           href="/demo"
-          className="sautille flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[13.5px] font-bold text-emerald-800 ring-1 ring-emerald-300"
+          className="sautille flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#f0c24a] px-3 py-2.5 text-[13.5px] font-extrabold text-[#241a0c] shadow-[0_1px_0_rgba(0,0,0,.12)]"
         >
           <Play className="h-4 w-4" />
           Voir la démo
