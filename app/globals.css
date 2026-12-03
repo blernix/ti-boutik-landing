@@ -80,3 +80,38 @@ body {
 .typing-dot {
   animation: typing-bounce 1.2s infinite ease-in-out;
 }
+
+/* Le bouton démo de la barre mobile : une petite secousse toutes les 4 s.
+   Trois pixels et un degré — assez pour être vu du coin de l'œil, assez peu
+   pour ne pas faire enseigne clignotante. */
+@keyframes sautille {
+  0%,
+  86%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  90% {
+    transform: translateY(-3px) rotate(-1.2deg);
+  }
+  93% {
+    transform: translateY(1px) rotate(0.8deg);
+  }
+  96% {
+    transform: translateY(-2px) rotate(-0.4deg);
+  }
+}
+
+.sautille {
+  animation: sautille 4.2s ease-in-out infinite;
+}
+
+.sautille:hover,
+.sautille:focus-visible {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sautille {
+    animation: none;
+  }
+}

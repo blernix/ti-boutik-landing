@@ -888,7 +888,7 @@ function Header() {
             className="relative flex h-10 w-10 items-center justify-center rounded-xl text-white ring-1 ring-white/20 transition hover:bg-white/10 lg:hidden"
           >
             <span
-              className={`absolute h-0.5 w-5 rounded-full bg-white transition-all duration-300 ease-out ${
+              className={`absolute h-0.5 w-5 rounded-full bg-white transition-all duration-[400ms] ease-out ${
                 ouvert ? "rotate-45" : "-translate-y-[5px]"
               }`}
             />
@@ -898,7 +898,7 @@ function Header() {
               }`}
             />
             <span
-              className={`absolute h-0.5 w-5 rounded-full bg-white transition-all duration-300 ease-out ${
+              className={`absolute h-0.5 w-5 rounded-full bg-white transition-all duration-[400ms] ease-out ${
                 ouvert ? "-rotate-45" : "translate-y-[5px]"
               }`}
             />
@@ -908,11 +908,15 @@ function Header() {
 
       <div
         id="menu-mobile"
-        className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
+        className={`overflow-hidden transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
           ouvert ? "max-h-[70vh] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <nav className="mx-auto flex max-w-6xl flex-col px-4 pb-4">
+        <nav
+          className={`mx-auto flex max-w-6xl flex-col px-4 pb-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            ouvert ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0"
+          }`}
+        >
           {liens.map((l) =>
             l.href.startsWith("#") ? (
               <a
@@ -988,7 +992,7 @@ function MobileBar() {
       <div className="flex items-center gap-2">
         <Link
           href="/demo"
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[13.5px] font-bold text-emerald-800 ring-1 ring-emerald-300"
+          className="sautille flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[13.5px] font-bold text-emerald-800 ring-1 ring-emerald-300"
         >
           <Play className="h-4 w-4" />
           Voir la démo
