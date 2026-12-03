@@ -80,10 +80,10 @@ const FAMILLES: Famille[] = [
     promesse: "Restaurant, snack, traiteur, épicerie.",
     compte: "Trois ventes à 15 € couvrent le mois.",
     detail: [
-      "Un panier avec les options : taille, suppléments, « sans piment ».",
-      "Le stock compte : à zéro, l'article sort de la vitrine tout seul.",
-      "Le client choisit son créneau de retrait, vous recevez la commande écrite.",
-      "Vous encaissez au retrait. La carte est une option, sur votre compte Stripe. Acompte possible.",
+      "Chaque ligne a ses options — taille, supplément, précision du client — et le prix suit.",
+      "Ce qui n'est plus disponible sort de la vitrine tout seul.",
+      "Le client choisit son créneau, vous recevez la demande écrite.",
+      "Vous encaissez sur place. La carte est une option, sur votre compte Stripe. Acompte possible.",
     ],
     lien: { href: "/demo", libelle: "Voir une boutique de comptoir" },
     onglets: ["Commandes", "Ma boutique", "Paiements"],
@@ -94,11 +94,11 @@ const FAMILLES: Famille[] = [
         sousTitre:
           "Carte, prix, options, stock : tout se règle depuis votre téléphone, en 10 minutes.",
       },
-      accroche: "La commande arrive écrite sur WhatsApp, avec le créneau et la référence.",
+      accroche: "La demande arrive écrite sur WhatsApp, avec le créneau et la référence.",
       demo: {
         texte:
-          "Il ouvre votre boutique, voit la carte et les prix, remplit son panier et choisit son heure de retrait. La validation ouvre WhatsApp avec le récapitulatif déjà écrit.",
-        nom: "Chez Léa · Resto créole · Le Gosier",
+          "Il ouvre votre boutique, voit vos prix et ce qui est disponible, choisit, et valide. La validation ouvre WhatsApp avec le récapitulatif déjà écrit — vous n'avez plus rien à recopier.",
+        nom: "Chez Léa · Le Gosier",
         sous: "Ouvert · jusqu'à 14 h",
         lignes: [
           ["Poulet boucané", "12,00 €"],
@@ -111,8 +111,8 @@ const FAMILLES: Famille[] = [
       },
       pilotage: {
         phrases: [
-          "Vous confirmez d'un clic, le client reçoit son e-mail. Une commande entièrement payée ne se reconfirme pas — l'écran vous le dit au lieu de vous laisser cliquer.",
-          "Un prix change, un plat part : trente secondes, sans passer par moi. À zéro, l'article sort de la vitrine tout seul.",
+          "Vous confirmez d'un clic, le client reçoit son e-mail. Une demande entièrement payée ne se reconfirme pas — l'écran vous le dit au lieu de vous laisser cliquer.",
+          "Un prix change, une offre s'arrête : trente secondes, sans passer par moi. À zéro, elle sort de la vitrine toute seule.",
           "Vous voyez ce qui est encaissé et ce qui reste à régler. Pour annuler, vous remboursez l'acompte, le solde, ou les deux : si le client a payé d'avance, vous pouvez garder l'acompte.",
         ],
         carte1: {
@@ -124,7 +124,7 @@ const FAMILLES: Famille[] = [
           bouton: "Confirmer la commande",
         },
         carte2: {
-          titre: "Ma carte",
+          titre: "Mes prix",
           lignes: [
             ["Poulet boucané", "12,00 €"],
             ["Accras de morue", "5,00 €"],
@@ -141,9 +141,9 @@ const FAMILLES: Famille[] = [
         },
       },
       avantApres: [
-        ["« C'est combien le poulet ? » — vous répondez six fois par jour", "Il voit votre carte, vos prix, vos options"],
-        ["Vous recopiez la commande, vous oubliez la sauce", "Le récapitulatif arrive écrit, avec la référence"],
-        ["Vous cherchez le message dans quarante conversations", "Chaque commande a sa référence"],
+        ["« C'est combien ? » — vous répondez dix fois par jour", "Vos prix sont affichés, à jour, sur son téléphone"],
+        ["Vous recopiez la demande à la main, vous oubliez une option", "Le récapitulatif arrive écrit, avec la référence"],
+        ["Vous cherchez la demande dans quarante conversations", "Chaque demande a sa référence"],
         ["Un client qui ne vous connaît pas ne vous trouve pas", "Votre boutique s'affiche sur son téléphone"],
       ],
     },
@@ -307,7 +307,7 @@ const INCLUS = [
   "Carte, prestations ou biens, photos illimitées",
   "Stock, options, créneaux, horaires",
   "Demande écrite sur WhatsApp, avec référence",
-  "Encaissement au retrait, carte en option",
+  "Encaissement sur place, carte en option",
   "Page prête pour Google : horaires, adresse, menu",
 ];
 
@@ -323,9 +323,9 @@ const OBJECTIONS = [
       "Rien à installer, rien à mettre à jour : tout se fait depuis votre téléphone, et chaque écran dit quoi faire. Si vous bloquez, écrivez-moi sur WhatsApp — je réponds moi-même.",
   },
   {
-    titre: "« Mes clients commandent déjà sur WhatsApp. »",
+    titre: "« Mes clients m'écrivent déjà sur WhatsApp. »",
     texte:
-      "C'est le principe : rien ne change pour eux. Vous recevez un panier au lieu d'un message à recopier.",
+      "C'est le principe : rien ne change pour eux. Vous recevez une demande écrite au lieu d'un message à recopier.",
   },
   {
     titre: "« Et si j'arrête ? »",
@@ -345,11 +345,11 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Et le paiement par carte, comment ça marche ?",
-    a: "C'est une option, pas une obligation : par défaut, vous encaissez au retrait. Si vous voulez accepter la carte, vous créez un compte Stripe gratuit et vous le reliez depuis votre page Paiements — cinq minutes, une seule fois. Carte, Apple Pay, Google Pay. L'argent va directement sur votre compte : il ne passe jamais par Ti-Boutik.",
+    a: "C'est une option, pas une obligation : par défaut, vous encaissez sur place. Si vous voulez accepter la carte, vous créez un compte Stripe gratuit et vous le reliez depuis votre page Paiements — cinq minutes, une seule fois. Carte, Apple Pay, Google Pay. L'argent va directement sur votre compte : il ne passe jamais par Ti-Boutik.",
   },
   {
     q: "Combien de temps pour être en ligne ?",
-    a: "Une dizaine de minutes pour votre nom, votre carte et vos prix. Relier la carte bancaire prend quelques minutes de plus, et c'est facultatif. Vous ne payez qu'au moment de publier.",
+    a: "Une dizaine de minutes pour votre nom, vos prix et vos photos. Relier la carte bancaire prend quelques minutes de plus, et c'est facultatif. Vous ne payez qu'au moment de publier.",
   },
   {
     q: "Mes clients doivent-ils créer un compte ?",
@@ -483,6 +483,11 @@ export default function LandingApp() {
               Votre boutique vue par un client
             </h2>
             <p className="mt-3 text-zinc-600">{c.demo.texte}</p>
+            <p className="mt-3 text-[13.5px] text-zinc-500">
+              L&apos;exemple ci-dessous est une boutique de comptoir. Un salon ou
+              un loueur voient la même chose — leurs prestations, leurs dates, à
+              la place des plats.
+            </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/demo"
@@ -561,10 +566,11 @@ export default function LandingApp() {
             </h2>
             <p className="mt-3 max-w-2xl text-zinc-600">
               La vitrine, c&apos;est ce que le client voit. Le reste, c&apos;est
-              vous. Depuis votre téléphone, entre deux services.
+              vous. Depuis votre téléphone, entre deux clients.
             </p>
             <p className="mt-2 text-[11.5px] uppercase tracking-wide text-zinc-400">
-              Aperçus de l&apos;espace commerçant.
+              Aperçus de l&apos;espace commerçant — exemple d&apos;une boutique
+              de comptoir.
             </p>
           </FadeIn>
 
