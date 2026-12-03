@@ -161,7 +161,7 @@ const FAMILLES: Famille[] = [
       "Le rendez-vous arrive écrit sur votre WhatsApp, avec la référence.",
       "Un QR code à coller au salon, ou le lien dans votre bio.",
     ],
-    lien: { href: "/rendez-vous", libelle: "Voir la version rendez-vous" },
+    lien: { href: "/demo", libelle: "Voir la démo rendez-vous" },
     onglets: ["Rendez-vous", "Ma boutique", "Paiements"],
     contenu: {
       hero: {

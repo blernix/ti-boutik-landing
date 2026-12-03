@@ -89,10 +89,10 @@ export default function GalerieRdv() {
             Créer ma boutique
           </a>
           <Link
-            href="/rendez-vous"
+            href="/"
             className="rounded-2xl bg-white px-5 py-3 text-sm font-bold text-emerald-800 ring-1 ring-emerald-200 transition hover:bg-emerald-50"
           >
-            Revoir la page rendez-vous
+            Retour à l&apos;accueil
           </Link>
         </div>
       </div>
