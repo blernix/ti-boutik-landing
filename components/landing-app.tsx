@@ -358,8 +358,9 @@ const FAQ: { q: string; a: string }[] = [
 ];
 
 export default function LandingApp() {
-  const [famille, setFamille] = useState<Famille["cle"]>("commerce");
-  const active = FAMILLES.find((f) => f.cle === famille) ?? FAMILLES[0];
+  // Une seule famille affichée : la page parle de l'app en général, le choix
+  // du métier se fera dans la démo, pas dans le premier écran.
+  const active = FAMILLES[0];
   const c = active.contenu;
 
   return (
@@ -372,7 +373,7 @@ export default function LandingApp() {
              de quelqu'un d'autre. */}
       <section
         id="metier"
-        className="relative overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 px-4 pb-12 pt-9 text-white sm:pb-16 sm:pt-16"
+        className="relative flex min-h-[calc(100svh-120px)] flex-col justify-center overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 px-4 pb-10 pt-8 text-white sm:pb-16 sm:pt-16 lg:block lg:min-h-0"
       >
         <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-amber-400/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 -left-10 h-72 w-72 rounded-full bg-teal-300/15 blur-3xl" />
@@ -380,47 +381,9 @@ export default function LandingApp() {
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
           <div className="text-center lg:text-left">
             <FadeIn>
-              <h1 className="mx-auto max-w-xl text-[26px] font-extrabold leading-tight tracking-tight sm:text-4xl lg:mx-0 lg:text-[42px]">
-                <Accent texte={c.hero.titre} />
+              <h1 className="mx-auto max-w-xl text-[30px] font-extrabold leading-tight tracking-tight sm:text-4xl lg:mx-0 lg:text-[42px]">
+                <Accent texte="Votre boutique en ligne, reliée à votre **WhatsApp**." />
               </h1>
-            </FadeIn>
-
-            <FadeIn delay={0.05}>
-              {/* Un filtre, pas des onglets : trois boutons dont un seul est
-                  enfoncé (aria-pressed). Le patron ARIA « tab » exigerait des
-                  tabpanels et un roving tabindex — il n'y a qu'une page. */}
-              <div
-                role="group"
-                aria-label="Votre métier"
-                className="mx-auto mt-5 flex gap-1.5 rounded-2xl bg-white/10 p-1.5 ring-1 ring-white/15 sm:max-w-md lg:mx-0"
-              >
-                {FAMILLES.map((f) => {
-                  const choisi = f.cle === famille;
-                  return (
-                    <button
-                      key={f.cle}
-                      type="button"
-                      aria-pressed={choisi}
-                      aria-label={f.carte}
-                      onClick={() => setFamille(f.cle)}
-                      className={`flex flex-1 flex-col items-center justify-center rounded-xl px-1.5 py-2 transition ${
-                        choisi
-                          ? "bg-white text-emerald-900 shadow-sm"
-                          : "text-emerald-50/95 hover:bg-white/10 hover:text-white"
-                      }`}
-                    >
-                      <span className="text-[12.5px] font-extrabold sm:text-sm">{f.bouton}</span>
-                      <span
-                        className={`mt-0.5 text-[10px] font-semibold ${
-                          choisi ? "text-emerald-700" : "text-emerald-100/80"
-                        }`}
-                      >
-                        {f.qualificatif}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
             </FadeIn>
 
             <FadeIn delay={0.1}>
@@ -484,7 +447,7 @@ export default function LandingApp() {
         <div className="mx-auto max-w-4xl">
           <FadeIn>
             <h2 className="text-3xl font-extrabold tracking-tight">
-              Avant, ça passait par votre tête
+              Avec et sans Ti-Boutik
             </h2>
           </FadeIn>
           <div key={`${active.cle}-aa`} className="mt-8 overflow-hidden rounded-2xl ring-1 ring-black/5">
@@ -514,7 +477,7 @@ export default function LandingApp() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <FadeIn key={`${active.cle}-demo`}>
             <h2 className="text-3xl font-extrabold tracking-tight">
-              Regardez-la comme votre client la verra
+              Votre boutique vue par un client
             </h2>
             <p className="mt-3 text-zinc-600">{c.demo.texte}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -591,7 +554,7 @@ export default function LandingApp() {
         <div className="mx-auto max-w-6xl">
           <FadeIn>
             <h2 className="text-3xl font-extrabold tracking-tight">
-              Ce que vous pilotez tous les jours
+              Une interface claire pour gérer votre boutique
             </h2>
             <p className="mt-3 max-w-2xl text-zinc-600">
               La vitrine, c&apos;est ce que le client voit. Le reste, c&apos;est
