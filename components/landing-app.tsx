@@ -90,9 +90,9 @@ const FAMILLES: Famille[] = [
     contenu: {
       hero: {
         titre:
-          "Votre boutique en ligne, et la commande arrive **écrite** sur WhatsApp.",
+          "Votre boutique en ligne. Le client commande, vous recevez tout **écrit** sur WhatsApp.",
         sousTitre:
-          "Carte, prix, options, stock. Il commande, vous recevez la référence.",
+          "Carte, prix, options, stock : tout se règle depuis votre téléphone, en 10 minutes.",
       },
       accroche: "La commande arrive écrite sur WhatsApp, avec le créneau et la référence.",
       demo: {
