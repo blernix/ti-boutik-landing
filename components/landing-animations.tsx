@@ -97,7 +97,7 @@ export function HeroPhone() {
       <PhoneFrame heightClassName="h-[420px]">
         <StatusBar time="14:32" />
         <MiniChatHeader
-          title="O'Boucané · Resto"
+          title="Kaz à Manjé"
           status="En ligne"
           icon={<UtensilsCrossed className="h-4 w-4 text-white" />}
         />
@@ -107,14 +107,14 @@ export function HeroPhone() {
           </div>
           <AnimatePresence>
             <MiniBubble side="out" key="client">
-              🧾 2 plats à emporter :<br />
-              1× Poulet Boucané, 1× Jus local 🙏
+              Bonjour, voici ce que j&apos;ai choisi
+              <br />
+              sur votre boutique.
             </MiniBubble>
             {step === 1 && <TypingDots key="typing" />}
             {step >= 2 && (
               <MiniBubble side="in" key="merchant">
-                Bonjou ! Commande reçue ✅<br />
-                Prête dans 20 min 🌴
+                Merci, c&apos;est noté. À bientôt !
               </MiniBubble>
             )}
           </AnimatePresence>

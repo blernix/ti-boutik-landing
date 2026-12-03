@@ -503,11 +503,82 @@ export default function LandingApp() {
                 De bout en bout, depuis votre téléphone
               </h3>
               <p className="mt-2 text-[14px] leading-relaxed text-zinc-600">
-                L&apos;habillage, le paiement en ligne ou sur place,
+                Le modèle, le paiement en ligne ou sur place,
                 l&apos;acompte, les disponibilités, les e-mails automatiques :
                 chaque réglage se fait vous-même, sans passer par moi.
               </p>
             </FadeIn>
+          </div>
+
+          {/* Les trois mécaniques : la première question d'un commerçant est
+              « est-ce que c'est pour moi ? ». Trois lignes, trois métiers. */}
+          <div className="mt-10">
+            <p className="text-[11px] font-bold uppercase tracking-[.12em] text-emerald-800">
+              Trois façons de travailler, un seul outil
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-2xl bg-white p-4 ring-1 ring-black/5">
+                <h3 className="text-[15px] font-extrabold">Le comptoir</h3>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-600">
+                  Vous vendez des plats, des produits, des articles. Le client
+                  remplit son panier et choisit son créneau.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white p-4 ring-1 ring-black/5">
+                <h3 className="text-[15px] font-extrabold">Le carnet</h3>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-600">
+                  Vous recevez sur rendez-vous. Vos prestations, vos durées, des
+                  créneaux libres calculés seuls.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white p-4 ring-1 ring-black/5">
+                <h3 className="text-[15px] font-extrabold">Le planning</h3>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-600">
+                  Vous louez un bien, un gîte, un engin. Le client choisit ses
+                  dates, le prix se calcule, le planning se remplit.
+                </p>
+              </div>
+            </div>
+            <p className="mt-3 text-[13px] text-zinc-500">
+              Si vous vendez, recevez ou louez, l&apos;une des trois est la
+              vôtre.{" "}
+              <Link
+                href="/modeles"
+                className="font-semibold text-emerald-800 underline underline-offset-4"
+              >
+                Voir les 11 modèles
+              </Link>
+            </p>
+          </div>
+
+          {/* Ce qu'on demande au moment de créer : trois étapes, rien de plus.
+              On n'explique pas « comment s'inscrire » — c'est un formulaire. */}
+          <div className="mt-8 rounded-2xl bg-white p-5 ring-1 ring-black/5">
+            <p className="text-[11px] font-bold uppercase tracking-[.12em] text-emerald-800">
+              À la création
+            </p>
+            <ol className="mt-3 grid gap-4 sm:grid-cols-3">
+              <li className="text-[13.5px] leading-relaxed text-zinc-600">
+                <span className="block text-[15px] font-extrabold text-emerald-900">
+                  1. Votre nom
+                </span>
+                Vous choisissez votre adresse — votrenom.ti-boutik.fr.
+              </li>
+              <li className="text-[13.5px] leading-relaxed text-zinc-600">
+                <span className="block text-[15px] font-extrabold text-emerald-900">
+                  2. Vos réglages
+                </span>
+                Le modèle, vos prix, vos photos, vos horaires — et la carte
+                bancaire seulement si vous la voulez.
+              </li>
+              <li className="text-[13.5px] leading-relaxed text-zinc-600">
+                <span className="block text-[15px] font-extrabold text-emerald-900">
+                  3. La publication
+                </span>
+                Vous publiez quand vous êtes prêt. Les demandes arrivent sur
+                votre WhatsApp.
+              </li>
+            </ol>
           </div>
 
           <p className="mt-5 text-[13px] text-zinc-500">
@@ -832,7 +903,7 @@ export default function LandingApp() {
               </Link>
             </p>
             <p className="mt-2 text-center text-[13px] text-zinc-500">
-              Sept habillages au choix, interchangeables à tout moment.{" "}
+              Onze modèles au choix, interchangeables à tout moment.{" "}
               <Link href="/modeles" className="underline underline-offset-4">
                 Les voir
               </Link>

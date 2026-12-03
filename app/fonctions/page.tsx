@@ -78,7 +78,7 @@ const FAMILLES = [
 
 const COMMUN = [
   "Votre adresse votrenom.ti-boutik.fr, en HTTPS.",
-  "Sept habillages interchangeables, sans rien perdre.",
+  "Onze modèles interchangeables, sans rien perdre.",
   "Photos illimitées, bandeau, page d'accueil personnalisée.",
   "Commandes, rendez-vous ou réservations : une seule boîte, avec référence.",
   "Remboursement de l'acompte et du solde, séparément, quand la carte a servi.",
