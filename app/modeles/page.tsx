@@ -23,7 +23,7 @@ const RDV = [
 ];
 
 const COMPTOIR = [
-  { peau: "retro", nom: "Rétro", note: "le comptoir d'avant", img: "02-retro" },
+  { peau: "retro", nom: "Rétro", note: "l'enseigne d'avant", img: "02-retro" },
   { peau: "papier", nom: "Papier", note: "crème et terre cuite", img: "07-papier" },
   { peau: "nature", nom: "Bistrot nature", note: "sable et vert forêt", img: "05-organic" },
   { peau: "neon", nom: "Néon", note: "la nuit, les prix en gros", img: "01-neon" },
@@ -35,7 +35,7 @@ const COMPTOIR = [
 export const metadata: Metadata = {
   title: "Les modèles de boutique — ti-boutik",
   description:
-    "Onze modèles de boutique en ligne : sept pour le comptoir (plats, produits), quatre pour les rendez-vous (coiffeur, barbier, onglerie, soins). Interchangeables à tout moment.",
+    "Onze modèles de boutique en ligne : sept pour la commande (plats, produits), quatre pour les rendez-vous (coiffeur, barbier, onglerie, soins). Interchangeables à tout moment.",
   alternates: { canonical: "/modeles" },
 };
 
@@ -61,7 +61,7 @@ export default function Modeles() {
         {/* --- Comptoir : sept modèles, chacun une vraie boutique ouverte --- */}
         <section id="comptoir" className="mt-12 scroll-mt-24">
           <h2 className="text-2xl font-extrabold tracking-tight">
-            Comptoir — plats, produits
+            Commande — plats, produits
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600">
             La même maison — mêmes plats, mêmes prix — vue avec sept modèles.
@@ -135,7 +135,7 @@ export default function Modeles() {
 
         <div className="mt-14 rounded-2xl bg-white p-6 ring-1 ring-black/5">
           <p className="text-sm text-zinc-600">
-            La location (canoë, vélo, gîte, engin) a ses propres gabarits dans
+            La réservation (canoë, vélo, gîte, engin) a ses propres gabarits dans
             l&apos;application — les modèles arriveront ici quand ils seront
             prêts.
           </p>

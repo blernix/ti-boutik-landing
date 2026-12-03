@@ -12,14 +12,14 @@ import SiteHeader from "@/components/site-header";
 export const metadata: Metadata = {
   title: "Tout ce que Ti-Boutik sait faire — par métier",
   description:
-    "Les fonctions de Ti-Boutik, famille par famille : comptoir, rendez-vous, location. Panier, stock, créneaux, carnet, planning, acompte, paiement sur place ou par carte, commande écrite sur WhatsApp.",
+    "Les fonctions de Ti-Boutik, famille par famille : commande, rendez-vous, réservation. Panier, stock, créneaux, carnet, planning, acompte, paiement sur place ou par carte, commande écrite sur WhatsApp.",
   alternates: { canonical: "/fonctions" },
 };
 
 const FAMILLES = [
   {
     cle: "commerce",
-    titre: "Comptoir — plats, produits",
+    titre: "Commande — plats, produits",
     pour: "Restaurant, snack, traiteur, épicerie, pâtisserie, artisan qui vend un article.",
     fonctions: [
       "Panier avec quantités, options (taille, suppléments) et prix justes.",
@@ -57,7 +57,7 @@ const FAMILLES = [
   },
   {
     cle: "location",
-    titre: "Location — biens, séjours, interventions",
+    titre: "Réservation — biens, séjours, interventions",
     pour: "Canoë, vélo, engin, gîte, appartement, artisan qui se déplace.",
     fonctions: [
       "Biens avec plusieurs exemplaires : chacun son stock.",

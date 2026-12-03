@@ -85,7 +85,7 @@ const FAMILLES: Famille[] = [
       "Le client choisit son créneau, vous recevez la demande écrite.",
       "Vous encaissez sur place. La carte est une option, sur votre compte Stripe. Acompte possible.",
     ],
-    lien: { href: "/demo", libelle: "Voir une boutique de comptoir" },
+    lien: { href: "/demo", libelle: "Voir une boutique en ligne" },
     onglets: ["Commandes", "Ma boutique", "Paiements"],
     contenu: {
       hero: {
@@ -341,7 +341,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Est-ce que ça marche pour mon métier ?",
-    a: "Trois mécaniques existent : le comptoir (plats, produits), le rendez-vous (prestations, durées) et la location (dates, périodes). Si vous vendez, recevez ou louez, l'une des trois est la vôtre.",
+    a: "Trois mécaniques existent : la commande (plats, produits), le rendez-vous (prestations, durées) et la réservation (dates, périodes). Si vous vendez, recevez ou louez, l'une des trois est la vôtre.",
   },
   {
     q: "Et le paiement par carte, comment ça marche ?",
@@ -518,24 +518,24 @@ export default function LandingApp() {
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl bg-white p-4 ring-1 ring-black/5">
-                <h3 className="text-[15px] font-extrabold">Le comptoir</h3>
+                <h3 className="text-[15px] font-extrabold">Une commande</h3>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-600">
                   Vous vendez des plats, des produits, des articles. Le client
                   remplit son panier et choisit son créneau.
                 </p>
               </div>
               <div className="rounded-2xl bg-white p-4 ring-1 ring-black/5">
-                <h3 className="text-[15px] font-extrabold">Le carnet</h3>
+                <h3 className="text-[15px] font-extrabold">Un rendez-vous</h3>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-600">
                   Vous recevez sur rendez-vous. Vos prestations, vos durées, des
                   créneaux libres calculés seuls.
                 </p>
               </div>
               <div className="rounded-2xl bg-white p-4 ring-1 ring-black/5">
-                <h3 className="text-[15px] font-extrabold">Le planning</h3>
+                <h3 className="text-[15px] font-extrabold">Une réservation</h3>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-600">
                   Vous louez un bien, un gîte, un engin. Le client choisit ses
-                  dates, le prix se calcule, le planning se remplit.
+                  dates, le prix se calcule tout seul.
                 </p>
               </div>
             </div>
@@ -628,7 +628,7 @@ export default function LandingApp() {
             </h2>
             <p className="mt-3 text-zinc-600">{c.demo.texte}</p>
             <p className="mt-3 text-[13.5px] text-zinc-500">
-              L&apos;exemple ci-dessous est une boutique de comptoir. Un salon ou
+              L&apos;exemple ci-dessous est une boutique de quartier. Un salon ou
               un loueur voient la même chose — leurs prestations, leurs dates, à
               la place des plats.
             </p>
@@ -669,7 +669,7 @@ export default function LandingApp() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-[9.5px] font-black uppercase tracking-[.2em] text-[#1c5754]">
-                      Comptoir de quartier · Le Gosier
+                      Boutique de quartier · Le Gosier
                     </p>
                     <p className="mt-1.5 text-[27px] font-black uppercase leading-[.88] tracking-tight text-[#1b1512]">
                       Kaz à
@@ -761,7 +761,7 @@ export default function LandingApp() {
             </p>
             <p className="mt-2 text-[11.5px] uppercase tracking-wide text-zinc-400">
               Aperçus de l&apos;espace commerçant — exemple d&apos;une boutique
-              de comptoir.
+              de quartier.
             </p>
           </FadeIn>
 

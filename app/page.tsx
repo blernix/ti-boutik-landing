@@ -8,7 +8,7 @@ export const metadata: Metadata = {
       "Ti-Boutik — commandes, rendez-vous et locations pour les commerces des Antilles",
   },
   description:
-    "Comptoir, rendez-vous, location : votre boutique prend la forme de votre métier et les demandes arrivent déjà écrites sur WhatsApp. 0 € pour créer, 39 €/mois pour publier, 0 % de commission.",
+    "Commande, rendez-vous, réservation : votre boutique prend la forme de votre métier et les demandes arrivent déjà écrites sur WhatsApp. 0 € pour créer, 39 €/mois pour publier, 0 % de commission.",
   alternates: {
     canonical: "/",
   },
@@ -27,7 +27,7 @@ const jsonLd = {
   name: SITE_NAME,
   url: SITE_URL,
   description:
-    "Boutiques en ligne pour les commerces de Guadeloupe et des Antilles : ventes au comptoir, rendez-vous et locations, avec la demande écrite sur WhatsApp.",
+    "Boutiques en ligne pour les commerces de Guadeloupe et des Antilles : ventes, rendez-vous et réservations, avec la demande écrite sur WhatsApp.",
   areaServed: [
     "Guadeloupe",
     "Martinique",
