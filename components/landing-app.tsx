@@ -90,7 +90,7 @@ const FAMILLES: Famille[] = [
     contenu: {
       hero: {
         titre:
-          "Votre carte en ligne, et la commande arrive **écrite** sur WhatsApp.",
+          "Votre boutique en ligne, et la commande arrive **écrite** sur WhatsApp.",
         sousTitre:
           "Carte, prix, options, stock. Il commande, vous recevez la référence.",
       },
