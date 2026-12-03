@@ -638,11 +638,16 @@ export default function LandingApp() {
                 </p>
               </div>
             </div>
+            <p className="mt-4 max-w-sm text-center text-[12px] leading-relaxed text-zinc-500">
+              Aperçu non contractuel : cette carte est redessinée à la main.
+              Les vraies maquettes sont plus soignées, et se parcourent en
+              entier.
+            </p>
             <Link
               href="/modeles"
-              className="mt-4 text-[12.5px] font-semibold text-zinc-500 underline underline-offset-4 transition hover:text-emerald-800"
+              className="mt-2 text-[13px] font-bold text-emerald-800 underline underline-offset-4 transition hover:text-emerald-900"
             >
-              Un des 11 modèles — les voir
+              Voir les 11 vrais modèles →
             </Link>
           </FadeIn>
         </div>
