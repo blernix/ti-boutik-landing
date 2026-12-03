@@ -11,7 +11,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Tout ce que Ti-Boutik sait faire — par métier",
   description:
-    "Les fonctions de Ti-Boutik, famille par famille : comptoir, rendez-vous, location. Panier, stock, créneaux, carnet, planning, acompte, paiement par carte, commande écrite sur WhatsApp.",
+    "Les fonctions de Ti-Boutik, famille par famille : comptoir, rendez-vous, location. Panier, stock, créneaux, carnet, planning, acompte, paiement sur place ou par carte, commande écrite sur WhatsApp.",
   alternates: { canonical: "/fonctions" },
 };
 
@@ -147,6 +147,72 @@ export default function Fonctions() {
             </section>
           ))}
         </div>
+
+        {/* Le paiement : la question qui bloque un commerçant au moment de
+            s'abonner. Deux cartes côte à côte, la première par défaut. */}
+        <section className="mt-8 rounded-3xl bg-white p-6 ring-1 ring-black/5 sm:p-8">
+          <h2 className="text-xl font-extrabold">
+            Le paiement : sur place, ou en ligne si vous l&apos;activez
+          </h2>
+          <p className="mt-1 max-w-2xl text-[13.5px] text-zinc-500">
+            Vous choisissez. La carte en ligne n&apos;est jamais imposée, et
+            vous pouvez changer d&apos;avis quand vous voulez.
+          </p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl bg-cream p-5 ring-1 ring-black/5">
+              <p className="text-[11px] font-bold uppercase tracking-[.12em] text-emerald-800">
+                Par défaut
+              </p>
+              <h3 className="mt-2 text-base font-extrabold">Sur place</h3>
+              <ul className="mt-3 space-y-2 text-[14px] leading-relaxed text-zinc-700">
+                <li>
+                  Le client commande, vous encaissez au retrait, au salon ou à
+                  l&apos;arrivée : espèces, ou votre propre terminal.
+                </li>
+                <li>
+                  Ti-Boutik ne touche jamais à l&apos;argent et ne prend aucune
+                  commission.
+                </li>
+                <li>Rien à brancher, rien à configurer.</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-white p-5 ring-1 ring-emerald-200">
+              <p className="text-[11px] font-bold uppercase tracking-[.12em] text-emerald-700">
+                Si vous l&apos;activez
+              </p>
+              <h3 className="mt-2 text-base font-extrabold">
+                En ligne, par carte
+              </h3>
+              <ul className="mt-3 space-y-2 text-[14px] leading-relaxed text-zinc-700">
+                <li>
+                  Vous reliez une seule fois votre compte Stripe — gratuit,
+                  cinq minutes — depuis votre page Paiements.
+                </li>
+                <li>
+                  Le client paie par carte, Apple Pay ou Google Pay au moment de
+                  valider.
+                </li>
+                <li>
+                  L&apos;argent va directement sur votre compte : il ne passe
+                  jamais par Ti-Boutik. 0 % de commission.
+                </li>
+                <li>
+                  Acompte possible : un pourcentage du panier, au-delà d&apos;un
+                  seuil que vous fixez. Le solde se règle ensuite, sur place ou
+                  en ligne.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <p className="mt-4 text-[13px] text-zinc-500">
+            Tant que Stripe n&apos;est pas relié, tout se règle sur place. Seuls
+            les frais bancaires de Stripe s&apos;appliquent aux paiements par
+            carte, sur votre propre compte.
+          </p>
+        </section>
 
         <section className="mt-8 rounded-3xl bg-white p-6 ring-1 ring-black/5 sm:p-8">
           <h2 className="text-xl font-extrabold">Dans les trois cas</h2>
