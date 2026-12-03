@@ -83,7 +83,7 @@ const FAMILLES: Famille[] = [
       "Un panier avec les options : taille, suppléments, « sans piment ».",
       "Le stock compte : à zéro, l'article sort de la vitrine tout seul.",
       "Le client choisit son créneau de retrait, vous recevez la commande écrite.",
-      "Paiement au retrait, ou par carte sur votre compte Stripe. Acompte possible.",
+      "Vous encaissez au retrait. La carte est une option, sur votre compte Stripe. Acompte possible.",
     ],
     lien: { href: "/demo", libelle: "Voir une boutique de comptoir" },
     onglets: ["Commandes", "Ma boutique", "Paiements"],
@@ -166,7 +166,7 @@ const FAMILLES: Famille[] = [
     contenu: {
       hero: {
         titre:
-          "Vos créneaux libres, et le rendez-vous arrive **écrit** sur WhatsApp.",
+          "Vos créneaux libres. Le client réserve, vous recevez le rendez-vous **écrit** sur WhatsApp.",
         sousTitre:
           "Prestations, durées, créneaux. Il réserve, vous confirmez d'un clic.",
       },
@@ -242,7 +242,7 @@ const FAMILLES: Famille[] = [
     contenu: {
       hero: {
         titre:
-          "Vos dates libres, et la réservation arrive **écrite** sur WhatsApp.",
+          "Vos dates libres. Le client réserve, vous recevez la réservation **écrite** sur WhatsApp.",
         sousTitre:
           "Dates, prix calculé, caution notée. Il réserve, le planning se remplit.",
       },
@@ -307,7 +307,7 @@ const INCLUS = [
   "Carte, prestations ou biens, photos illimitées",
   "Stock, options, créneaux, horaires",
   "Demande écrite sur WhatsApp, avec référence",
-  "Paiement par carte sur votre compte Stripe",
+  "Encaissement au retrait, carte en option",
   "Page prête pour Google : horaires, adresse, menu",
 ];
 
@@ -337,7 +337,7 @@ const OBJECTIONS = [
 const FAQ: { q: string; a: string }[] = [
   {
     q: "Combien ça coûte ?",
-    a: "0 € pour créer, puis 39 € par mois seulement quand vous publiez — ou 390 € par an, deux mois offerts. Sans engagement, résiliable en un clic. Aucune commission sur vos ventes : seuls les frais bancaires de Stripe s'appliquent, sur votre propre compte.",
+    a: "0 € pour créer, puis 39 € par mois seulement quand vous publiez — ou 390 € par an, deux mois offerts. Sans engagement, résiliable en un clic. Aucune commission sur vos ventes : seuls les frais bancaires s'appliquent, sur votre propre compte.",
   },
   {
     q: "Est-ce que ça marche pour mon métier ?",
@@ -345,11 +345,11 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Et le paiement par carte, comment ça marche ?",
-    a: "Un compte Stripe gratuit, à relier depuis votre page Paiements. Carte, Apple Pay, Google Pay. L'argent va directement sur votre compte : il ne passe jamais par Ti-Boutik. Ne créez pas de compte Stripe de votre côté — non relié, le paiement resterait bloqué.",
+    a: "C'est une option, pas une obligation : par défaut, vous encaissez au retrait. Si vous voulez accepter la carte, vous créez un compte Stripe gratuit et vous le reliez depuis votre page Paiements — cinq minutes, une seule fois. Carte, Apple Pay, Google Pay. L'argent va directement sur votre compte : il ne passe jamais par Ti-Boutik.",
   },
   {
     q: "Combien de temps pour être en ligne ?",
-    a: "Une dizaine de minutes pour votre nom, votre carte et vos prix. Le paiement par carte demande quelques minutes de plus, chez Stripe. Vous ne payez qu'au moment de publier.",
+    a: "Une dizaine de minutes pour votre nom, votre carte et vos prix. Relier la carte bancaire prend quelques minutes de plus, et c'est facultatif. Vous ne payez qu'au moment de publier.",
   },
   {
     q: "Mes clients doivent-ils créer un compte ?",
@@ -532,9 +532,6 @@ export default function LandingApp() {
                 Créer la mienne
               </a>
             </div>
-            <p className="mt-3 text-sm text-zinc-500">
-              C&apos;est une vraie boutique de l&apos;application, pas une maquette.
-            </p>
           </FadeIn>
           <FadeIn delay={0.1} className="flex justify-center">
             <div className="w-full max-w-sm rounded-[2rem] bg-white p-4 shadow-xl ring-1 ring-black/5">
@@ -601,8 +598,7 @@ export default function LandingApp() {
               vous. Depuis votre téléphone, entre deux services.
             </p>
             <p className="mt-2 text-[11.5px] uppercase tracking-wide text-zinc-400">
-              Aperçus de l&apos;espace commerçant, avec les phrases qu&apos;il
-              affiche vraiment.
+              Aperçus de l&apos;espace commerçant.
             </p>
           </FadeIn>
 
@@ -680,12 +676,6 @@ export default function LandingApp() {
                 Avant, j&apos;ai fait tablemaster.fr, un logiciel de réservation pour
                 les restaurants, sans commission sur les couverts.
               </p>
-              <ul className="mt-4 grid gap-2 text-[14px] text-zinc-700">
-                <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-                  Des boutiques réelles en démonstration, pas des maquettes.
-                </li>
-              </ul>
               <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
                 <span className="flex items-center gap-1.5 font-bold text-zinc-900">
                   <Star className="h-4 w-4 fill-amber-400 text-amber-400" /> 5,0
@@ -700,12 +690,6 @@ export default function LandingApp() {
                   Les lire
                 </a>
               </div>
-              {/* La phrase honnête : ces avis portent sur le développeur, pas sur
-                  le produit. Tant qu'aucun client n'utilise l'outil, on le dit. */}
-              <p className="mt-2 text-[12.5px] text-zinc-500">
-                Ces avis sont ceux de mes clients développeur : ils parlent du
-                travail, pas du produit.
-              </p>
             </div>
           </FadeIn>
         </div>
