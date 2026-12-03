@@ -373,12 +373,12 @@ export default function LandingApp() {
              de quelqu'un d'autre. */}
       <section
         id="metier"
-        className="relative flex min-h-[calc(100svh-120px)] flex-col justify-start overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 px-4 pb-8 pt-6 text-white sm:pb-16 sm:pt-16 lg:block lg:min-h-0"
+        className="relative flex min-h-[calc(100svh-120px)] flex-col justify-center overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 px-4 pb-8 pt-10 text-white sm:pb-16 sm:pt-16 lg:block lg:min-h-0"
       >
         <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-amber-400/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 -left-10 h-72 w-72 rounded-full bg-teal-300/15 blur-3xl" />
 
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2">
           <div className="text-center lg:text-left">
             <FadeIn>
               <h1 className="mx-auto max-w-xl text-[30px] font-extrabold leading-tight tracking-tight sm:text-4xl lg:mx-0 lg:text-[42px]">
@@ -1040,18 +1040,18 @@ function MobileBar() {
    et à un loueur de canoës. */
 function BullesHero() {
   return (
-    <div className="mx-auto mt-9 w-full max-w-[330px] lg:hidden">
+    <div className="mx-auto mt-8 w-full max-w-[350px] lg:hidden">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.5 }}
         transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-        className="mr-10 rounded-2xl rounded-bl-md bg-white px-3.5 py-2.5 text-left shadow-lg"
+        className="mr-9 rounded-2xl rounded-bl-md bg-white px-4 py-3 text-left shadow-lg"
       >
-        <p className="text-[13.5px] leading-snug text-zinc-800">
+        <p className="text-[15px] leading-snug text-zinc-800">
           Bonjour, voici ce que j&apos;ai choisi sur votre boutique.
         </p>
-        <p className="mt-1 text-right text-[10px] font-medium text-zinc-400">14:32</p>
+        <p className="mt-1.5 text-right text-[10.5px] font-medium text-zinc-400">14:32</p>
       </motion.div>
 
       <motion.div
@@ -1059,12 +1059,12 @@ function BullesHero() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.5 }}
         transition={{ duration: 0.55, delay: 1.15, ease: [0.16, 1, 0.3, 1] }}
-        className="ml-10 mt-2 rounded-2xl rounded-br-md bg-[#d9fdd3] px-3.5 py-2.5 text-left shadow-lg"
+        className="ml-9 mt-2.5 rounded-2xl rounded-br-md bg-[#d9fdd3] px-4 py-3 text-left shadow-lg"
       >
-        <p className="text-[13.5px] leading-snug text-emerald-950">
+        <p className="text-[15px] leading-snug text-emerald-950">
           Merci, c&apos;est noté. À bientôt !
         </p>
-        <p className="mt-1 text-right text-[10px] font-medium text-emerald-800/60">
+        <p className="mt-1.5 text-right text-[10.5px] font-medium text-emerald-800/60">
           14:32 ✓✓
         </p>
       </motion.div>
