@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, ChevronDown, Star } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Play, Star } from "lucide-react";
 import {
   HeroPhone,
   HeroPhoneLocation,
@@ -778,7 +778,7 @@ export default function LandingApp() {
       </section>
 
       <Footer />
-      <MobileContactBar />
+      <MobileBar />
     </div>
   );
 }
@@ -787,10 +787,57 @@ export default function LandingApp() {
 /* ---------- Coquille ---------- */
 
 function Header() {
+  const [ouvert, setOuvert] = useState(false);
+  const [masque, setMasque] = useState(false);
+
+  /* La barre s'efface quand on descend et revient dès qu'on remonte.
+     Seuil de 6 px : un tremblement du doigt ne la fait pas clignoter.
+     requestAnimationFrame : un seul setState par image, pas par pixel. */
+  useEffect(() => {
+    let dernier = window.scrollY;
+    let frame = 0;
+    const auScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const delta = y - dernier;
+        if (Math.abs(delta) > 6) {
+          setMasque(y > 140 && delta > 0);
+          dernier = y;
+        }
+        frame = 0;
+      });
+    };
+    window.addEventListener("scroll", auScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", auScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  // Menu ouvert : la barre reste en place, sinon le menu partirait avec elle.
+  const cachee = masque && !ouvert;
+
+  const liens = [
+    { href: "/fonctions", texte: "Fonctions" },
+    { href: "/demo", texte: "La démo" },
+    { href: "#tarif", texte: "Prix" },
+    { href: "/habillages", texte: "Habillages" },
+    { href: "#faq", texte: "Questions fréquentes" },
+  ];
+
   return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-emerald-900/90 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b border-white/5 bg-emerald-900/95 backdrop-blur-md transition-transform duration-300 ease-out ${
+        cachee ? "-translate-y-full" : "translate-y-0"
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2.5 text-white">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 text-white"
+          onClick={() => setOuvert(false)}
+        >
           <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl">
             <Image
               src="/logo-background.png"
@@ -802,34 +849,107 @@ function Header() {
           </span>
           <span className="text-base font-bold tracking-tight">Ti-Boutik</span>
         </Link>
+
         <nav className="hidden items-center gap-6 text-sm font-medium text-emerald-100/80 lg:flex">
-          <a href="#piloter" className="transition hover:text-white">
-            Ce que vous pilotez
-          </a>
-          <a href="#tarif" className="transition hover:text-white">
-            Prix
-          </a>
-          <Link href="/fonctions" className="transition hover:text-white">
-            Fonctions
-          </Link>
-          <a href="#faq" className="transition hover:text-white">
-            FAQ
-          </a>
+          {liens.map((l) =>
+            l.href.startsWith("#") ? (
+              <a key={l.href} href={l.href} className="transition hover:text-white">
+                {l.texte}
+              </a>
+            ) : (
+              <Link key={l.href} href={l.href} className="transition hover:text-white">
+                {l.texte}
+              </Link>
+            ),
+          )}
         </nav>
+
         <div className="flex items-center gap-2">
           <a
             href={LIEN_CONNEXION}
-            className="hidden rounded-xl px-3 py-2 text-sm font-semibold text-emerald-100/80 transition hover:text-white sm:block"
+            className="hidden rounded-xl px-3 py-2 text-sm font-semibold text-emerald-100/80 transition hover:text-white lg:block"
           >
             Se connecter
           </a>
           <a
             href={LIEN_CREER}
-            className="rounded-xl bg-white px-4 py-2 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50"
+            className="hidden rounded-xl bg-white px-4 py-2 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50 lg:block"
           >
             Créer ma boutique
           </a>
+
+          {/* Menu mobile : deux traits qui pivotent, sans image ni librairie. */}
+          <button
+            type="button"
+            onClick={() => setOuvert((o) => !o)}
+            aria-expanded={ouvert}
+            aria-controls="menu-mobile"
+            aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
+            className="relative flex h-10 w-10 items-center justify-center rounded-xl text-white ring-1 ring-white/20 transition hover:bg-white/10 lg:hidden"
+          >
+            <span
+              className={`absolute h-0.5 w-5 rounded-full bg-white transition-all duration-300 ease-out ${
+                ouvert ? "rotate-45" : "-translate-y-[5px]"
+              }`}
+            />
+            <span
+              className={`absolute h-0.5 w-5 rounded-full bg-white transition-all duration-200 ${
+                ouvert ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
+              }`}
+            />
+            <span
+              className={`absolute h-0.5 w-5 rounded-full bg-white transition-all duration-300 ease-out ${
+                ouvert ? "-rotate-45" : "translate-y-[5px]"
+              }`}
+            />
+          </button>
         </div>
+      </div>
+
+      <div
+        id="menu-mobile"
+        className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
+          ouvert ? "max-h-[70vh] opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <nav className="mx-auto flex max-w-6xl flex-col px-4 pb-4">
+          {liens.map((l) =>
+            l.href.startsWith("#") ? (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setOuvert(false)}
+                className="border-b border-white/10 py-3.5 text-[15px] font-semibold text-emerald-50/90 transition hover:text-white"
+              >
+                {l.texte}
+              </a>
+            ) : (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setOuvert(false)}
+                className="border-b border-white/10 py-3.5 text-[15px] font-semibold text-emerald-50/90 transition hover:text-white"
+              >
+                {l.texte}
+              </Link>
+            ),
+          )}
+          <a
+            href={LIEN_CONNEXION}
+            onClick={() => setOuvert(false)}
+            className="border-b border-white/10 py-3.5 text-[15px] font-semibold text-emerald-50/90 transition hover:text-white"
+          >
+            Se connecter
+          </a>
+          <a
+            href={LIEN_CREER}
+            onClick={() => setOuvert(false)}
+            className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3.5 text-[15px] font-bold text-emerald-800"
+          >
+            Créer ma boutique
+            <ArrowRight className="h-5 w-5" />
+          </a>
+        </nav>
       </div>
     </header>
   );
@@ -862,18 +982,17 @@ function Footer() {
   );
 }
 
-function MobileContactBar() {
+function MobileBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-white/95 px-3 py-2.5 backdrop-blur sm:hidden">
       <div className="flex items-center gap-2">
-        <a
-          href={CONTACT_WHATSAPP}
-          target="_blank"
-          rel="noreferrer"
-          className="flex flex-1 items-center justify-center rounded-xl bg-wa px-3 py-2.5 text-[13.5px] font-bold text-white"
+        <Link
+          href="/demo"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[13.5px] font-bold text-emerald-800 ring-1 ring-emerald-300"
         >
-          WhatsApp
-        </a>
+          <Play className="h-4 w-4" />
+          Voir la démo
+        </Link>
         <a
           href={LIEN_CREER}
           className="flex flex-1 items-center justify-center rounded-xl bg-emerald-800 px-3 py-2.5 text-[13.5px] font-bold text-white"
