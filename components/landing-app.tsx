@@ -444,6 +444,79 @@ export default function LandingApp() {
         </ul>
       </section>
 
+      {/* 2 — Ce qu'on achète, avant de dire comment ça marche. Sans ce bloc,
+             le visiteur comprend le mécanisme (WhatsApp) sans savoir qu'il
+             achète un vrai site web, à son adresse, trouvable sur Google. */}
+      <section
+        id="cest-quoi"
+        className="scroll-mt-20 border-t border-black/5 bg-cream px-4 py-14 sm:py-16"
+      >
+        <div className="mx-auto max-w-6xl">
+          <FadeIn>
+            <p className="text-xs font-bold uppercase tracking-[.14em] text-emerald-800">
+              En deux mots
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight">
+              Qu&apos;est-ce que Ti-Boutik ?
+            </h2>
+            <p className="mt-3 max-w-2xl text-zinc-600">
+              Un site web de commerce, à votre nom, prêt à prendre des demandes.
+              Pas une application à installer, pas un compte à créer pour vos
+              clients : une adresse qu&apos;on ouvre depuis un lien, depuis votre
+              bio Instagram, ou depuis Google.
+            </p>
+          </FadeIn>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <FadeIn delay={0.05} className="rounded-2xl bg-white p-5 ring-1 ring-black/5">
+              <p className="text-[11px] font-bold uppercase tracking-[.12em] text-emerald-700">
+                Une adresse à vous
+              </p>
+              <h3 className="mt-2 text-base font-extrabold">
+                votrenom.ti-boutik.fr
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-zinc-600">
+                En HTTPS, prête en dix minutes. Rien à installer, rien à
+                héberger, aucun nom de domaine à acheter.
+              </p>
+            </FadeIn>
+
+            <FadeIn delay={0.1} className="rounded-2xl bg-white p-5 ring-1 ring-black/5">
+              <p className="text-[11px] font-bold uppercase tracking-[.12em] text-emerald-700">
+                Trouvable
+              </p>
+              <h3 className="mt-2 text-base font-extrabold">
+                Construite pour être trouvée sur Google
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-zinc-600">
+                Adresse, horaires, prix et photos en données structurées, plus
+                le lien vers votre fiche Google. Les clients qui cherchent votre
+                commerce tombent sur votre site, pas sur une page Facebook.
+              </p>
+            </FadeIn>
+
+            <FadeIn delay={0.15} className="rounded-2xl bg-white p-5 ring-1 ring-black/5">
+              <p className="text-[11px] font-bold uppercase tracking-[.12em] text-emerald-700">
+                Réglable
+              </p>
+              <h3 className="mt-2 text-base font-extrabold">
+                De bout en bout, depuis votre téléphone
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-zinc-600">
+                L&apos;habillage, le paiement en ligne ou sur place,
+                l&apos;acompte, les disponibilités, les e-mails automatiques :
+                chaque réglage se fait vous-même, sans passer par moi.
+              </p>
+            </FadeIn>
+          </div>
+
+          <p className="mt-5 text-[13px] text-zinc-500">
+            Un site prêt à l&apos;emploi, pas un site sur mesure qui se construit
+            en six semaines. C&apos;est ce qui le rend utilisable ce soir.
+          </p>
+        </div>
+      </section>
+
       {/* 3 — La douleur d'abord. Avant, la page montrait la démo (la solution)
              avant d'avoir nommé le problème ; or c'est cette phrase qui vend. */}
       <section id="probleme" className="scroll-mt-20 border-t border-black/5 bg-white px-4 py-14 sm:py-16">
@@ -504,31 +577,73 @@ export default function LandingApp() {
               </a>
             </div>
           </FadeIn>
-          <FadeIn delay={0.1} className="flex justify-center">
-            <div className="w-full max-w-sm rounded-[2rem] bg-white p-4 shadow-xl ring-1 ring-black/5">
-              <div className="rounded-2xl bg-cream p-4">
-                <p className="text-[11px] font-bold uppercase tracking-[.14em] text-emerald-800">
-                  {c.demo.nom}
-                </p>
-                <p className="mt-1 text-[11px] font-semibold text-emerald-700">{c.demo.sous}</p>
-                {c.demo.lignes.map(([nom, prix]) => (
-                  <div
-                    key={nom}
-                    className="mt-3 flex items-center justify-between border-b border-black/5 pb-2 text-[13px]"
-                  >
-                    <span className="font-semibold">{nom}</span>
-                    <span className="text-zinc-500">{prix}</span>
+          <FadeIn delay={0.1} className="flex flex-col items-center">
+            {/* La boutique d'exemple, dessinée avec la palette du modèle Rétro
+                (crème #f7e9c9, encre #1b1512, tomate #cf3a1f, beurre #f0c24a).
+                Rien n'est une image : la carte ne pèse rien et reste nette à
+                toutes les tailles. */}
+            <div
+              className="w-full max-w-sm bg-[#fffaf0] shadow-[6px_6px_0_#1b1512]"
+              style={{ border: "3px solid #1b1512" }}
+            >
+              <div
+                className="h-[9px]"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(90deg,#cf3a1f 0 26px,#f0c24a 26px 52px,#1c5754 52px 78px)",
+                  borderBottom: "3px solid #1b1512",
+                }}
+              />
+              <div className="p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-[9.5px] font-black uppercase tracking-[.2em] text-[#1c5754]">
+                      Comptoir de quartier · Le Gosier
+                    </p>
+                    <p className="mt-1.5 text-[27px] font-black uppercase leading-[.88] tracking-tight text-[#1b1512]">
+                      Kaz à
+                      <span className="block text-[#cf3a1f]">Manjé</span>
+                    </p>
                   </div>
-                ))}
-                <div className="mt-3 flex items-center justify-between text-[13px] font-bold">
-                  <span>{c.demo.pied}</span>
-                  <span>{c.demo.total}</span>
+                  <span className="mt-1 shrink-0 border-2 border-[#1b1512] bg-[#1c5754] px-2 py-1 text-[8px] font-black uppercase tracking-[.14em] text-[#f7e9c9]">
+                    Rétro
+                  </span>
                 </div>
-                <p className="mt-3 rounded-xl bg-wa px-3 py-2 text-center text-[12.5px] font-bold text-white">
-                  {c.demo.bouton}
+
+                <p className="mt-2 border-t-2 border-[#1b1512]/25 pt-1.5 text-[11px] font-semibold text-[#1c5754]">
+                  Ouvert · jusqu&apos;à 22 h
+                </p>
+
+                <div className="mt-2">
+                  {c.demo.lignes.map(([nom, prix]) => (
+                    <div
+                      key={nom}
+                      className="flex items-baseline gap-2 border-b border-dotted border-[#1b1512]/35 py-1.5 text-[13px] text-[#1b1512]"
+                    >
+                      <span className="font-semibold">{nom}</span>
+                      <span className="ml-auto font-black">{prix}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-2.5 flex items-center justify-between text-[13px] text-[#1b1512]">
+                  <span className="font-semibold">{c.demo.pied}</span>
+                  <span className="border-2 border-[#1b1512] bg-[#f0c24a] px-2 py-0.5 font-black">
+                    {c.demo.total}
+                  </span>
+                </div>
+
+                <p className="mt-3 border-2 border-[#1b1512] bg-wa px-3 py-2 text-center text-[12.5px] font-black uppercase tracking-[.08em] text-white shadow-[3px_3px_0_#1b1512]">
+                  Envoyer sur WhatsApp
                 </p>
               </div>
             </div>
+            <Link
+              href="/modeles"
+              className="mt-4 text-[12.5px] font-semibold text-zinc-500 underline underline-offset-4 transition hover:text-emerald-800"
+            >
+              Un des 11 modèles — les voir
+            </Link>
           </FadeIn>
         </div>
 

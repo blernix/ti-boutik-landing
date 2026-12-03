@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
-import GalerieRdv from "@/components/galerie-rdv";
 
 /* Les modèles de boutique, réunis sur une seule page.
  *
@@ -15,6 +14,13 @@ import GalerieRdv from "@/components/galerie-rdv";
  */
 
 const APP = "https://app.ti-boutik.fr";
+
+const RDV = [
+  { peau: "kannot", nom: "Kannòt", note: "crème et bleu encre" },
+  { peau: "zetwal", nom: "Zétwal", note: "nuit et violet" },
+  { peau: "bwaflote", nom: "Bwa Floté", note: "papier et photo" },
+  { peau: "woule", nom: "Woulé", note: "jaune et noir" },
+];
 
 const COMPTOIR = [
   { peau: "retro", nom: "Rétro", note: "le comptoir d'avant", img: "02-retro" },
@@ -71,7 +77,7 @@ export default function Modeles() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`${APP}/maquettes/apercus/${h.img}.jpg`}
+                    src={`/apercus/${h.peau}.jpg`}
                     alt={`Aperçu du modèle ${h.nom}`}
                     className="h-44 w-full object-cover transition group-hover:scale-[1.02]"
                     loading="lazy"
@@ -91,7 +97,40 @@ export default function Modeles() {
 
         {/* --- Rendez-vous : quatre modèles, la galerie avec aperçu intégré --- */}
         <section id="rendez-vous" className="mt-16 scroll-mt-24">
-          <GalerieRdv integre />
+          <h2 className="text-2xl font-extrabold tracking-tight">
+            Rendez-vous — prestations
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-zinc-600">
+            Le même salon — mêmes prestations, mêmes créneaux — vu avec quatre
+            modèles. Cliquez : chaque carte ouvre une vraie boutique de
+            l&apos;application, réservable.
+          </p>
+
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {RDV.map((h) => (
+              <li key={h.peau}>
+                <a
+                  href={`${APP}/exemples/${h.peau}`}
+                  className="group block overflow-hidden rounded-2xl bg-white ring-1 ring-black/5 transition hover:ring-emerald-700/40"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/apercus/${h.peau}.jpg`}
+                    alt={`Aperçu du modèle ${h.nom}`}
+                    className="h-44 w-full object-cover object-top transition group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                  <div className="px-4 py-3">
+                    <p className="font-bold">{h.nom}</p>
+                    <p className="text-sm text-zinc-500">{h.note}</p>
+                    <p className="mt-2 text-xs font-semibold text-emerald-800">
+                      Ouvrir l&apos;exemple ↗
+                    </p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <div className="mt-14 rounded-2xl bg-white p-6 ring-1 ring-black/5">
