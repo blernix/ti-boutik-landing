@@ -388,7 +388,8 @@ export default function LandingApp() {
 
             <FadeIn delay={0.1}>
               <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-emerald-50/85 lg:mx-0">
-                {c.hero.sousTitre}
+                Paramétrer votre boutique selon votre profession : tout se règle
+                depuis votre téléphone, en 10 minutes.
               </p>
             </FadeIn>
 
