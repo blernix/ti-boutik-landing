@@ -78,7 +78,7 @@ const FAMILLES: Famille[] = [
     qualificatif: "plats, produits",
     carte: "Je vends des plats ou des produits",
     promesse: "Restaurant, snack, traiteur, épicerie.",
-    compte: "Trois commandes à 15 € couvrent le mois.",
+    compte: "Trois ventes à 15 € couvrent le mois.",
     detail: [
       "Un panier avec les options : taille, suppléments, « sans piment ».",
       "Le stock compte : à zéro, l'article sort de la vitrine tout seul.",
