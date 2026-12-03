@@ -59,7 +59,7 @@ export default function Modeles() {
         </p>
 
         {/* --- Comptoir : sept modèles, chacun une vraie boutique ouverte --- */}
-        <section id="comptoir" className="mt-12 scroll-mt-24">
+        <section id="commande" className="mt-12 scroll-mt-24">
           <h2 className="text-2xl font-extrabold tracking-tight">
             Commande — plats, produits
           </h2>

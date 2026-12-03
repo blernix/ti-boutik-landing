@@ -42,7 +42,7 @@ const FAMILLES = [
     pour: "Coiffeur, barbier, onglerie, esthéticienne, tatoueur, réparation.",
     fonctions: [
       "Prestations avec durée, prix et description.",
-      "Carnet de rendez-vous : les créneaux libres se calculent seuls.",
+      "Agenda : les créneaux libres se calculent seuls.",
       "Le client réserve depuis votre lien ou le QR code du salon.",
       "Horaires d'ouverture, pauses et congés respectés.",
       "Validation des demandes, ou acceptation automatique.",
@@ -63,7 +63,7 @@ const FAMILLES = [
       "Biens avec plusieurs exemplaires : chacun son stock.",
       "Tarif à l'heure, à la journée, à la nuit ou à la semaine.",
       "Le client choisit ses dates, le prix se calcule seul.",
-      "Planning des dates prises : plus de double réservation.",
+      "Calendrier des dates prises : plus de double réservation.",
       "Trois gabarits : bien, logement, intervention — champs et mots adaptés.",
       "Caution notée sur la réservation, sans bloquer d'argent.",
       "Acompte à la réservation, solde réclamé avant l'arrivée.",
