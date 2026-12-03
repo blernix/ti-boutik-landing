@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import SiteHeader from "@/components/site-header";
 
 /* La liste des sept habillages.
  *
@@ -31,28 +32,9 @@ export const metadata: Metadata = {
 
 export default function Habillages() {
   return (
-    <main className="min-h-screen bg-cream px-4 py-10">
-      <div className="mx-auto max-w-5xl">
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl">
-              <Image
-                src="/logo-background.png"
-                alt="Ti-Boutik"
-                width={36}
-                height={36}
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span className="text-base font-bold tracking-tight">Ti-Boutik</span>
-          </Link>
-          <Link
-            href="/"
-            className="text-sm font-semibold text-emerald-800 underline underline-offset-4"
-          >
-            ← Retour à l&apos;accueil
-          </Link>
-        </header>
+    <main className="min-h-screen bg-cream">
+      <SiteHeader />
+      <div className="mx-auto max-w-5xl px-4 py-10">
 
         <h1 className="mt-10 text-3xl font-extrabold tracking-tight sm:text-4xl">
           Sept habillages, une seule boutique

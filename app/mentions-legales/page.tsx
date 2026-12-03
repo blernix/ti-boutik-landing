@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SiteHeader from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function MentionsLegales() {
   return (
     <div className="min-h-screen bg-cream text-foreground">
+      <SiteHeader />
       <div className="mx-auto max-w-3xl px-4 py-12">
         <Link
           href="/"

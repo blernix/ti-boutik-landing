@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SiteHeader from "@/components/site-header";
 
 /* La page qui manquait : ce que l'application sait faire, par famille.
  *
@@ -98,24 +99,7 @@ const NE_FAIT_PAS = [
 export default function Fonctions() {
   return (
     <main className="min-h-screen bg-cream text-foreground">
-      <header className="border-b border-black/5 bg-emerald-900 px-4 py-3 text-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between">
-          <Link href="/" className="text-base font-bold tracking-tight">
-            Ti-Boutik
-          </Link>
-          <div className="flex items-center gap-3 text-sm">
-            <Link href="/#tarif" className="text-emerald-100/80 hover:text-white">
-              Prix
-            </Link>
-            <a
-              href="https://app.ti-boutik.fr/inscription"
-              className="rounded-xl bg-white px-4 py-2 font-bold text-emerald-800"
-            >
-              Créer ma boutique
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
         <p className="text-xs font-bold uppercase tracking-[.14em] text-emerald-800">

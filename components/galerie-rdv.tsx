@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import SiteHeader from "@/components/site-header";
 import Image from "next/image";
 
 /* La galerie des habillages de rendez-vous.
@@ -43,28 +44,7 @@ export default function GalerieRdv() {
 
   return (
     <div className="min-h-screen bg-cream pb-24">
-      <header className="border-b border-black/5 bg-cream/95 px-4 py-3 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-          <Link href="/rendez-vous" className="flex items-center gap-2.5">
-            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl">
-              <Image
-                src={`${BASE}/logo-background.png`}
-                alt="Ti-Boutik"
-                width={36}
-                height={36}
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span className="text-base font-bold tracking-tight">Ti-Boutik</span>
-          </Link>
-          <Link
-            href="/rendez-vous"
-            className="text-sm font-semibold text-emerald-800 underline underline-offset-4"
-          >
-            ← Retour à la page rendez-vous
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <div className="mx-auto max-w-6xl px-4 pb-4 pt-6">
         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">

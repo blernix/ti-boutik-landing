@@ -137,7 +137,6 @@ export default function Landing() {
         href="/"
         libelle="Voir la version commande"
       />
-      <Header />
 
       {/* 1. Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 px-4 pb-16 pt-16 text-white sm:pt-20">
@@ -976,55 +975,6 @@ function MobileContactBar() {
         <WhatsAppIcon className="h-6 w-6 text-white" />
       </a>
     </motion.div>
-  );
-}
-
-function Header() {
-  return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-emerald-900/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/rendez-vous" className="flex items-center gap-2.5 text-white">
-          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl">
-            <Image
-              src="/logo-background.png"
-              alt="Ti-Boutik"
-              width={36}
-              height={36}
-              className="h-full w-full object-contain"
-            />
-          </span>
-          <span className="text-base font-bold tracking-tight">Ti-Boutik</span>
-        </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium text-emerald-100/80 lg:flex">
-          <a href="#demo" className="transition hover:text-white">
-            Démo
-          </a>
-          <a href="#comment" className="transition hover:text-white">
-            Comment ça marche
-          </a>
-          <a href="#tarif" className="transition hover:text-white">
-            Prix
-          </a>
-          <a href="#faq" className="transition hover:text-white">
-            FAQ
-          </a>
-        </nav>
-        <div className="flex items-center gap-2">
-          <a
-            href={LIEN_CONNEXION}
-            className="hidden rounded-xl px-3 py-2 text-sm font-semibold text-emerald-100/80 transition hover:text-white sm:block"
-          >
-            Se connecter
-          </a>
-          <a
-            href={LIEN_CREER}
-            className="rounded-xl bg-white px-4 py-2 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50"
-          >
-            Créer ma boutique
-          </a>
-        </div>
-      </div>
-    </header>
   );
 }
 

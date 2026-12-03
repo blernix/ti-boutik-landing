@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LandingRdv from "@/components/landing-rdv";
+import SiteHeader from "@/components/site-header";
 
 /* La page rendez-vous est une vraie page, pas une ancre : elle a son titre,
  * sa description et sa place dans le sitemap. C'est ce qui permet de la faire
@@ -30,5 +31,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LandingRdv />;
+  return (
+    <>
+      <SiteHeader />
+      <LandingRdv />
+    </>
+  );
 }
