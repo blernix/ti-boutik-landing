@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, Play, Star } from "lucide-react";
 import {
@@ -789,6 +789,10 @@ export default function LandingApp() {
 function Header() {
   const [ouvert, setOuvert] = useState(false);
   const [masque, setMasque] = useState(false);
+  // L'écouteur de scroll est posé une seule fois : il lit l'état du menu
+  // dans une ref plutôt que dans une variable fermée sur l'ancien rendu.
+  const ouvertRef = useRef(false);
+  ouvertRef.current = ouvert;
 
   /* La barre s'efface quand on descend et revient dès qu'on remonte.
      Seuil de 6 px : un tremblement du doigt ne la fait pas clignoter.
@@ -802,7 +806,15 @@ function Header() {
         const y = window.scrollY;
         const delta = y - dernier;
         if (Math.abs(delta) > 6) {
-          setMasque(y > 140 && delta > 0);
+          if (delta > 0 && ouvertRef.current) {
+            // Le menu ne couvre pas l'écran : descendre le referme, et la
+            // barre reste en place pour que la fermeture ne se confonde pas
+            // avec le masquage.
+            setOuvert(false);
+            setMasque(false);
+          } else {
+            setMasque(y > 140 && delta > 0);
+          }
           dernier = y;
         }
         frame = 0;
@@ -908,7 +920,10 @@ function Header() {
 
       <div
         id="menu-mobile"
-        className={`overflow-hidden transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
+        /* En superposition, pas dans le flux : ouvrir ou fermer le menu ne
+           pousse pas la page, donc la fermeture au scroll ne fait pas sauter
+           le contenu sous le doigt. */
+        className={`absolute inset-x-0 top-full z-40 overflow-hidden bg-emerald-900 shadow-xl transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
           ouvert ? "max-h-[70vh] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -955,6 +970,15 @@ function Header() {
           </a>
         </nav>
       </div>
+
+      {/* Voile sous le panneau : il détache le menu du contenu, sans capter
+          le doigt — le scroll doit continuer de passer pour refermer. */}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 top-full z-30 h-[100svh] bg-emerald-950/45 transition-opacity duration-500 lg:hidden ${
+          ouvert ? "opacity-100" : "opacity-0"
+        }`}
+      />
     </header>
   );
 }
