@@ -98,7 +98,7 @@ const FAMILLES: Famille[] = [
       demo: {
         texte:
           "Il ouvre votre boutique, voit vos prix et ce qui est disponible, choisit, et valide. La validation ouvre WhatsApp avec le récapitulatif déjà écrit — vous n'avez plus rien à recopier.",
-        nom: "Chez Léa · Le Gosier",
+        nom: "Kaz à Manjé · Le Gosier",
         sous: "Ouvert · jusqu'à 14 h",
         lignes: [
           ["Poulet boucané", "12,00 €"],
@@ -193,7 +193,7 @@ const FAMILLES: Famille[] = [
         ],
         carte1: {
           etat: "À confirmer",
-          titre: "Léa M. · Tresses longues",
+          titre: "Mélissa C. · Tresses longues",
           sous: "Jeudi 14 h 30 · 1 h 30",
           total: "Total 45,00 €",
           note: "Paiement au salon · aucun acompte",
