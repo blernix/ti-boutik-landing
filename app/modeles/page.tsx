@@ -53,9 +53,9 @@ export default function Modeles() {
         </h1>
         <p className="mt-3 max-w-2xl text-zinc-600">
           Vous choisissez l&apos;allure, pas le contenu : les plats, les prix et
-          les photos suivent quand vous changez de modèle. Et si vous préférez
-          essayer avant de regarder, la démo ouvre de vraies boutiques qui
-          fonctionnent.
+          les photos suivent quand vous changez de modèle. Cliquez sur un
+          modèle pour l&apos;ouvrir en immersion : c&apos;est la vraie boutique,
+          telle que la verrait votre client.
         </p>
 
         {/* --- Comptoir : sept modèles, chacun une vraie boutique ouverte --- */}
@@ -85,9 +85,9 @@ export default function Modeles() {
                   <div className="px-4 py-3">
                     <p className="font-bold">{h.nom}</p>
                     <p className="text-sm text-zinc-500">{h.note}</p>
-                    <p className="mt-2 text-xs font-semibold text-emerald-800">
-                      Ouvrir l&apos;exemple ↗
-                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#f0c24a] px-3 py-1.5 text-xs font-extrabold text-[#241a0c] transition group-hover:brightness-95">
+                      Voir en immersion →
+                    </span>
                   </div>
                 </a>
               </li>
@@ -123,9 +123,9 @@ export default function Modeles() {
                   <div className="px-4 py-3">
                     <p className="font-bold">{h.nom}</p>
                     <p className="text-sm text-zinc-500">{h.note}</p>
-                    <p className="mt-2 text-xs font-semibold text-emerald-800">
-                      Ouvrir l&apos;exemple ↗
-                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#f0c24a] px-3 py-1.5 text-xs font-extrabold text-[#241a0c] transition group-hover:brightness-95">
+                      Voir en immersion →
+                    </span>
                   </div>
                 </a>
               </li>

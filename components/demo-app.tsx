@@ -8,7 +8,7 @@
  */
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Scissors, Sailboat, UtensilsCrossed } from "lucide-react";
 import Storefront from "@/components/storefront";
@@ -33,6 +33,8 @@ import {
 
 type Metier = "resto" | "rdv" | "location";
 
+const APP = "https://app.ti-boutik.fr";
+
 const METIERS: { id: Metier; label: string; icone: React.ReactNode }[] = [
   { id: "resto", label: "Resto", icone: <UtensilsCrossed className="h-4 w-4" /> },
   { id: "rdv", label: "Rendez-vous", icone: <Scissors className="h-4 w-4" /> },
@@ -40,6 +42,21 @@ const METIERS: { id: Metier; label: string; icone: React.ReactNode }[] = [
 ];
 
 export default function DemoApp() {
+  // La barre fixe disparaît quand la grande sortie est à l'écran : deux fois le
+  // même bouton empilés, ça fait bricolé.
+  const [sortieVisible, setSortieVisible] = useState(false);
+  const refSortie = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = refSortie.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => setSortieVisible(e.isIntersecting),
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const [metier, setMetier] = useState<Metier>("resto");
   const [vue, setVue] = useState<"boutique" | "sim">("boutique");
 
@@ -203,6 +220,37 @@ export default function DemoApp() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* La sortie de la démo : avant, on restait coincé ici. */}
+      <div ref={refSortie} className="mx-auto max-w-3xl px-4 py-10">
+        <div className="rounded-3xl bg-[#10231a] p-6 text-center text-[#f6efe4] sm:p-8">
+          <p className="text-2xl font-extrabold tracking-tight">
+            Cette boutique pourrait être la vôtre.
+          </p>
+          <p className="mx-auto mt-2 max-w-md text-sm text-[#f6efe4]/75">
+            Vous choisissez un modèle, vous mettez vos plats et vos prix.
+            C&apos;est en ligne le soir même.
+          </p>
+          <a
+            href={`${APP}/inscription`}
+            className="mt-5 inline-flex items-center justify-center rounded-full bg-[#f0c24a] px-6 py-3.5 text-base font-extrabold text-[#241a0c] transition hover:brightness-105"
+          >
+            Créer ma boutique — 39 €/mois
+          </a>
+        </div>
+      </div>
+
+      {/* Sur mobile, la sortie reste sous le pouce pendant toute la démo. */}
+      <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/95 px-4 py-3 backdrop-blur transition-transform duration-300 sm:hidden ${sortieVisible ? "translate-y-full" : "translate-y-0"}`}>
+        <a
+          href={`${APP}/inscription`}
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#f0c24a] px-6 py-3.5 text-base font-extrabold text-[#241a0c]"
+        >
+          Créer ma boutique →
+          <span className="text-xs font-semibold opacity-70">39 €/mois</span>
+        </a>
+      </div>
+      <div className="h-24 sm:hidden" />
     </div>
   );
 }
