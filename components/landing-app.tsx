@@ -990,10 +990,21 @@ function Footer() {
   return (
     <footer className="border-t border-black/5 bg-white px-4 py-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 text-[13px] text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          Ti-Boutik — boutiques en ligne pour commerces des Antilles. Édité par
-          Killian Lecrut, Guadeloupe.
-        </p>
+        <div>
+          <p>
+            Ti-Boutik — boutiques en ligne pour commerces des Antilles. Édité par
+            Killian Lecrut, Guadeloupe.
+          </p>
+          <p className="mt-1.5">
+            Un site sur mesure vous conviendrait mieux ?{" "}
+            <a
+              href="https://killian-lecrut.com"
+              className="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-700"
+            >
+              Développeur web en Guadeloupe
+            </a>
+          </p>
+        </div>
         <nav className="flex flex-wrap gap-4">
           <Link href="/fonctions" className="hover:text-zinc-800">
             Fonctions
