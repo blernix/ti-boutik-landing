@@ -998,8 +998,9 @@ function Footer() {
           <p className="mt-1.5">
             Un site sur mesure vous conviendrait mieux ?{" "}
             <a
-              href="https://killian-lecrut.com"
+              href="https://killian-lecrut.com/?utm_source=ti-boutik&utm_medium=site&utm_campaign=portfolio"
               className="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-700"
+              data-umami-event="portfolio-depuis-ti-boutik"
             >
               Développeur web en Guadeloupe
             </a>
