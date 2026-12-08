@@ -1038,9 +1038,10 @@ function MobileBar() {
         </Link>
         <a
           href={LIEN_CREER}
-          className="flex flex-1 items-center justify-center rounded-xl bg-emerald-800 px-3 py-2.5 text-[13.5px] font-bold text-white"
+          className="flex flex-1 flex-col items-center justify-center rounded-xl bg-emerald-800 px-3 py-1.5 text-[13.5px] font-bold leading-tight text-white"
         >
           Créer ma boutique
+          <span className="text-[11px] font-semibold text-white/75">39 €/mois · 0 % commission</span>
         </a>
       </div>
     </div>
