@@ -235,7 +235,7 @@ export default function DemoApp() {
             href={`${APP}/inscription`}
             className="mt-5 inline-flex items-center justify-center rounded-full bg-[#f0c24a] px-6 py-3.5 text-base font-extrabold text-[#241a0c] transition hover:brightness-105"
           >
-            Créer ma boutique — 39 €/mois
+            Créer ma boutique — 1er mois offert
           </a>
         </div>
       </div>
@@ -247,7 +247,7 @@ export default function DemoApp() {
           className="flex w-full items-center justify-center gap-2 rounded-full bg-[#f0c24a] px-6 py-3.5 text-base font-extrabold text-[#241a0c]"
         >
           Créer ma boutique →
-          <span className="text-xs font-semibold opacity-70">39 €/mois</span>
+          <span className="text-xs font-semibold opacity-70">1er mois offert</span>
         </a>
       </div>
       <div className="h-24 sm:hidden" />

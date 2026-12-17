@@ -227,7 +227,7 @@ export default function Fonctions() {
 
         <div className="mt-10 rounded-3xl bg-white p-6 text-center ring-1 ring-black/5 sm:p-8">
           <p className="text-lg font-extrabold">
-            39 €/mois à la publication. 0 € pour créer, 0 % de commission.
+            1er mois offert à la publication, puis 39 €/mois. 0 € pour créer, 0 % de commission.
           </p>
           <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
             <a

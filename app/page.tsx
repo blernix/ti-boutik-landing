@@ -8,7 +8,7 @@ export const metadata: Metadata = {
       "Ti-Boutik — commandes, rendez-vous et locations pour les commerces des Antilles",
   },
   description:
-    "Commande, rendez-vous, réservation : votre boutique prend la forme de votre métier et les demandes arrivent déjà écrites sur WhatsApp. 0 € pour créer, 39 €/mois pour publier, 0 % de commission.",
+    "Commande, rendez-vous, réservation : votre boutique prend la forme de votre métier et les demandes arrivent déjà écrites sur WhatsApp. 0 € pour créer, 1er mois offert à la publication, puis 39 €/mois, 0 % de commission.",
   alternates: {
     canonical: "/",
   },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title:
       "Ti-Boutik — commandes, rendez-vous et locations pour les commerces des Antilles",
     description:
-      "Votre boutique en ligne, les commandes déjà rédigées sur WhatsApp. 0 € pour créer, 39 €/mois pour publier.",
+      "Votre boutique en ligne, les commandes déjà rédigées sur WhatsApp. 0 € pour créer, 1er mois offert à la publication, puis 39 €/mois.",
     url: SITE_URL,
   },
 };

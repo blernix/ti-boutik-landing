@@ -337,7 +337,7 @@ const OBJECTIONS = [
 const FAQ: { q: string; a: string }[] = [
   {
     q: "Combien ça coûte ?",
-    a: "0 € pour créer, puis 39 € par mois seulement quand vous publiez — ou 390 € par an, deux mois offerts. Sans engagement, résiliable en un clic. Aucune commission sur vos ventes : seuls les frais bancaires s'appliquent, sur votre propre compte.",
+    a: "0 € pour créer. Le 1er mois est offert : vous publiez sans carte bancaire, et vous ne payez qu'au bout d'un mois si la boutique vous plaît — puis 39 € par mois, ou 390 € par an (deux mois offerts). Sans engagement, résiliable en un clic. Aucune commission sur vos ventes : seuls les frais bancaires s'appliquent, sur votre propre compte.",
   },
   {
     q: "Est-ce que ça marche pour mon métier ?",
@@ -403,12 +403,12 @@ export default function LandingApp() {
                   <ArrowRight className="h-5 w-5" />
                 </a>
                 <p className="mt-4 text-[22px] font-extrabold tracking-tight">
-                  39 €<span className="text-sm font-bold text-emerald-100/70">/mois</span>
+                  1<sup>er</sup> mois offert
+                  <span className="ml-2 text-sm font-bold text-emerald-100/70">puis 39 €/mois</span>
                 </p>
                 <p className="mt-0.5 text-[13px] font-bold text-amber-200">{active.compte}</p>
                 <p className="mt-1 text-[12px] text-emerald-100/70">
-                  0 € pour créer · aucune commission · vous ne payez qu&apos;à la
-                  publication
+                  0 € pour créer · sans carte bancaire · aucune commission
                 </p>
               </div>
             </FadeIn>
@@ -862,15 +862,17 @@ export default function LandingApp() {
       <section id="tarif" className="scroll-mt-20 mx-auto max-w-3xl px-4 py-14 sm:py-16">
         <FadeIn>
           <h2 className="text-3xl font-extrabold tracking-tight">
-            39 €/mois. Le mois se paie avec deux ou trois ventes de plus.
+            Le 1<sup>er</sup> mois est offert. Ensuite 39 €/mois — le mois se paie avec deux ou trois
+            ventes de plus.
           </h2>
           <div className="mt-8 rounded-3xl bg-white p-6 shadow-xl ring-1 ring-black/5 sm:p-8">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <p className="text-5xl font-extrabold tracking-tight">
-                39 €<span className="text-lg font-bold text-zinc-500">/mois</span>
+                1<sup>er</sup> mois offert
+                <span className="ml-2 text-lg font-bold text-zinc-500">puis 39 €/mois</span>
               </p>
               <p className="text-sm font-semibold text-zinc-500">
-                0 € pour créer · 390 €/an, deux mois offerts
+                0 € pour créer · sans carte · 390 €/an, deux mois offerts
               </p>
             </div>
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
@@ -1041,7 +1043,7 @@ function MobileBar() {
           className="flex flex-1 flex-col items-center justify-center rounded-xl bg-emerald-800 px-3 py-1.5 text-[13.5px] font-bold leading-tight text-white"
         >
           Créer ma boutique
-          <span className="text-[11px] font-semibold text-white/75">39 €/mois · 0 % commission</span>
+          <span className="text-[11px] font-semibold text-white/75">1er mois offert · 0 % commission</span>
         </a>
       </div>
     </div>

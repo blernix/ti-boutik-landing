@@ -29,7 +29,7 @@ export default function CGV() {
           Conditions générales de vente
         </h1>
         <p className="mt-2 text-sm text-zinc-500">
-          Version du 26 octobre 2026 — elles s&apos;appliquent à tout abonnement
+          Version du 17 décembre 2026 — elles s&apos;appliquent à tout abonnement
           souscrit sur ti-boutik.fr.
         </p>
 
@@ -103,7 +103,17 @@ export default function CGV() {
               l&apos;abonnement.
             </p>
             <p className="mt-3">
-              Deux formules, au choix au moment de la publication :{" "}
+              <strong>Offre de lancement : le premier mois de publication est
+              offert</strong>, sans carte bancaire (offre applicable aux boutiques
+              publiées avant le 31 mars 2027). À la fin de ce mois offert, la
+              boutique est mise en pause si aucun abonnement n&apos;a été réglé —
+              sans jours de grâce supplémentaires : deux rappels sont envoyés par
+              e-mail (sept jours puis vingt-quatre heures avant l&apos;échéance).
+              Rien n&apos;est supprimé : la boutique et ses données sont conservées
+              six mois.
+            </p>
+            <p className="mt-3">
+              Ensuite, deux formules, au choix :{" "}
               <strong>39 € par mois</strong> ou <strong>390 € par an</strong>
               (deux mois offerts), montant total prélevé, toutes taxes comprises.
               Sans engagement de durée, elles se renouvellent automatiquement à
