@@ -150,7 +150,7 @@ export default function DemoApp() {
               href="/modeles"
               className="ml-auto shrink-0 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200 transition hover:bg-emerald-50"
             >
-              Voir les 11 modèles →
+              Voir les 15 modèles →
             </Link>
           </div>
         </div>
@@ -228,7 +228,7 @@ export default function DemoApp() {
             Cette boutique pourrait être la vôtre.
           </p>
           <p className="mx-auto mt-2 max-w-md text-sm text-[#f6efe4]/75">
-            Vous choisissez un modèle, vous mettez vos plats et vos prix.
+            Vous choisissez un modèle, vous mettez {metier === "rdv" ? "vos prestations et vos tarifs" : metier === "location" ? "vos biens et vos tarifs" : "vos plats et vos prix"}.
             C&apos;est en ligne le soir même.
           </p>
           <a

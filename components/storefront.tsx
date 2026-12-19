@@ -278,7 +278,7 @@ function ProductCard({
           <h3 className="truncate text-base font-bold tracking-tight">
             {product.name}
           </h3>
-          <p className="mt-1 line-clamp-2 text-sm text-zinc-500">
+          <p className="mt-1 line-clamp-3 text-sm text-zinc-500">
             {product.description}
           </p>
           <p className="mt-2 text-lg font-extrabold text-emerald-700">

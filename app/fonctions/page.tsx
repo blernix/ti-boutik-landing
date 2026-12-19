@@ -32,7 +32,7 @@ const FAMILLES = [
       "Paiement au retrait, ou par carte sur votre compte Stripe.",
       "Acompte : un pourcentage du panier, au-delà d'un seuil que vous fixez.",
       "E-mail de confirmation au client, e-mail d'alerte à vous.",
-      "Lien vers votre fiche Google le lendemain du retrait.",
+      "Une demande d'avis Google part au lendemain du retrait.",
       "Photo, description et ordre d'affichage de chaque article.",
     ],
   },
@@ -78,7 +78,7 @@ const FAMILLES = [
 
 const COMMUN = [
   "Votre adresse votrenom.ti-boutik.fr, en HTTPS.",
-  "Onze modèles interchangeables, sans rien perdre.",
+  "Quinze modèles interchangeables, sans rien perdre.",
   "Photos illimitées, bandeau, page d'accueil personnalisée.",
   "Commandes, rendez-vous ou réservations : une seule boîte, avec référence.",
   "Remboursement de l'acompte et du solde, séparément, quand la carte a servi.",
@@ -106,7 +106,7 @@ export default function Fonctions() {
           Fonctions
         </p>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Tout ce que ça sait faire. Rien de plus.
+          Tout ce que votre boutique peut faire. Rien de plus.
         </h1>
         <p className="mt-3 max-w-2xl text-zinc-600">
           Trois mécaniques, un seul outil. Trouvez votre famille, lisez la liste :

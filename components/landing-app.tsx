@@ -337,7 +337,7 @@ const OBJECTIONS = [
 export const FAQ: { q: string; a: string }[] = [
   {
     q: "Combien ça coûte ?",
-    a: "0 € pour créer. Le 1er mois est offert : vous publiez sans carte bancaire, et vous ne payez qu'au bout d'un mois si la boutique vous plaît — puis 39 € par mois, ou 390 € par an (deux mois offerts). Sans engagement, résiliable en un clic. Aucune commission sur vos ventes : seuls les frais bancaires s'appliquent, sur votre propre compte.",
+    a: "0 € pour créer. Le 1er mois est offert : vous publiez sans carte bancaire, et le premier paiement arrive à la fin de ce mois, si vous continuez — puis 39 € par mois, ou 390 € pour 12 mois. Sans engagement, résiliable en un clic. Aucune commission sur vos ventes : seuls les frais bancaires s'appliquent, sur votre propre compte.",
   },
   {
     q: "Est-ce que ça marche pour mon métier ?",
@@ -349,7 +349,11 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Combien de temps pour être en ligne ?",
-    a: "Une dizaine de minutes pour votre nom, vos prix et vos photos. Relier la carte bancaire prend quelques minutes de plus, et c'est facultatif. Vous ne payez qu'au moment de publier.",
+    a: "Une dizaine de minutes pour votre nom, vos prix et vos photos. Relier la carte bancaire prend quelques minutes de plus, et c'est facultatif. Vous publiez sans rien payer : le premier paiement n'arrive qu'à la fin du mois offert, si vous continuez.",
+  },
+  {
+    q: "Que se passe-t-il à la fin du mois offert ?",
+    a: "Vous choisissez : 39 € par mois, ou 390 € pour 12 mois. Sans règlement, la boutique est mise en pause — rien n'est supprimé, vos articles et vos photos restent.",
   },
   {
     q: "Mes clients doivent-ils créer un compte ?",
@@ -998,6 +1002,22 @@ export function Footer() {
             Killian Lecrut, Guadeloupe.
           </p>
           <p className="mt-1.5">
+            Une question ?{" "}
+            <a
+              href="https://wa.me/590691244857"
+              className="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-700"
+            >
+              WhatsApp +590 691 24 48 57
+            </a>{" "}
+            ·{" "}
+            <a
+              href="mailto:contact@ti-boutik.fr"
+              className="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-700"
+            >
+              contact@ti-boutik.fr
+            </a>
+          </p>
+          <p className="mt-1.5">
             Un site sur mesure vous conviendrait mieux ?{" "}
             <a
               href="https://killian-lecrut.com/?utm_source=ti-boutik&utm_medium=site&utm_campaign=portfolio"
@@ -1043,7 +1063,7 @@ export function MobileBar() {
           className="flex flex-1 flex-col items-center justify-center rounded-xl bg-emerald-800 px-3 py-1.5 text-[13.5px] font-bold leading-tight text-white"
         >
           Créer ma boutique
-          <span className="text-[11px] font-semibold text-white/75">1er mois offert · 0 % commission</span>
+          <span className="text-[11px] font-semibold text-white/75">1<sup>er</sup> mois offert · puis 39 €/mois</span>
         </a>
       </div>
     </div>

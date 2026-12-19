@@ -36,7 +36,7 @@ const jsonLd = {
     "Antilles françaises",
   ],
   priceRange: "€€",
-  email: "killian.lecrut@gmail.com",
+  email: "contact@ti-boutik.fr",
   telephone: "+590691244857",
 };
 

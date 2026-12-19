@@ -71,17 +71,17 @@ const ESSENTIEL = [
   {
     titre: "Rappel de rendez-vous",
     texte:
-      "Le client reçoit sa confirmation, puis un rappel par e-mail. Le lien de votre fiche Google part avec le dernier message.",
+      "Le client reçoit sa confirmation, puis un rappel par e-mail. Après la vente ou le rendez-vous, une demande d'avis Google part avec le dernier message.",
   },
   {
     titre: "Trouvable sur Google",
     texte:
-      "Adresse, horaires, prix et photos sont écrits en données structurées, avec le lien vers votre fiche Google.",
+      "Adresse, horaires, prix et photos sont écrits en données structurées pour être trouvés sur Google. Vous pouvez coller votre lien d'avis Google : il part au client après une vente.",
   },
   {
     titre: "Assistant IA en option",
     texte:
-      "10 €/mois ou 90 €/an. Il modifie votre boutique à votre place ; il ne répond pas à vos clients.",
+      "10 €/mois ou 90 €/an (trois mois offerts à l'année), offert deux mois avec l'abonnement annuel. Il modifie votre boutique à votre place ; il ne répond pas à vos clients. Il s'appuie sur une IA externe (DeepSeek) : les consignes que vous écrivez lui sont transmises.",
   },
 ];
 
@@ -156,6 +156,15 @@ function Rail() {
     return () => window.clearInterval(minuteur);
   }, []);
 
+  const bouger = (sens: number) => {
+    const el = rail.current;
+    if (!el) return;
+    pause.current = true;
+    const carte = el.querySelector<HTMLElement>("[data-carte]");
+    el.scrollBy({ left: sens * ((carte?.offsetWidth ?? 300) + 16), behavior: "smooth" });
+    window.setTimeout(() => (pause.current = false), 1200);
+  };
+
   return (
     <>
       <div
@@ -189,9 +198,29 @@ function Rail() {
           </a>
         ))}
       </div>
-      <p className="px-4 pt-1 text-[12.5px] text-[#8c8679] lg:px-6">
-        Faites défiler la rangée. Chaque carte ouvre la boutique.
-      </p>
+      <div className="flex items-center justify-between gap-3 px-4 pt-1 lg:px-6">
+        <p className="text-[12.5px] text-[#8c8679]">
+          Quinze modèles. Chaque carte ouvre une boutique d&apos;exemple.
+        </p>
+        <div className="flex shrink-0 gap-1.5">
+          <button
+            type="button"
+            onClick={() => bouger(-1)}
+            aria-label="Modèles précédents"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-[#13231d] transition hover:border-black/30"
+          >
+            <ArrowRight className="h-4 w-4 rotate-180" />
+          </button>
+          <button
+            type="button"
+            onClick={() => bouger(1)}
+            aria-label="Modèles suivants"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-[#13231d] transition hover:border-black/30"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
     </>
   );
 }
@@ -202,10 +231,10 @@ export default function LandingRefonte() {
       <SiteHeader clair />
 
       {/* ============ HERO ============ */}
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-6 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-12 lg:pb-20 lg:pt-12">
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-4 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-12 lg:pb-20 lg:pt-12">
         <div>
-          <Eyebrow>Votre boutique en ligne, reliée à votre WhatsApp</Eyebrow>
-          <h1 className="mt-3 text-[38px] font-bold leading-[1.04] tracking-[-1.2px] sm:text-[46px] lg:text-[44px] lg:leading-[1.05]">
+          <Eyebrow>Commandes, rendez-vous, locations</Eyebrow>
+          <h1 className="mt-2.5 text-[33px] font-bold leading-[1.04] tracking-[-1.1px] sm:text-[46px] lg:text-[44px] lg:leading-[1.05]">
             Votre boutique en ligne,
             <br />
             <span className="rf-serif text-[1.02em]">reliée à votre WhatsApp.</span>
@@ -215,7 +244,7 @@ export default function LandingRefonte() {
             arrive déjà rédigée sur votre WhatsApp.
           </p>
 
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5">
             <Fait>En ligne en 10 minutes</Fait>
             <Fait>0 % de commission</Fait>
             <Fait>
@@ -223,7 +252,7 @@ export default function LandingRefonte() {
             </Fait>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-5">
+          <div className="mt-5 flex flex-wrap items-center gap-4">
             <a
               href={LIEN_CREER}
               className="inline-flex items-center gap-2.5 rounded-full bg-[#0b3b2e] px-6 py-3.5 text-[15px] font-bold text-white transition hover:bg-[#0d4a3a]"
@@ -232,13 +261,13 @@ export default function LandingRefonte() {
             </a>
             <Link
               href="/demo"
-              className="text-[15px] font-bold text-[#13231d] underline decoration-black/35 underline-offset-[5px] transition hover:decoration-black"
+              className="inline-flex min-h-[44px] items-center px-1 text-[15px] font-bold text-[#13231d] underline decoration-black/35 underline-offset-[5px] transition hover:decoration-black"
             >
               Voir la démo
             </Link>
           </div>
-          <p className="mt-3.5 text-[13.5px] text-[#6c6a61]">
-            Puis 39 €/mois. Trois ventes à 15 € couvrent le mois.
+          <p className="mt-3 text-[14.5px] font-medium text-[#3f3d37]">
+            Puis 39 €/mois. Trois commandes de 15 € dépassent le prix du mois.
           </p>
         </div>
 
@@ -267,7 +296,7 @@ export default function LandingRefonte() {
                 <div className="flex items-center justify-between">
                   <p className="text-[13px] font-bold">Nouvelle · retrait 12 h 30</p>
                   <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[10.5px] font-semibold text-[#007956]">
-                    Carte en ligne
+                    Payé par carte
                   </span>
                 </div>
                 <p className="mt-2 text-[13px] text-[#6c6a61]">
@@ -289,13 +318,13 @@ export default function LandingRefonte() {
 
               <div className="mt-3 rounded-2xl border border-black/10 p-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-[13px] font-bold">Rendez-vous · mar. 22, 8 h 30</p>
+                  <p className="text-[13px] font-bold">Nouvelle · retrait 18 h 00</p>
                   <span className="rounded-full bg-black/5 px-2.5 py-1 text-[10.5px] font-semibold text-zinc-600">
                     Sur place
                   </span>
                 </div>
                 <p className="mt-2 text-[13px] text-[#6c6a61]">
-                  Tresses longues · 90 min — 45,00 €
+                  Lambi grillé ×1 · Jus local ×2 — 30,00 €
                 </p>
               </div>
 
@@ -314,7 +343,7 @@ export default function LandingRefonte() {
         <Eyebrow>Trois façons de travailler</Eyebrow>
         <h2 className="mt-3 max-w-[760px] text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[40px] lg:tracking-[-1.2px]">
           Vous vendez, recevez ou louez.{" "}
-          <span className="rf-serif">Une seule page.</span>
+          <span className="rf-serif">Une adresse publique.</span>
         </h2>
 
         <div className="mt-6 grid gap-4 lg:mt-9 lg:grid-cols-3 lg:gap-5">
@@ -334,9 +363,9 @@ export default function LandingRefonte() {
                 <p className="mt-1.5 text-[14px] leading-[1.45] text-[#6c6a61]">{f.texte}</p>
                 <a
                   href={exemple(f.peau)}
-                  className="mt-3 inline-block text-[13.5px] font-bold text-[#007956] underline decoration-[#007956]/35 underline-offset-4 hover:decoration-[#007956]"
+                  className="mt-2 inline-flex min-h-[44px] items-center text-[13.5px] font-bold text-[#007956] underline decoration-[#007956]/35 underline-offset-4 hover:decoration-[#007956]"
                 >
-                  Ouvrir la boutique
+                  Ouvrir la boutique d&apos;exemple
                 </a>
               </div>
             </article>
@@ -510,7 +539,7 @@ export default function LandingRefonte() {
                   </div>
                   <p className="mt-2 text-[14.5px] leading-[1.5] text-zinc-700">
                     Le client reçoit sa confirmation par e-mail. Pour un rendez-vous, un rappel
-                    part avant l&apos;heure. Le lien de votre fiche Google suit avec le dernier
+                    part avant l&apos;heure. Une demande d&apos;avis Google suit avec le dernier
                     message.
                   </p>
                 </div>
@@ -575,7 +604,8 @@ export default function LandingRefonte() {
                 39 €<span className="text-base font-bold text-zinc-500"> / mois</span>
               </p>
               <p className="mt-2 text-[13.5px] leading-[1.5] text-[#6c6a61]">
-                Sans engagement, résiliable en un clic. Trois ventes à 15 € couvrent le mois.
+                Sans engagement, résiliable en un clic. Trois commandes de 15 € dépassent le prix du
+                mois.
               </p>
             </div>
             <div className="rounded-2xl border border-[#007956]/30 bg-white p-5">
@@ -586,10 +616,16 @@ export default function LandingRefonte() {
                 390 €<span className="text-base font-bold text-zinc-500"> / an</span>
               </p>
               <p className="mt-2 text-[13.5px] leading-[1.5] text-[#6c6a61]">
-                Deux mois offerts par rapport au mois : 32,50 € par mois.
+                Le 1<sup className="text-[.7em]">er</sup> mois offert s&apos;ajoute : 13 mois pour
+                390 €, soit 30 € par mois.
               </p>
             </div>
           </div>
+
+          <p className="mt-3 text-[12.5px] leading-[1.5] text-[#8c8679]">
+            L&apos;abonnement n&apos;est pas remboursable au prorata : résilier arrête le
+            renouvellement, la période en cours reste due.
+          </p>
 
           <div className="mt-5 rounded-3xl bg-white p-6 shadow-xl ring-1 ring-black/5 sm:p-8">
             <p className="text-[13px] font-semibold text-zinc-500">
@@ -617,7 +653,7 @@ export default function LandingRefonte() {
               </Link>
             </p>
             <p className="mt-2 text-center text-[13px] text-zinc-500">
-              Option assistant : 10 €/mois ou 90 €/an.{" "}
+              Option assistant : 10 €/mois ou 90 €/an (trois mois offerts à l&apos;année).{" "}
               <Link href="/fonctions" className="underline underline-offset-4">
                 Le détail des fonctions
               </Link>

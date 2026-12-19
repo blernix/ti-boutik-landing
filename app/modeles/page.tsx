@@ -61,8 +61,8 @@ export default function Modeles() {
         <p className="mt-3 max-w-2xl text-zinc-600">
           Vous choisissez l&apos;allure, pas le contenu : les plats, les prix et
           les photos suivent quand vous changez de modèle. Cliquez sur un
-          modèle pour l&apos;ouvrir en immersion : c&apos;est la vraie boutique,
-          telle que la verrait votre client.
+          modèle pour l&apos;ouvrir en immersion : c&apos;est une boutique de
+          démonstration, telle que la verrait votre client.
         </p>
 
         {/* --- Comptoir : sept modèles, chacun une vraie boutique ouverte --- */}
@@ -72,7 +72,7 @@ export default function Modeles() {
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600">
             La même maison — mêmes plats, mêmes prix — vue avec sept modèles.
-            Cliquez : ce sont de vraies boutiques de l&apos;application.
+            Cliquez : ce sont des boutiques de démonstration de l&apos;application.
           </p>
 
           <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
