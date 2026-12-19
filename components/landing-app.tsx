@@ -302,7 +302,7 @@ const FAMILLES: Famille[] = [
   },
 ];
 
-const INCLUS = [
+export const INCLUS = [
   "Votre adresse votrenom.ti-boutik.fr",
   "Carte, prestations ou biens, photos illimitées",
   "Stock, options, créneaux, horaires",
@@ -334,7 +334,7 @@ const OBJECTIONS = [
   },
 ];
 
-const FAQ: { q: string; a: string }[] = [
+export const FAQ: { q: string; a: string }[] = [
   {
     q: "Combien ça coûte ?",
     a: "0 € pour créer. Le 1er mois est offert : vous publiez sans carte bancaire, et vous ne payez qu'au bout d'un mois si la boutique vous plaît — puis 39 € par mois, ou 390 € par an (deux mois offerts). Sans engagement, résiliable en un clic. Aucune commission sur vos ventes : seuls les frais bancaires s'appliquent, sur votre propre compte.",
@@ -988,7 +988,7 @@ export default function LandingApp() {
 
 /* ---------- Coquille ---------- */
 
-function Footer() {
+export function Footer() {
   return (
     <footer className="border-t border-black/5 bg-white px-4 py-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 text-[13px] text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
@@ -1027,7 +1027,7 @@ function Footer() {
   );
 }
 
-function MobileBar() {
+export function MobileBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-white/95 px-3 py-2.5 backdrop-blur sm:hidden">
       <div className="flex items-center gap-2">

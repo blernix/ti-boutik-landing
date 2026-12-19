@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Landing from "@/components/landing-app";
+import Landing from "@/components/landing-refonte";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {

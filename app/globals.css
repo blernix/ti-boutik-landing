@@ -115,3 +115,84 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Refonte de l'accueil (19/12/2026) ---------- */
+
+/* Le mot clé des titres, en serif italique (même geste que la référence). */
+.rf-serif {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+/* Le carrousel des habillages : deux fois la même liste, défilement lent,
+   pause au survol et au focus, arrêt si l'utilisateur réduit le mouvement. */
+@keyframes rf-defile {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.rf-rail {
+  display: flex;
+  width: max-content;
+  animation: rf-defile 46s linear infinite;
+}
+.rf-rail-cadre:hover .rf-rail,
+.rf-rail-cadre:focus-within .rf-rail {
+  animation-play-state: paused;
+}
+
+/* Le bloc « vivant » : côté commerçant, les trois reçus s'allument l'un
+   après l'autre (l'espace, l'e-mail, le WhatsApp), puis on recommence. */
+@keyframes rf-recu {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(6px);
+  }
+  9%,
+  55% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rf-recu {
+  animation: rf-recu 12s ease-in-out infinite both;
+}
+.rf-recu-2 {
+  animation-delay: 2.6s;
+}
+.rf-recu-3 {
+  animation-delay: 5.2s;
+}
+@keyframes rf-pouls {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  5% {
+    transform: scale(1.03);
+  }
+  10% {
+    transform: scale(1);
+  }
+}
+.rf-tel-pouls {
+  animation: rf-pouls 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-rail,
+  .rf-recu,
+  .rf-tel-pouls {
+    animation: none;
+  }
+  .rf-recu {
+    opacity: 1;
+    transform: none;
+  }
+}

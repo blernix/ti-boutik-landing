@@ -1,0 +1,515 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import SiteHeader from "@/components/site-header";
+import { FAQ, INCLUS, Footer, MobileBar } from "@/components/landing-app";
+
+/* Accueil refonte (19/12/2026) — maquette validée par Killian.
+ *
+ * Ce que la page montre d'abord : une vraie boutique sur téléphone (capture de
+ * la démo), les trois familles en captures réelles (commande, rendez-vous,
+ * location), les onze habillages qui défilent, puis le trajet d'une demande —
+ * le client remplit son panier, le commerçant reçoit dans son espace, par
+ * e-mail et sur WhatsApp (les trois cartes s'allument tour à tour, en CSS).
+ *
+ * Rien n'est une promesse nouvelle : les phrase sont celles de ti-boutik.fr.
+ * Les images sont des captures de ti-boutik.fr/demo et de /apercus.
+ */
+
+const APP_URL = "https://app.ti-boutik.fr";
+const LIEN_CREER = `${APP_URL}/inscription`;
+
+/* Les onze modèles, tels que /modeles les nomme. Chemin de l'aperçu =
+   /apercus/<peau>.jpg ; le clic ouvre la vraie boutique de l'application. */
+const HABILLAGES: { peau: string; nom: string }[] = [
+  { peau: "woule", nom: "Woulé" },
+  { peau: "zetwal", nom: "Zétwal" },
+  { peau: "kannot", nom: "Kannòt" },
+  { peau: "bwaflote", nom: "Bwa Floté" },
+  { peau: "neon", nom: "Néon" },
+  { peau: "retro", nom: "Rétro" },
+  { peau: "papier", nom: "Papier" },
+  { peau: "magazine", nom: "Magazine" },
+  { peau: "nature", nom: "Bistrot nature" },
+  { peau: "brutaliste", nom: "Brutaliste" },
+  { peau: "demo", nom: "Design simple" },
+];
+
+const FAMILLES: { titre: string; texte: string; img: string; pos: string; alt: string }[] = [
+  {
+    titre: "Une commande",
+    texte:
+      "Le client compose son panier, choisit son créneau de retrait, et envoie sur WhatsApp.",
+    img: "/refonte/demo-panier.jpg",
+    pos: "center 55%",
+    alt: "Panier ouvert sur la boutique de démonstration de ti-boutik",
+  },
+  {
+    pos: "top",
+    titre: "Un rendez-vous",
+    texte:
+      "Vos prestations, vos durées, les créneaux libres calculés seuls. La demande arrive écrite.",
+    img: "/refonte/demo-rdv.jpg",
+    alt: "Page de rendez-vous du salon de démonstration Kannòt",
+  },
+  {
+    pos: "top",
+    titre: "Une réservation",
+    texte:
+      "Vos dates, le prix calculé tout seul — et la demande part sur WhatsApp, avec la référence.",
+    img: "/refonte/demo-location.jpg",
+    alt: "Page de réservation du loueur de démonstration Kanoé Kreyol",
+  },
+];
+
+const ESSENTIEL = [
+  {
+    titre: "Acompte et paiement en ligne",
+    texte:
+      "Encaissement sur place par défaut ; la carte est une option, sur votre propre compte Stripe. Acompte possible avant de confirmer.",
+  },
+  {
+    titre: "Rappel de rendez-vous",
+    texte:
+      "Le client reçoit sa confirmation, puis un rappel par e-mail. Le lien de votre fiche Google part avec l'e-mail de fin.",
+  },
+  {
+    titre: "Construite pour être trouvée sur Google",
+    texte:
+      "Adresse, horaires, prix et photos en données structurées, plus le lien vers votre fiche Google.",
+  },
+  {
+    titre: "Assistant IA en option",
+    texte:
+      "10 €/mois ou 90 €/an : il modifie votre boutique à votre place. Il ne parle jamais à vos clients.",
+  },
+];
+
+/* Le message WhatsApp tel que l'application l'écrit (lib/whatsapp.ts). */
+const MESSAGE_WHATSAPP = `Bonjour Kaz à manjé, je commande :
+• 1 × Poulet boucané
+• 1 × Fricassée de chatrou
+
+Total : 40,00 €
+Paiement : carte bancaire, en ligne
+À emporter
+Retrait : 12 h 30`;
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c8679]">
+      <span aria-hidden="true" className="inline-block h-[2px] w-3.5 rounded-full bg-[#ffe586]" />
+      {children}
+    </p>
+  );
+}
+
+function Fait({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="flex items-center gap-2 text-[14.5px] font-semibold text-[#13231d]">
+      <span
+        aria-hidden="true"
+        className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#007956] text-white"
+      >
+        <Check className="h-3 w-3" strokeWidth={3} />
+      </span>
+      {children}
+    </span>
+  );
+}
+
+export default function LandingRefonte() {
+  return (
+    <div className="min-h-screen bg-cream pb-24 text-[#13231d] sm:pb-0">
+      <SiteHeader clair />
+
+      {/* ============ HERO ============ */}
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-6 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-12 lg:pb-20 lg:pt-12">
+        <div>
+          <Eyebrow>Votre boutique en ligne, reliée à votre WhatsApp</Eyebrow>
+          <h1 className="mt-3 text-[38px] font-bold leading-[1.04] tracking-[-1.2px] sm:text-[46px] lg:text-[44px] lg:leading-[1.05]">
+            Votre boutique en ligne,
+            <br />
+            <span className="rf-serif text-[1.02em]">reliée à votre WhatsApp.</span>
+          </h1>
+          <p className="mt-3.5 max-w-[500px] text-[16px] leading-[1.5] text-[#6c6a61] lg:mt-5 lg:text-[18.5px]">
+            Vos articles, vos prix, vos horaires. Votre client choisit — et la
+            demande arrive <b className="font-bold text-[#13231d]">déjà rédigée</b> sur
+            votre WhatsApp.
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+            <Fait>En ligne en 10 minutes</Fait>
+            <Fait>0 % de commission</Fait>
+            <Fait>
+              1<sup className="text-[.6em]">er</sup> mois offert, sans carte
+            </Fait>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-5">
+            <a
+              href={LIEN_CREER}
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#0b3b2e] px-6 py-3.5 text-[15px] font-bold text-white transition hover:bg-[#0d4a3a]"
+            >
+              Créer ma boutique <ArrowRight className="h-4 w-4" />
+            </a>
+            <Link
+              href="/demo"
+              className="text-[15px] font-bold text-[#13231d] underline decoration-black/35 underline-offset-[5px] transition hover:decoration-black"
+            >
+              Voir la démo
+            </Link>
+          </div>
+          <p className="mt-3.5 text-[13.5px] text-[#6c6a61]">
+            Puis 39 €/mois. Trois ventes à 15 € couvrent le mois.
+          </p>
+        </div>
+
+        {/* Visuel : capture réelle de la boutique de démonstration. */}
+        <div className="relative flex justify-center py-4">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[8%] inset-y-6 rounded-[44px] bg-gradient-to-br from-[#e4efe8] to-[#f3f0e2]"
+          />
+          <div className="relative w-[min(250px,72%)] overflow-hidden rounded-[34px] border-[7px] border-[#10231c] bg-[#10231c] shadow-[0_40px_80px_-40px_rgba(11,59,46,.55)] lg:w-[min(330px,72%)] lg:rounded-[42px] lg:border-[9px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/refonte/hero-boutique.jpg"
+              alt="La boutique de démonstration Kaz à manjé sur un téléphone"
+              className="block h-[480px] w-full object-cover object-top lg:h-[640px]"
+            />
+          </div>
+          <div className="absolute left-1.5 top-3.5 max-w-[200px] rounded-2xl border border-black/10 bg-white px-3 py-2.5 shadow-[0_18px_40px_-22px_rgba(19,35,29,.45)] lg:left-0 lg:top-24 lg:max-w-[250px] lg:px-3.5 lg:py-3">
+            <p className="flex items-center gap-2 text-[10.5px] font-extrabold uppercase tracking-[0.08em] text-[#007956] lg:text-[11px]">
+              <span className="inline-block h-2 w-2 rounded-full bg-[#25d366]" />
+              Demande reçue
+            </p>
+            <p className="mt-1 text-[13.5px] font-bold lg:text-[14.5px]">2 articles · 40,00 €</p>
+            <p className="mt-0.5 text-[12px] text-[#6c6a61] lg:text-[13px]">
+              Retrait 12 h 30 · Réf. TB-1042
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl border-t border-black/10" />
+
+      {/* ============ TROIS FAMILLES ============ */}
+      <section className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
+        <Eyebrow>Trois façons de travailler</Eyebrow>
+        <h2 className="mt-3 max-w-[760px] text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[40px] lg:tracking-[-1.2px]">
+          Vous vendez, recevez ou louez.{" "}
+          <span className="rf-serif">Une seule page.</span>
+        </h2>
+
+        <div className="mt-6 grid gap-4 lg:mt-9 lg:grid-cols-3 lg:gap-5">
+          {FAMILLES.map((f) => (
+            <article
+              key={f.titre}
+              className="overflow-hidden rounded-3xl border border-black/10 bg-white"
+            >
+              <div className="flex h-[300px] justify-center overflow-hidden bg-[#0f2a22] lg:h-[330px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={f.img} alt={f.alt} loading="lazy" style={{ objectPosition: f.pos }} className="h-full w-full object-cover" />
+              </div>
+              <div className="px-5 pb-5 pt-5 lg:px-6 lg:pb-6">
+                <h3 className="text-[19px] font-bold tracking-[-0.3px]">{f.titre}</h3>
+                <p className="mt-1.5 text-[14px] leading-[1.45] text-[#6c6a61]">{f.texte}</p>
+                <Link
+                  href="/demo"
+                  className="mt-3 inline-block text-[13.5px] font-bold text-[#007956] underline decoration-[#007956]/35 underline-offset-4 hover:decoration-[#007956]"
+                >
+                  Ouvrir la démo
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ CARROUSEL DES HABILLAGES ============ */}
+      <section className="border-t border-black/10 py-14 lg:py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <Eyebrow>Onze habillages</Eyebrow>
+          <h2 className="mt-3 max-w-[760px] text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[40px] lg:tracking-[-1.2px]">
+            Chaque boutique a <span className="rf-serif">son propre style.</span>
+          </h2>
+          <p className="mt-3.5 max-w-[600px] text-[14.5px] leading-[1.5] text-[#6c6a61] lg:text-[16px]">
+            Onze modèles, trois familles. Même outil, jamais le même visage — et tout se
+            règle depuis votre téléphone.
+          </p>
+        </div>
+
+        <div className="rf-rail-cadre mt-5 overflow-hidden py-3 lg:mt-6">
+          <div className="rf-rail">
+            {[...HABILLAGES, ...HABILLAGES].map((h, i) => (
+              <a
+                key={`${h.peau}-${i}`}
+                href={`${APP_URL}/exemples/${h.peau}`}
+                aria-label={`Ouvrir la démo du modèle ${h.nom}`}
+                className="relative mr-4 block h-[170px] w-[270px] shrink-0 overflow-hidden rounded-2xl border border-black/10 bg-[#0f2a22] shadow-[0_24px_50px_-34px_rgba(19,35,29,.5)] lg:mr-5 lg:h-[213px] lg:w-[340px]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/apercus/${h.peau}.jpg`}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <span className="absolute bottom-3 left-3 rounded-full bg-[rgba(10,24,20,.78)] px-2.5 py-1.5 text-[12px] font-bold text-white">
+                  {h.nom}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="mx-auto flex max-w-6xl items-center gap-2.5 px-4 pt-3 text-[12.5px] text-[#8c8679]">
+          <span className="h-1 w-[26px] rounded-full bg-[#007956]" />
+          <span className="h-1 w-[18px] rounded-full bg-black/10" />
+          <span className="h-1 w-[18px] rounded-full bg-black/10" />
+          <span className="h-1 w-[18px] rounded-full bg-black/10" />
+          <span className="ml-2.5">
+            Défilement automatique, pause au survol — chaque carte ouvre sa démo
+          </span>
+        </div>
+      </section>
+
+      {/* ============ PARCOURS (bloc vivant) ============ */}
+      <section className="border-t border-black/10 py-14 lg:py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <Eyebrow>Du panier à votre WhatsApp</Eyebrow>
+          <h2 className="mt-3 max-w-[760px] text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[40px] lg:tracking-[-1.2px]">
+            Ce que votre client fait.{" "}
+            <span className="rf-serif">Ce que vous recevez.</span>
+          </h2>
+
+          <div className="mt-6 grid gap-8 lg:mt-9 lg:grid-cols-[.85fr_1.15fr] lg:gap-12">
+            {/* Côté client */}
+            <div>
+              <p className="mb-3.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679]">
+                Côté client
+              </p>
+              <div className="rf-tel-pouls mx-auto w-[min(250px,80%)] overflow-hidden rounded-[36px] border-8 border-[#10231c] bg-[#10231c] shadow-[0_30px_60px_-38px_rgba(11,59,46,.55)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/refonte/demo-panier.jpg"
+                  alt="Panier d'une boutique de démonstration, avec le bouton Commander via WhatsApp"
+                  className="block h-[440px] w-full object-cover object-top lg:h-[500px]"
+                />
+              </div>
+              <ol className="mt-4 flex flex-col gap-1.5 text-[12.5px] text-[#6c6a61] lg:text-[13px]">
+                <li>
+                  <b className="text-[#13231d]">1</b> Il choisit ses articles
+                </li>
+                <li>
+                  <b className="text-[#13231d]">2</b> Il valide son créneau
+                </li>
+                <li>
+                  <b className="text-[#13231d]">3</b> Le message WhatsApp s&apos;ouvre, déjà rédigé
+                </li>
+              </ol>
+            </div>
+
+            {/* Côté commerçant */}
+            <div>
+              <p className="mb-3.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679]">
+                Côté commerçant{" "}
+                <span className="font-semibold normal-case tracking-normal text-[#8c8679]">
+                  — votre espace, votre e-mail, votre WhatsApp
+                </span>
+              </p>
+
+              <div className="flex flex-col gap-4">
+                <div className="rf-recu rounded-2xl border border-black/10 bg-white px-5 py-4 shadow-[0_20px_44px_-34px_rgba(19,35,29,.45)]">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[12px] font-extrabold uppercase tracking-[0.09em] text-[#8c8679]">
+                      Dans votre espace
+                    </p>
+                    <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[11px] font-semibold text-[#007956]">
+                      Nouvelle
+                    </span>
+                  </div>
+                  <p className="mt-2 text-[14.5px] font-bold">Kaz à manjé · Commande du jour</p>
+                  <p className="mt-0.5 text-[13px] text-[#6c6a61]">
+                    Poulet boucané ×1 · Fricassée de chatrou ×1 — 40,00 € · Carte en ligne ·
+                    Retrait 12 h 30
+                  </p>
+                </div>
+
+                <div className="rf-recu rf-recu-2 rounded-2xl border border-black/10 bg-white px-5 py-4 shadow-[0_20px_44px_-34px_rgba(19,35,29,.45)]">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[12px] font-extrabold uppercase tracking-[0.09em] text-[#8c8679]">
+                      Par e-mail
+                    </p>
+                    <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[11px] font-semibold text-[#007956]">
+                      Envoyé
+                    </span>
+                  </div>
+                  <p className="mt-2 text-[14.5px] font-bold">
+                    Objet : Commande reçue chez Kaz à manjé
+                  </p>
+                  <table className="mt-2 w-full border-collapse text-[13.5px]">
+                    <tbody>
+                      <tr className="border-b border-dashed border-black/10">
+                        <td className="py-1 text-[#6c6a61]">Poulet boucané</td>
+                        <td className="py-1 text-right font-semibold">18,00 €</td>
+                      </tr>
+                      <tr className="border-b border-dashed border-black/10">
+                        <td className="py-1 text-[#6c6a61]">Fricassée de chatrou</td>
+                        <td className="py-1 text-right font-semibold">22,00 €</td>
+                      </tr>
+                      <tr>
+                        <td className="py-1 font-bold">Total</td>
+                        <td className="py-1 text-right font-extrabold">40,00 €</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p className="mt-2 text-[13px] text-[#6c6a61]">
+                    Le lien de votre fiche Google part avec l&apos;e-mail de fin : le client
+                    peut laisser son avis sans que vous le demandiez.
+                  </p>
+                </div>
+
+                <div className="rf-recu rf-recu-3 rounded-2xl border border-black/10 bg-white px-5 py-4 shadow-[0_20px_44px_-34px_rgba(19,35,29,.45)]">
+                  <p className="text-[12px] font-extrabold uppercase tracking-[0.09em] text-[#8c8679]">
+                    Sur votre WhatsApp
+                  </p>
+                  <div className="mt-2 whitespace-pre-line rounded-2xl rounded-tr-[4px] bg-[#dcf8c6] px-3.5 py-3 text-[13.5px] leading-[1.42]">
+                    {MESSAGE_WHATSAPP}
+                    <span className="mt-1 block text-right text-[11px] text-[#5a6f63]">
+                      12:07
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ L'ESSENTIEL ============ */}
+      <section className="border-t border-black/10 py-14 lg:py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <Eyebrow>L&apos;essentiel, sans jargon</Eyebrow>
+          <h2 className="mt-3 max-w-[760px] text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[40px] lg:tracking-[-1.2px]">
+            Ce qui vous fait gagner du temps,{" "}
+            <span className="rf-serif">sans l&apos;expliquer trois fois.</span>
+          </h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:mt-9 lg:gap-5">
+            {ESSENTIEL.map((e) => (
+              <div key={e.titre} className="rounded-2xl border border-black/10 bg-white p-5">
+                <h3 className="text-[17px] font-bold tracking-[-0.2px]">{e.titre}</h3>
+                <p className="mt-1.5 text-[14px] leading-[1.5] text-[#6c6a61]">{e.texte}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ TARIF ============ */}
+      <section id="tarif" className="scroll-mt-20 border-t border-black/10 py-14 lg:py-20">
+        <div className="mx-auto max-w-3xl px-4">
+          <Eyebrow>Le prix</Eyebrow>
+          <h2 className="mt-3 text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[36px] lg:tracking-[-1px]">
+            Le 1<sup className="text-[.6em]">er</sup> mois est offert. Ensuite 39 €/mois —{" "}
+            <span className="rf-serif">le mois se paie avec deux ou trois ventes de plus.</span>
+          </h2>
+          <div className="mt-7 rounded-3xl bg-white p-6 shadow-xl ring-1 ring-black/5 sm:p-8">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <p className="text-4xl font-extrabold tracking-tight lg:text-5xl">
+                1<sup>er</sup> mois offert
+                <span className="ml-2 text-lg font-bold text-zinc-500">puis 39 €/mois</span>
+              </p>
+              <p className="text-sm font-semibold text-zinc-500">
+                0 € pour créer · sans carte · 390 €/an, deux mois offerts
+              </p>
+            </div>
+            <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+              {INCLUS.map((p) => (
+                <li key={p} className="flex items-start gap-2 text-[14px] text-zinc-700">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={LIEN_CREER}
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#0b3b2e] px-6 py-3.5 text-base font-bold text-white transition hover:bg-[#0d4a3a]"
+            >
+              Créer ma boutique
+              <ArrowRight className="h-5 w-5" />
+            </a>
+            <p className="mt-3 text-center text-[13px] text-zinc-500">
+              Onze modèles au choix, interchangeables à tout moment.{" "}
+              <Link href="/modeles" className="underline underline-offset-4">
+                Les voir
+              </Link>
+            </p>
+            <p className="mt-2 text-center text-[13px] text-zinc-500">
+              Option assistant : 10 €/mois ou 90 €/an.{" "}
+              <Link href="/fonctions" className="underline underline-offset-4">
+                Tout ce que ça fait
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ FAQ ============ */}
+      <section id="faq" className="scroll-mt-20 border-t border-black/10 py-14 lg:py-20">
+        <div className="mx-auto max-w-2xl px-4">
+          <Eyebrow>Questions fréquentes</Eyebrow>
+          <h2 className="mt-3 text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[36px]">
+            Les questions qu&apos;on se pose <span className="rf-serif">avant de commencer.</span>
+          </h2>
+          <div className="mt-6 space-y-2">
+            {FAQ.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-2xl border border-black/10 bg-white px-5 py-4 open:shadow-lg"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-bold [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span
+                    aria-hidden="true"
+                    className="text-zinc-400 transition group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2.5 text-[14px] leading-relaxed text-zinc-600">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ APPEL FINAL ============ */}
+      <section className="bg-[#0b3b2e] px-4 py-16 text-white lg:py-20">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 className="max-w-[640px] text-[27px] font-bold leading-[1.08] tracking-[-0.6px] lg:text-[36px]">
+              Préparez votre boutique ce soir,{" "}
+              <span className="rf-serif text-[#ffe586]">publiez-la quand elle est prête.</span>
+            </h2>
+            <p className="mt-3 text-[14px] text-white/75">
+              1er mois offert · sans carte bancaire · 0 % de commission
+            </p>
+          </div>
+          <a
+            href={LIEN_CREER}
+            className="inline-flex items-center gap-2.5 rounded-full bg-[#ffe586] px-6 py-3.5 text-[15px] font-bold text-[#0b3b2e] transition hover:bg-[#ffec9e]"
+          >
+            Créer ma boutique <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+      </section>
+
+      <Footer />
+      <MobileBar />
+    </div>
+  );
+}
+

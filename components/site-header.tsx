@@ -12,9 +12,11 @@ const LIEN_CONNEXION = `${APP_URL}/boutique/connexion`;
 
 /* La barre de navigation du site, partagée par toutes les pages sauf les
    démos. Elle s'efface quand on descend, revient quand on remonte, et tient
-   son menu dans une superposition pour ne pas pousser le contenu. */
+   son menu dans une superposition pour ne pas pousser le contenu.
 
-export default function SiteHeader() {
+   `clair` : variante de l'accueil refondu (fond crème, encre foncée). Les
+   pages historiques gardent la barre vert foncé. */
+export default function SiteHeader({ clair = false }: { clair?: boolean }) {
   const [ouvert, setOuvert] = useState(false);
   const [masque, setMasque] = useState(false);
   // L'écouteur de scroll est posé une seule fois : il lit l'état du menu
@@ -70,16 +72,25 @@ export default function SiteHeader() {
     { href: ancre("#faq"), texte: "Questions fréquentes" },
   ];
 
+  const encre = clair ? "text-[#13231d]" : "text-white";
+  const lienNav = clair
+    ? "text-zinc-700 transition hover:text-[#13231d]"
+    : "text-emerald-100/80 transition hover:text-white";
+  const traitBurger = clair ? "bg-[#13231d]" : "bg-white";
+  const lienMenu = clair
+    ? "border-b border-black/10 py-3.5 text-[15px] font-semibold text-zinc-800 transition hover:text-[#13231d]"
+    : "border-b border-white/10 py-3.5 text-[15px] font-semibold text-emerald-50/90 transition hover:text-white";
+
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-white/5 bg-emerald-900/95 backdrop-blur-md transition-transform duration-300 ease-out ${
-        cachee ? "-translate-y-full" : "translate-y-0"
-      }`}
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-transform duration-300 ease-out ${
+        clair ? "border-black/10 bg-cream/95" : "border-white/5 bg-emerald-900/95"
+      } ${cachee ? "-translate-y-full" : "translate-y-0"}`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-white"
+          className={`flex items-center gap-2.5 ${encre}`}
           onClick={() => setOuvert(false)}
         >
           <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl">
@@ -94,14 +105,18 @@ export default function SiteHeader() {
           <span className="text-base font-bold tracking-tight">Ti-Boutik</span>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-emerald-100/80 lg:flex">
+        <nav
+          className={`hidden items-center gap-6 text-sm font-medium lg:flex ${
+            clair ? "text-zinc-700" : "text-emerald-100/80"
+          }`}
+        >
           {liens.map((l) =>
             l.href.startsWith("#") ? (
-              <a key={l.href} href={l.href} className="transition hover:text-white">
+              <a key={l.href} href={l.href} className={lienNav}>
                 {l.texte}
               </a>
             ) : (
-              <Link key={l.href} href={l.href} className="transition hover:text-white">
+              <Link key={l.href} href={l.href} className={lienNav}>
                 {l.texte}
               </Link>
             ),
@@ -111,13 +126,17 @@ export default function SiteHeader() {
         <div className="flex items-center gap-2">
           <a
             href={LIEN_CONNEXION}
-            className="hidden rounded-xl px-3 py-2 text-sm font-semibold text-emerald-100/80 transition hover:text-white lg:block"
+            className={`hidden rounded-xl px-3 py-2 text-sm font-semibold transition lg:block ${lienNav}`}
           >
             Se connecter
           </a>
           <a
             href={LIEN_CREER}
-            className="hidden rounded-xl bg-white px-4 py-2 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50 lg:block"
+            className={`hidden rounded-xl px-4 py-2 text-sm font-bold transition lg:block ${
+              clair
+                ? "bg-[#0b3b2e] text-white hover:bg-[#0d4a3a]"
+                : "bg-white text-emerald-800 hover:bg-emerald-50"
+            }`}
           >
             Créer ma boutique
           </a>
@@ -129,20 +148,24 @@ export default function SiteHeader() {
             aria-expanded={ouvert}
             aria-controls="menu-mobile"
             aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
-            className="relative flex h-10 w-10 items-center justify-center rounded-xl text-white ring-1 ring-white/20 transition hover:bg-white/10 lg:hidden"
+            className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition lg:hidden ${
+              clair
+                ? "text-[#13231d] ring-1 ring-black/10 hover:bg-black/5"
+                : "text-white ring-1 ring-white/20 hover:bg-white/10"
+            }`}
           >
             <span
-              className={`absolute h-0.5 w-5 rounded-full bg-white transition-all duration-[400ms] ease-out ${
+              className={`absolute h-0.5 w-5 rounded-full transition-all duration-[400ms] ease-out ${traitBurger} ${
                 ouvert ? "rotate-45" : "-translate-y-[5px]"
               }`}
             />
             <span
-              className={`absolute h-0.5 w-5 rounded-full bg-white transition-all duration-200 ${
+              className={`absolute h-0.5 w-5 rounded-full transition-all duration-200 ${traitBurger} ${
                 ouvert ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
               }`}
             />
             <span
-              className={`absolute h-0.5 w-5 rounded-full bg-white transition-all duration-[400ms] ease-out ${
+              className={`absolute h-0.5 w-5 rounded-full transition-all duration-[400ms] ease-out ${traitBurger} ${
                 ouvert ? "-rotate-45" : "translate-y-[5px]"
               }`}
             />
@@ -155,9 +178,9 @@ export default function SiteHeader() {
         /* En superposition, pas dans le flux : ouvrir ou fermer le menu ne
            pousse pas la page, donc la fermeture au scroll ne fait pas sauter
            le contenu sous le doigt. */
-        className={`absolute inset-x-0 top-full z-40 overflow-hidden bg-emerald-900 shadow-xl transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
-          ouvert ? "max-h-[70vh] opacity-100" : "max-h-0 opacity-0"
-        }`}
+        className={`absolute inset-x-0 top-full z-40 overflow-hidden shadow-xl transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
+          clair ? "bg-cream" : "bg-emerald-900"
+        } ${ouvert ? "max-h-[70vh] opacity-100" : "max-h-0 opacity-0"}`}
       >
         <nav
           className={`mx-auto flex max-w-6xl flex-col px-4 pb-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -166,12 +189,7 @@ export default function SiteHeader() {
         >
           {liens.map((l) =>
             l.href.startsWith("#") ? (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOuvert(false)}
-                className="border-b border-white/10 py-3.5 text-[15px] font-semibold text-emerald-50/90 transition hover:text-white"
-              >
+              <a key={l.href} href={l.href} onClick={() => setOuvert(false)} className={lienMenu}>
                 {l.texte}
               </a>
             ) : (
@@ -179,23 +197,21 @@ export default function SiteHeader() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOuvert(false)}
-                className="border-b border-white/10 py-3.5 text-[15px] font-semibold text-emerald-50/90 transition hover:text-white"
+                className={lienMenu}
               >
                 {l.texte}
               </Link>
             ),
           )}
-          <a
-            href={LIEN_CONNEXION}
-            onClick={() => setOuvert(false)}
-            className="border-b border-white/10 py-3.5 text-[15px] font-semibold text-emerald-50/90 transition hover:text-white"
-          >
+          <a href={LIEN_CONNEXION} onClick={() => setOuvert(false)} className={lienMenu}>
             Se connecter
           </a>
           <a
             href={LIEN_CREER}
             onClick={() => setOuvert(false)}
-            className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3.5 text-[15px] font-bold text-emerald-800"
+            className={`mt-4 flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-[15px] font-bold ${
+              clair ? "bg-[#0b3b2e] text-white" : "bg-white text-emerald-800"
+            }`}
           >
             Créer ma boutique
             <ArrowRight className="h-5 w-5" />
@@ -207,9 +223,9 @@ export default function SiteHeader() {
           le doigt — le scroll doit continuer de passer pour refermer. */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-full z-30 h-[100svh] bg-emerald-950/45 transition-opacity duration-500 lg:hidden ${
-          ouvert ? "opacity-100" : "opacity-0"
-        }`}
+        className={`pointer-events-none absolute inset-x-0 top-full z-30 h-[100svh] transition-opacity duration-500 lg:hidden ${
+          clair ? "bg-black/30" : "bg-emerald-950/45"
+        } ${ouvert ? "opacity-100" : "opacity-0"}`}
       />
     </header>
   );
