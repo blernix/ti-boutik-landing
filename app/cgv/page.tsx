@@ -103,9 +103,10 @@ export default function CGV() {
               l&apos;abonnement.
             </p>
             <p className="mt-3">
-              <strong>Offre de lancement : le premier mois de publication est
-              offert</strong>, sans carte bancaire (offre applicable aux boutiques
-              publiées avant le 31 mars 2027). À la fin de ce mois offert, la
+              <strong>Le premier mois de publication est offert</strong>, sans
+              carte bancaire : l&apos;offre s&apos;applique à toute boutique au
+              moment de sa publication, selon les conditions alors en vigueur. À la
+              fin de ce mois offert, la
               boutique est mise en pause si aucun abonnement n&apos;a été réglé —
               sans jours de grâce supplémentaires : deux rappels sont envoyés par
               e-mail (sept jours puis vingt-quatre heures avant l&apos;échéance).
