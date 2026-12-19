@@ -85,7 +85,7 @@ const ESSENTIEL = [
 ];
 
 /* Le message WhatsApp tel que l'application l'écrit (lib/whatsapp.ts). */
-const MESSAGE_WHATSAPP = `Bonjour Chez Marie, je commande :
+const MESSAGE_WHATSAPP = `Bonjour La Kaz à Nana, je commande :
 • 1 × Poulet boucané
 • 1 × Fricassée de chatrou
 
@@ -429,7 +429,7 @@ export default function LandingRefonte() {
                       Nouvelle
                     </span>
                   </div>
-                  <p className="mt-2 text-[14.5px] font-bold">Chez Marie · Commande du jour</p>
+                  <p className="mt-2 text-[14.5px] font-bold">La Kaz à Nana · Commande du jour</p>
                   <p className="mt-0.5 text-[13px] text-[#6c6a61]">
                     Poulet boucané ×1 · Fricassée de chatrou ×1 — 40,00 € · Carte en ligne ·
                     Retrait 12 h 30
@@ -446,7 +446,7 @@ export default function LandingRefonte() {
                     </span>
                   </div>
                   <p className="mt-2 text-[14.5px] font-bold">
-                    Objet : Commande reçue chez Chez Marie
+                    Objet : Commande reçue chez La Kaz à Nana
                   </p>
                   <table className="mt-2 w-full border-collapse text-[13.5px]">
                     <tbody>
