@@ -242,24 +242,67 @@ export default function LandingRefonte() {
           </p>
         </div>
 
-        {/* La boutique de démonstration (modèle Rétro) dans un téléphone. */}
-        <div className="relative flex justify-center py-4">
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-[8%] inset-y-6 rounded-[44px] bg-gradient-to-br from-[#e4efe8] to-[#f3f0e2]"
-          />
-          <div className="relative h-[490px] w-[min(250px,72%)] overflow-hidden rounded-[34px] border-[7px] border-[#10231c] bg-[#fdf9f2] shadow-[0_40px_80px_-40px_rgba(11,59,46,.55)] lg:h-[640px] lg:w-[min(330px,72%)] lg:rounded-[42px] lg:border-[9px]">
-            <Miniature peau="retro" nom="Rétro" />
-          </div>
-          <div className="absolute left-1.5 top-3.5 max-w-[200px] rounded-2xl border border-black/10 bg-white px-3 py-2.5 shadow-[0_18px_40px_-22px_rgba(19,35,29,.45)] lg:left-0 lg:top-24 lg:max-w-[250px] lg:px-3.5 lg:py-3">
-            <p className="flex items-center gap-2 text-[10.5px] font-extrabold uppercase tracking-[0.08em] text-[#007956] lg:text-[11px]">
-              <span className="inline-block h-2 w-2 rounded-full bg-[#25d366]" />
-              Demande reçue
-            </p>
-            <p className="mt-1 text-[13.5px] font-bold lg:text-[14.5px]">2 articles · 40,00 €</p>
-            <p className="mt-0.5 text-[12px] text-[#6c6a61] lg:text-[13px]">
-              Retrait 12 h 30 · Réf. TB-1042
-            </p>
+        {/* L'espace commerçant, vu du téléphone (carte sobre, plus de cadre noir). */}
+        <div className="mx-auto w-full max-w-[380px]">
+          <div className="overflow-hidden rounded-[28px] border border-black/10 bg-white shadow-[0_40px_80px_-48px_rgba(11,59,46,.45)]">
+            <div className="flex items-center justify-between border-b border-black/5 px-5 py-3.5">
+              <span className="flex items-center gap-2 text-[13px] font-bold text-[#13231d]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#007956] text-[10px] font-extrabold text-white">
+                  ti
+                </span>
+                La Kaz à Nana
+              </span>
+              <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#007956]">
+                Espace commerçant
+              </span>
+            </div>
+
+            <div className="px-5 pb-6 pt-4">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8c8679]">
+                Commandes
+              </p>
+              <p className="mt-1 text-[19px] font-bold tracking-[-0.3px]">Aujourd&apos;hui</p>
+
+              <div className="mt-3 rounded-2xl border border-black/10 p-4">
+                <div className="flex items-center justify-between">
+                  <p className="text-[13px] font-bold">Nouvelle · retrait 12 h 30</p>
+                  <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[10.5px] font-semibold text-[#007956]">
+                    Carte en ligne
+                  </span>
+                </div>
+                <p className="mt-2 text-[13px] text-[#6c6a61]">
+                  Poulet boucané ×1 · Fricassée de chatrou ×1
+                </p>
+                <div className="mt-2 flex items-center justify-between">
+                  <span className="text-[12.5px] text-[#6c6a61]">Total</span>
+                  <b className="text-[16px]">40,00 €</b>
+                </div>
+                <div className="mt-3 flex gap-2">
+                  <span className="flex-1 rounded-full bg-[#007956] py-2 text-center text-[12.5px] font-bold text-white">
+                    Confirmer
+                  </span>
+                  <span className="rounded-full border border-black/10 px-4 py-2 text-center text-[12.5px] font-semibold text-zinc-600">
+                    Refuser
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-3 rounded-2xl border border-black/10 p-4">
+                <div className="flex items-center justify-between">
+                  <p className="text-[13px] font-bold">Rendez-vous · mar. 22, 8 h 30</p>
+                  <span className="rounded-full bg-black/5 px-2.5 py-1 text-[10.5px] font-semibold text-zinc-600">
+                    Sur place
+                  </span>
+                </div>
+                <p className="mt-2 text-[13px] text-[#6c6a61]">
+                  Tresses longues · 90 min — 45,00 €
+                </p>
+              </div>
+
+              <p className="mt-3 text-[12px] text-[#8c8679]">
+                Au clic sur Confirmer, le client reçoit son e-mail.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -516,20 +559,41 @@ export default function LandingRefonte() {
           <Eyebrow>Le prix</Eyebrow>
           <h2 className="mt-3 text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[36px] lg:tracking-[-1px]">
             Le 1<sup className="text-[.6em]">er</sup> mois est offert.{" "}
-            <span className="rf-serif">Ensuite 39 €/mois.</span>
+            <span className="rf-serif">Ensuite, vous choisissez.</span>
           </h2>
-          <div className="mt-7 rounded-3xl bg-white p-6 shadow-xl ring-1 ring-black/5 sm:p-8">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <p className="text-4xl font-extrabold tracking-tight lg:text-5xl">
-                1<sup>er</sup> mois offert
-                <span className="ml-2 text-lg font-bold text-zinc-500">puis 39 €/mois</span>
+          <p className="mt-3 max-w-[620px] text-[14.5px] leading-[1.5] text-[#6c6a61]">
+            Vous publiez sans carte bancaire et vous ne payez rien le premier mois. Au bout
+            d&apos;un mois, deux formules : par mois ou par an.
+          </p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-black/10 bg-white p-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8c8679]">
+                Par mois
               </p>
-              <p className="text-sm font-semibold text-zinc-500">
-                0 € pour créer · sans carte · 390 €/an, deux mois offerts
+              <p className="mt-1.5 text-3xl font-extrabold tracking-tight">
+                39 €<span className="text-base font-bold text-zinc-500"> / mois</span>
+              </p>
+              <p className="mt-2 text-[13.5px] leading-[1.5] text-[#6c6a61]">
+                Sans engagement, résiliable en un clic. Trois ventes à 15 € couvrent le mois.
               </p>
             </div>
-            <p className="mt-3 text-[14px] text-zinc-600">
-              Trois ventes à 15 € couvrent le mois. Sans engagement, résiliable en un clic.
+            <div className="rounded-2xl border border-[#007956]/30 bg-white p-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#007956]">
+                Par an
+              </p>
+              <p className="mt-1.5 text-3xl font-extrabold tracking-tight">
+                390 €<span className="text-base font-bold text-zinc-500"> / an</span>
+              </p>
+              <p className="mt-2 text-[13.5px] leading-[1.5] text-[#6c6a61]">
+                Deux mois offerts par rapport au mois : 32,50 € par mois.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-5 rounded-3xl bg-white p-6 shadow-xl ring-1 ring-black/5 sm:p-8">
+            <p className="text-[13px] font-semibold text-zinc-500">
+              0 € pour créer · sans carte · le premier mois offert dans les deux cas
             </p>
             <ul className="mt-5 grid gap-2 sm:grid-cols-2">
               {INCLUS.map((p) => (
