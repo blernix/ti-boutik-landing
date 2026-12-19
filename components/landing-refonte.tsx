@@ -2,42 +2,43 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import SiteHeader from "@/components/site-header";
 import { FAQ, INCLUS, Footer, MobileBar } from "@/components/landing-app";
 
-/* Accueil refondu (19/12/2026) — maquette validée par Killian, retours du jour
- * appliqués : les visuels sont les vraies boutiques de l'application montrées
- * en iframe (non cliquables, non défilables : une miniature), plus de capture
- * d'écran ; le carrousel se fait défiler à la main ; le bloc vivant boucle en
- * 6 secondes ; le panier du parcours est redessiné en HTML.
+/* Accueil refondu (19/12/2026) — maquette validée par Killian.
+ *
+ * Les visuels sont les vraies boutiques de l'application montrées en iframe
+ * (non cliquables, non défilables : une miniature). Le carrousel mélange les
+ * trois familles et se fait défiler à la main. Le bloc vivant montre les trois
+ * familles tour à tour dans le téléphone (panier, rendez-vous, réservation) et
+ * le trajet côté commerçant en texte générique — il parle à tous les métiers.
  */
 
 const APP_URL = "https://app.ti-boutik.fr";
 const LIEN_CREER = `${APP_URL}/inscription`;
 const exemple = (peau: string) => `${APP_URL}/exemples/${peau}`;
 
-/* Les onze modèles, tels que /modeles les nomme. Le clic ouvre la boutique. */
+/* Les quinze modèles (7 commande, 4 rendez-vous, 4 location), mélangés. */
 const HABILLAGES: { peau: string; nom: string }[] = [
-  { peau: "woule", nom: "Woulé" },
   { peau: "zetwal", nom: "Zetwal" },
-  { peau: "kannot", nom: "Kannòt" },
-  { peau: "bwaflote", nom: "Bwa Floté" },
-  { peau: "neon", nom: "Néon" },
   { peau: "retro", nom: "Rétro" },
+  { peau: "lagon", nom: "Lagon" },
+  { peau: "woule", nom: "Woulé" },
+  { peau: "neon", nom: "Néon" },
+  { peau: "kay", nom: "Kay" },
+  { peau: "kannot", nom: "Kannòt" },
   { peau: "papier", nom: "Papier" },
+  { peau: "sable", nom: "Sable" },
+  { peau: "bwaflote", nom: "Bwa Floté" },
   { peau: "magazine", nom: "Magazine" },
+  { peau: "lagune", nom: "Lagune" },
   { peau: "nature", nom: "Bistrot nature" },
   { peau: "brutaliste", nom: "Brutaliste" },
   { peau: "demo", nom: "Design simple" },
 ];
 
-const FAMILLES: {
-  titre: string;
-  texte: string;
-  peau: string;
-  nom: string;
-}[] = [
+const FAMILLES: { titre: string; texte: string; peau: string; nom: string }[] = [
   {
     titre: "Une commande",
     texte:
@@ -84,16 +85,6 @@ const ESSENTIEL = [
   },
 ];
 
-/* Le message WhatsApp tel que l'application l'écrit (lib/whatsapp.ts). */
-const MESSAGE_WHATSAPP = `Bonjour La Kaz à Nana, je commande :
-• 1 × Poulet boucané
-• 1 × Fricassée de chatrou
-
-Total : 40,00 €
-Paiement : carte bancaire, en ligne
-À emporter
-Retrait : 12 h 30`;
-
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c8679]">
@@ -117,18 +108,16 @@ function Fait({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* Une boutique d'exemple en miniature : iframe non cliquable, rognée par son
-   cadre. Le rendu est la vraie page de l'application, pas une image. */
+/* Une boutique d'exemple en miniature : iframe non cliquable, à la taille de
+   son cadre (donc jamais étirée : la hauteur de l'iframe est celle du cadre). */
 function Miniature({
   peau,
   nom,
-  className = "",
-  hint = "none",
+  className = "h-full",
 }: {
   peau: string;
   nom: string;
   className?: string;
-  hint?: "none" | "scroll";
 }) {
   return (
     <iframe
@@ -144,8 +133,8 @@ function Miniature({
 }
 
 /* Le carrousel des habits : défilable à la main (scroll natif, aimant des
-   cartes), avec une avance douce toutes les 3 s qui se met en pause au
-   survol, au toucher, à la molette et dès qu'on a fait défiler soi-même. */
+   cartes), avec une avance douce toutes les 3,2 s qui se met en pause au
+   survol, au toucher, à la molette et au focus. */
 function Rail() {
   const rail = useRef<HTMLDivElement>(null);
   const pause = useRef(false);
@@ -260,7 +249,7 @@ export default function LandingRefonte() {
             className="absolute inset-x-[8%] inset-y-6 rounded-[44px] bg-gradient-to-br from-[#e4efe8] to-[#f3f0e2]"
           />
           <div className="relative h-[490px] w-[min(250px,72%)] overflow-hidden rounded-[34px] border-[7px] border-[#10231c] bg-[#fdf9f2] shadow-[0_40px_80px_-40px_rgba(11,59,46,.55)] lg:h-[640px] lg:w-[min(330px,72%)] lg:rounded-[42px] lg:border-[9px]">
-            <Miniature peau="retro" nom="Rétro" className="h-[900px]" />
+            <Miniature peau="retro" nom="Rétro" />
           </div>
           <div className="absolute left-1.5 top-3.5 max-w-[200px] rounded-2xl border border-black/10 bg-white px-3 py-2.5 shadow-[0_18px_40px_-22px_rgba(19,35,29,.45)] lg:left-0 lg:top-24 lg:max-w-[250px] lg:px-3.5 lg:py-3">
             <p className="flex items-center gap-2 text-[10.5px] font-extrabold uppercase tracking-[0.08em] text-[#007956] lg:text-[11px]">
@@ -292,7 +281,7 @@ export default function LandingRefonte() {
               className="overflow-hidden rounded-3xl border border-black/10 bg-white"
             >
               <div className="h-[300px] overflow-hidden border-b border-black/10 bg-[#fdf9f2] lg:h-[330px]">
-                <Miniature peau={f.peau} nom={f.nom} className="h-[900px]" />
+                <Miniature peau={f.peau} nom={f.nom} />
               </div>
               <div className="px-5 pb-5 pt-5 lg:px-6 lg:pb-6">
                 <h3 className="text-[19px] font-bold tracking-[-0.3px]">
@@ -320,7 +309,7 @@ export default function LandingRefonte() {
             Chaque boutique a <span className="rf-serif">son allure.</span>
           </h2>
           <p className="mt-3.5 max-w-[600px] text-[14.5px] leading-[1.5] text-[#6c6a61] lg:text-[16px]">
-            Onze modèles pour trois familles. Vous changez d&apos;habillage depuis votre
+            Quinze modèles pour trois familles. Vous changez d&apos;habillage depuis votre
             téléphone : vos articles, vos prix et vos photos restent.
           </p>
         </div>
@@ -333,76 +322,108 @@ export default function LandingRefonte() {
       {/* ============ PARCOURS (bloc vivant) ============ */}
       <section className="border-t border-black/10 py-14 lg:py-20">
         <div className="mx-auto max-w-6xl px-4">
-          <Eyebrow>Du panier à votre WhatsApp</Eyebrow>
+          <Eyebrow>Du choix du client à votre WhatsApp</Eyebrow>
           <h2 className="mt-3 max-w-[760px] text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[40px] lg:tracking-[-1.2px]">
             Ce que votre client fait.{" "}
             <span className="rf-serif">Ce que vous recevez.</span>
           </h2>
 
           <div className="mt-6 grid gap-8 lg:mt-9 lg:grid-cols-[.85fr_1.15fr] lg:gap-12">
-            {/* Côté client : le panier, redessiné en HTML (pas une capture). */}
+            {/* Côté client : le téléphone montre tour à tour les trois familles. */}
             <div>
               <p className="mb-3.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679]">
                 Côté client
               </p>
-              <div className="mx-auto w-[min(270px,86%)] overflow-hidden rounded-[34px] border-8 border-[#10231c] bg-white shadow-[0_30px_60px_-38px_rgba(11,59,46,.55)]">
-                <div className="px-4 pb-5 pt-4">
+
+              <div className="mx-auto grid w-[min(280px,88%)] overflow-hidden rounded-[34px] border-8 border-[#10231c] bg-white shadow-[0_30px_60px_-38px_rgba(11,59,46,.55)]">
+                {/* Commande */}
+                <div className="rf-scen rf-scen-1 col-start-1 row-start-1 px-4 pb-5 pt-4">
                   <div className="flex items-center justify-between">
                     <p className="text-[15px] font-bold">Votre panier</p>
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/5 text-zinc-500">
-                      <X className="h-3.5 w-3.5" />
+                    <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-zinc-500">
+                      Commande
                     </span>
                   </div>
-
-                  <div className="mt-3 space-y-2">
-                    <div className="rf-v rf-v1 flex items-center justify-between rounded-xl border border-black/10 px-3 py-2.5">
-                      <div>
-                        <p className="text-[13px] font-semibold">Poulet boucané</p>
-                        <p className="text-[12px] text-[#6c6a61]">18,00 €</p>
-                      </div>
-                      <div className="flex items-center gap-2 text-[12.5px]">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-black/5">
-                          −
-                        </span>
-                        <b>1</b>
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-black/5">
-                          +
-                        </span>
-                      </div>
+                  <div className="mt-3 space-y-2 text-[13px]">
+                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
+                      <span className="font-semibold">Poulet boucané</span>
+                      <span>18,00 €</span>
                     </div>
-                    <div className="rf-v rf-v2 flex items-center justify-between rounded-xl border border-black/10 px-3 py-2.5">
-                      <div>
-                        <p className="text-[13px] font-semibold">Fricassée de chatrou</p>
-                        <p className="text-[12px] text-[#6c6a61]">22,00 €</p>
-                      </div>
-                      <div className="flex items-center gap-2 text-[12.5px]">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-black/5">
-                          −
-                        </span>
-                        <b>1</b>
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-black/5">
-                          +
-                        </span>
-                      </div>
+                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
+                      <span className="font-semibold">Fricassée de chatrou</span>
+                      <span>22,00 €</span>
                     </div>
                   </div>
-
                   <div className="mt-3 flex items-center justify-between text-[13.5px]">
                     <span className="text-[#6c6a61]">Total</span>
                     <b className="text-[16px]">40,00 €</b>
                   </div>
-
-                  <div className="rf-v rf-v3 mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#25d366] py-2.5 text-[13.5px] font-bold text-white">
+                  <div className="mt-3 flex items-center justify-center rounded-xl bg-[#25d366] py-2.5 text-[13.5px] font-bold text-white">
                     Commander via WhatsApp
                   </div>
                 </div>
+
+                {/* Rendez-vous */}
+                <div className="rf-scen rf-scen-2 col-start-1 row-start-1 px-4 pb-5 pt-4">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[15px] font-bold">Votre rendez-vous</p>
+                    <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-zinc-500">
+                      Rendez-vous
+                    </span>
+                  </div>
+                  <div className="mt-3 space-y-2 text-[13px]">
+                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
+                      <span className="font-semibold">Tresses longues</span>
+                      <span>90 min · 45,00 €</span>
+                    </div>
+                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
+                      <span className="font-semibold">Créneau</span>
+                      <span>mar. 22 · 8 h 30</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between text-[13.5px]">
+                    <span className="text-[#6c6a61]">À régler</span>
+                    <b className="text-[16px]">45,00 €</b>
+                  </div>
+                  <div className="mt-3 flex items-center justify-center rounded-xl bg-[#25d366] py-2.5 text-[13.5px] font-bold text-white">
+                    Réserver sur WhatsApp
+                  </div>
+                </div>
+
+                {/* Réservation */}
+                <div className="rf-scen rf-scen-3 col-start-1 row-start-1 px-4 pb-5 pt-4">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[15px] font-bold">Votre réservation</p>
+                    <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-zinc-500">
+                      Location
+                    </span>
+                  </div>
+                  <div className="mt-3 space-y-2 text-[13px]">
+                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
+                      <span className="font-semibold">Case créole · 2 pers.</span>
+                      <span>95,00 € / nuit</span>
+                    </div>
+                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
+                      <span className="font-semibold">Du 12 au 14 juin</span>
+                      <span>2 nuits</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between text-[13.5px]">
+                    <span className="text-[#6c6a61]">Total</span>
+                    <b className="text-[16px]">190,00 €</b>
+                  </div>
+                  <div className="mt-3 flex items-center justify-center rounded-xl bg-[#25d366] py-2.5 text-[13.5px] font-bold text-white">
+                    Réserver sur WhatsApp
+                  </div>
+                </div>
               </div>
+
               <ol className="mt-4 flex flex-col gap-1.5 text-[12.5px] text-[#6c6a61] lg:text-[13px]">
                 <li>
-                  <b className="text-[#13231d]">1</b> Il compose son panier
+                  <b className="text-[#13231d]">1</b> Il choisit ce qu&apos;il veut
                 </li>
                 <li>
-                  <b className="text-[#13231d]">2</b> Il valide son créneau
+                  <b className="text-[#13231d]">2</b> Il valide son créneau ou ses dates
                 </li>
                 <li>
                   <b className="text-[#13231d]">3</b> Le message part sur WhatsApp, déjà rédigé
@@ -429,10 +450,9 @@ export default function LandingRefonte() {
                       Nouvelle
                     </span>
                   </div>
-                  <p className="mt-2 text-[14.5px] font-bold">La Kaz à Nana · Commande du jour</p>
-                  <p className="mt-0.5 text-[13px] text-[#6c6a61]">
-                    Poulet boucané ×1 · Fricassée de chatrou ×1 — 40,00 € · Carte en ligne ·
-                    Retrait 12 h 30
+                  <p className="mt-2 text-[14.5px] leading-[1.5] text-zinc-700">
+                    Dès que le client envoie, la demande est là : ce qu&apos;il a choisi, son
+                    créneau ou ses dates, le prix.
                   </p>
                 </div>
 
@@ -445,41 +465,26 @@ export default function LandingRefonte() {
                       Envoyé
                     </span>
                   </div>
-                  <p className="mt-2 text-[14.5px] font-bold">
-                    Objet : Commande reçue chez La Kaz à Nana
-                  </p>
-                  <table className="mt-2 w-full border-collapse text-[13.5px]">
-                    <tbody>
-                      <tr className="border-b border-dashed border-black/10">
-                        <td className="py-1 text-[#6c6a61]">Poulet boucané</td>
-                        <td className="py-1 text-right font-semibold">18,00 €</td>
-                      </tr>
-                      <tr className="border-b border-dashed border-black/10">
-                        <td className="py-1 text-[#6c6a61]">Fricassée de chatrou</td>
-                        <td className="py-1 text-right font-semibold">22,00 €</td>
-                      </tr>
-                      <tr>
-                        <td className="py-1 font-bold">Total</td>
-                        <td className="py-1 text-right font-extrabold">40,00 €</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <p className="mt-2 text-[13px] text-[#6c6a61]">
-                    Le lien de votre fiche Google part avec le dernier e-mail : le client peut
-                    laisser son avis sans que vous le demandiez.
+                  <p className="mt-2 text-[14.5px] leading-[1.5] text-zinc-700">
+                    Le client reçoit sa confirmation par e-mail. Pour un rendez-vous, un rappel
+                    part avant l&apos;heure. Le lien de votre fiche Google suit avec le dernier
+                    message.
                   </p>
                 </div>
 
                 <div className="rf-v rf-v6 rounded-2xl border border-black/10 bg-white px-5 py-4">
-                  <p className="text-[12px] font-extrabold uppercase tracking-[0.09em] text-[#8c8679]">
-                    Sur votre WhatsApp
-                  </p>
-                  <div className="mt-2 whitespace-pre-line rounded-2xl rounded-tr-[4px] bg-[#dcf8c6] px-3.5 py-3 text-[13.5px] leading-[1.42]">
-                    {MESSAGE_WHATSAPP}
-                    <span className="mt-1 block text-right text-[11px] text-[#5a6f63]">
-                      12:07
+                  <div className="flex items-center justify-between">
+                    <p className="text-[12px] font-extrabold uppercase tracking-[0.09em] text-[#8c8679]">
+                      Sur votre WhatsApp
+                    </p>
+                    <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[11px] font-semibold text-[#007956]">
+                      Reçu
                     </span>
                   </div>
+                  <p className="mt-2 text-[14.5px] leading-[1.5] text-zinc-700">
+                    Le message arrive déjà rédigé : ce que le client a choisi, le créneau ou les
+                    dates, la référence. Vous n&apos;avez rien à recopier.
+                  </p>
                 </div>
               </div>
             </div>
@@ -542,7 +547,7 @@ export default function LandingRefonte() {
               <ArrowRight className="h-5 w-5" />
             </a>
             <p className="mt-3 text-center text-[13px] text-zinc-500">
-              Onze modèles au choix, à changer quand vous voulez.{" "}
+              Quinze modèles au choix, à changer quand vous voulez.{" "}
               <Link href="/modeles" className="underline underline-offset-4">
                 Voir les modèles
               </Link>

@@ -22,6 +22,13 @@ const RDV = [
   { peau: "woule", nom: "Woulé", note: "jaune et noir" },
 ];
 
+const LOCATION = [
+  { peau: "kay", nom: "Kay", note: "la case créole, grande photo" },
+  { peau: "lagon", nom: "Lagon", note: "nuit verte, l'image plein cadre" },
+  { peau: "lagune", nom: "Lagune", note: "vert lagune, arrondis discrets" },
+  { peau: "sable", nom: "Sable", note: "sable et terre cuite, titres serif" },
+];
+
 const COMPTOIR = [
   { peau: "retro", nom: "Rétro", note: "l'enseigne d'avant", img: "02-retro" },
   { peau: "papier", nom: "Papier", note: "crème et terre cuite", img: "07-papier" },
@@ -35,7 +42,7 @@ const COMPTOIR = [
 export const metadata: Metadata = {
   title: "Les modèles de boutique — ti-boutik",
   description:
-    "Onze modèles de boutique en ligne : sept pour la commande (plats, produits), quatre pour les rendez-vous (coiffeur, barbier, onglerie, soins). Interchangeables à tout moment.",
+    "Quinze modèles de boutique en ligne : sept pour la commande (plats, produits), quatre pour les rendez-vous (coiffeur, barbier, onglerie, soins), quatre pour la location (gîte, matériel). Interchangeables à tout moment.",
   alternates: { canonical: "/modeles" },
 };
 
@@ -49,7 +56,7 @@ export default function Modeles() {
           Modèles
         </p>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Onze modèles, deux métiers
+          Quinze modèles, trois métiers
         </h1>
         <p className="mt-3 max-w-2xl text-zinc-600">
           Vous choisissez l&apos;allure, pas le contenu : les plats, les prix et
@@ -133,11 +140,48 @@ export default function Modeles() {
           </ul>
         </section>
 
+        {/* --- Location : quatre modèles, gîtes et matériel --- */}
+        <section id="location" className="mt-16 scroll-mt-24">
+          <h2 className="text-2xl font-extrabold tracking-tight">
+            Location — gîtes, matériel
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-zinc-600">
+            La même maison — mêmes logements, mêmes prix — vue avec quatre
+            modèles. Cliquez : chaque carte ouvre une vraie boutique de
+            l&apos;application, réservable.
+          </p>
+
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {LOCATION.map((h) => (
+              <li key={h.peau}>
+                <a
+                  href={`${APP}/exemples/${h.peau}`}
+                  className="group block overflow-hidden rounded-2xl bg-white ring-1 ring-black/5 transition hover:ring-emerald-700/40"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/apercus/${h.peau}.jpg`}
+                    alt={`Aperçu du modèle ${h.nom}`}
+                    className="h-44 w-full object-cover object-top transition group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                  <div className="px-4 py-3">
+                    <p className="font-bold">{h.nom}</p>
+                    <p className="text-sm text-zinc-500">{h.note}</p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#f0c24a] px-3 py-1.5 text-xs font-extrabold text-[#241a0c] transition group-hover:brightness-95">
+                      Voir en immersion →
+                    </span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <div className="mt-14 rounded-2xl bg-white p-6 ring-1 ring-black/5">
           <p className="text-sm text-zinc-600">
-            La réservation (canoë, vélo, gîte, engin) a ses propres gabarits dans
-            l&apos;application — les modèles arriveront ici quand ils seront
-            prêts.
+            Un exemple se clique : la boutique est la vraie page de
+            l&apos;application, avec ses propres contenus.
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <Link

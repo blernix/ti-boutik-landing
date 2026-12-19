@@ -152,7 +152,7 @@ body {
    s'allume, puis les trois reçus du commerçant s'allument en cascade
    (0,3 s d'écart) et restent allumés jusqu'à 5,2 s. Puis on rejoue. */
 .rf-v {
-  animation-duration: 6s;
+  animation-duration: 9s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-fill-mode: both;
@@ -197,4 +197,22 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .rf-v { animation: none; }
+}
+
+
+/* Le téléphone du parcours montre les trois familles tour à tour :
+   3 scénarios superposés, 3 s chacun, cycle de 9 s. */
+@keyframes rf-scen {
+  0% { opacity: 0; transform: translateY(6px); }
+  2%, 31% { opacity: 1; transform: none; }
+  33%, 100% { opacity: 0; transform: translateY(6px); }
+}
+.rf-scen {
+  animation: rf-scen 9s ease-in-out infinite both;
+}
+.rf-scen-2 { animation-delay: 3s; }
+.rf-scen-3 { animation-delay: 6s; }
+@media (prefers-reduced-motion: reduce) {
+  .rf-scen { animation: none; opacity: 1; transform: none; }
+  .rf-scen-2, .rf-scen-3 { display: none; }
 }
