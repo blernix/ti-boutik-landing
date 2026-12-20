@@ -887,7 +887,10 @@ export default function LandingRefonte() {
 
       {/* ============ HERO ============ */}
       <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-4 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-12 lg:pb-20 lg:pt-12">
-        <div>
+        {/* Sur mobile, le texte occupe seul la premiere hauteur d'ecran : le header
+            (65 px) et la barre basse (77 px) sont retires, et la carte commerçant
+            passe entierement sous la ligne de flottaison. */}
+        <div className="flex min-h-[calc(100svh-158px)] flex-col justify-center lg:block lg:min-h-0">
           <Eyebrow>Commandes, rendez-vous, locations</Eyebrow>
           <h1 className="mt-2.5 text-[33px] font-bold leading-[1.04] tracking-[-1.1px] sm:text-[46px] lg:text-[44px] lg:leading-[1.05]">
             <motion.span
