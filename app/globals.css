@@ -202,23 +202,20 @@ body {
 }
 
 
-/* Le téléphone du parcours montre les trois familles tour à tour :
-   3 scénarios superposés, 3 s chacun, cycle de 9 s. */
-@keyframes rf-scen {
-  0% { opacity: 0; transform: translateY(6px); }
-  2%, 31% { opacity: 1; transform: none; }
-  33%, 100% { opacity: 0; transform: translateY(6px); }
+/* Le parcours : l'onglet actif porte une barre fine qui se remplit en 4,5 s,
+   le temps que la famille suivante prenne la main (minuteur JS). */
+@keyframes rf-prog {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
-.rf-scen {
-  animation: rf-scen 9s ease-in-out infinite both;
+.rf-prog {
+  transform-origin: left;
+  animation: rf-prog 4.5s linear both;
   animation-play-state: paused;
 }
-.est-en-vue .rf-scen { animation-play-state: running; }
-.rf-scen-2 { animation-delay: 3s; }
-.rf-scen-3 { animation-delay: 6s; }
+.est-en-vue .rf-prog { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) {
-  .rf-scen { animation: none; opacity: 1; transform: none; }
-  .rf-scen-2, .rf-scen-3 { display: none; }
+  .rf-prog { animation: none; }
 }
 
 /* Le spotlight des cartes métiers : un halo jaune pâle qui suit le pointeur

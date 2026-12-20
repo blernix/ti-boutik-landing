@@ -12,8 +12,9 @@ import { FAQ, INCLUS, Footer, MobileBar } from "@/components/landing-app";
  * Les visuels sont les vraies boutiques de l'application montrées en iframe
  * (non cliquables, non défilables : une miniature). Le carrousel mélange les
  * trois familles et se fait défiler à la main. Le bloc vivant montre les trois
- * familles tour à tour dans le téléphone (panier, rendez-vous, réservation) et
- * le trajet côté commerçant en texte générique — il parle à tous les métiers.
+ * familles tour à tour dans une carte « demande » (ce que le client remplit,
+ * puis le message qui part sur WhatsApp) et le trajet côté commerçant en texte
+ * générique — il parle à tous les métiers.
  */
 
 const APP_URL = "https://app.ti-boutik.fr";
@@ -60,6 +61,67 @@ const FAMILLES: { titre: string; texte: string; peau: string; nom: string }[] = 
       "Le client choisit ses dates. Le prix se calcule, et la demande part sur WhatsApp avec la référence.",
     peau: "lagon",
     nom: "Lagon",
+  },
+];
+
+/* Le parcours en trois onglets : ce que le client a rempli, puis le message
+   déjà rédigé qui part sur votre WhatsApp. Un exemple par famille, repris
+   des boutiques d'exemple (La Kaz à Nana, Salon Kawé, Kaz Lagon). */
+const DEMANDES: {
+  cle: string;
+  onglet: string;
+  titre: string;
+  lignes: [string, string][];
+  piedLabel: string;
+  pied: string;
+  bouton: string;
+  message: string;
+  heure: string;
+}[] = [
+  {
+    cle: "commande",
+    onglet: "Commande",
+    titre: "Votre panier",
+    lignes: [
+      ["Poulet boucané ×1", "18,00 €"],
+      ["Fricassée de chatrou ×1", "22,00 €"],
+    ],
+    piedLabel: "Total",
+    pied: "40,00 €",
+    bouton: "Commander via WhatsApp",
+    message:
+      "Bonjou ! Commande : Poulet boucané ×1, Fricassée de chatrou ×1 — retrait 12 h 30. Total 40,00 €.",
+    heure: "12:31",
+  },
+  {
+    cle: "rendez-vous",
+    onglet: "Rendez-vous",
+    titre: "Votre rendez-vous",
+    lignes: [
+      ["Tresses longues", "90 min · 45,00 €"],
+      ["Créneau", "mar. 22 · 8 h 30"],
+    ],
+    piedLabel: "À régler",
+    pied: "45,00 €",
+    bouton: "Réserver sur WhatsApp",
+    message:
+      "Bonjou ! Rendez-vous : Tresses longues, mardi 22 à 8 h 30. À régler sur place : 45,00 €.",
+    heure: "08:12",
+  },
+  {
+    cle: "reservation",
+    onglet: "Réservation",
+    titre: "Votre réservation",
+    lignes: [
+      ["Case créole · 2 pers.", "95,00 € / nuit"],
+      ["Du 12 au 14 juin", "2 nuits"],
+    ],
+    piedLabel: "Total",
+    pied: "190,00 €",
+    bouton: "Réserver sur WhatsApp",
+    message:
+      "Bonjou ! Réservation : Case créole, du 12 au 14 juin (2 nuits). Total 190,00 €.",
+    heure: "17:48",
   },
 ];
 
@@ -250,6 +312,12 @@ export default function LandingRefonte() {
   const vivantRef = useRef<HTMLDivElement>(null);
   const [vivant, setVivant] = useState(false);
 
+  /* Le parcours : les trois familles défilent toutes les 4,5 s tant que la
+     section est à l'écran. Un clic sur un onglet fige le choix. */
+  const [onglet, setOnglet] = useState(0);
+  const [choisi, setChoisi] = useState(false);
+  const [reduit, setReduit] = useState(false);
+
   useEffect(() => {
     const el = vivantRef.current;
     if (!el) return;
@@ -259,6 +327,23 @@ export default function LandingRefonte() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const maj = () => setReduit(mq.matches);
+    maj();
+    mq.addEventListener("change", maj);
+    return () => mq.removeEventListener("change", maj);
+  }, []);
+
+  useEffect(() => {
+    if (!vivant || choisi || reduit) return;
+    const t = window.setInterval(
+      () => setOnglet((o) => (o + 1) % DEMANDES.length),
+      4500,
+    );
+    return () => window.clearInterval(t);
+  }, [vivant, choisi, reduit]);
 
   return (
     <div className="min-h-screen bg-cream pb-24 text-[#13231d] sm:pb-0">
@@ -517,92 +602,104 @@ export default function LandingRefonte() {
             ref={vivantRef}
             className={`mt-6 grid gap-8 lg:mt-9 lg:grid-cols-[.85fr_1.15fr] lg:gap-12 ${vivant ? "est-en-vue" : ""}`}
           >
-            {/* Côté client : le téléphone montre tour à tour les trois familles. */}
+            {/* Côté client : ce qu'il remplit, puis le message qui part. */}
             <div>
               <p className="mb-3.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679]">
                 Côté client
               </p>
 
-              <div className="mx-auto grid w-[min(280px,88%)] overflow-hidden rounded-[34px] border-8 border-[#10231c] bg-white shadow-[0_30px_60px_-38px_rgba(11,59,46,.55)]">
-                {/* Commande */}
-                <div className="rf-scen rf-scen-1 col-start-1 row-start-1 px-4 pb-5 pt-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[15px] font-bold">Votre panier</p>
-                    <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-zinc-500">
-                      Commande
-                    </span>
-                  </div>
-                  <div className="mt-3 space-y-2 text-[13px]">
-                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
-                      <span className="font-semibold">Poulet boucané</span>
-                      <span>18,00 €</span>
-                    </div>
-                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
-                      <span className="font-semibold">Fricassée de chatrou</span>
-                      <span>22,00 €</span>
-                    </div>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between text-[13.5px]">
-                    <span className="text-[#6c6a61]">Total</span>
-                    <b className="text-[16px]">40,00 €</b>
-                  </div>
-                  <div className="mt-3 flex items-center justify-center rounded-xl bg-[#25d366] py-2.5 text-[13.5px] font-bold text-white">
-                    Commander via WhatsApp
-                  </div>
+              <div className="overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_34px_64px_-46px_rgba(11,59,46,.5)]">
+                <div
+                  role="tablist"
+                  aria-label="Les trois familles"
+                  className="flex border-b border-black/5"
+                >
+                  {DEMANDES.map((d, i) => {
+                    const actif = i === onglet;
+                    return (
+                      <button
+                        key={d.cle}
+                        type="button"
+                        role="tab"
+                        aria-selected={actif}
+                        onClick={() => {
+                          setOnglet(i);
+                          setChoisi(true);
+                        }}
+                        className={`relative flex-1 px-2 pb-3 pt-3.5 text-center text-[12.5px] font-bold transition-colors sm:text-[13px] ${
+                          actif
+                            ? "text-[#0b3b2e]"
+                            : "text-[#6c6a61] hover:text-[#13231d]"
+                        }`}
+                      >
+                        {d.onglet}
+                        {actif && (
+                          <span
+                            key={choisi || reduit ? "fixe" : `prog-${onglet}`}
+                            aria-hidden="true"
+                            className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#007956] ${
+                              choisi || reduit ? "" : "rf-prog"
+                            }`}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
 
-                {/* Rendez-vous */}
-                <div className="rf-scen rf-scen-2 col-start-1 row-start-1 px-4 pb-5 pt-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[15px] font-bold">Votre rendez-vous</p>
-                    <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-zinc-500">
-                      Rendez-vous
-                    </span>
-                  </div>
-                  <div className="mt-3 space-y-2 text-[13px]">
-                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
-                      <span className="font-semibold">Tresses longues</span>
-                      <span>90 min · 45,00 €</span>
-                    </div>
-                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
-                      <span className="font-semibold">Créneau</span>
-                      <span>mar. 22 · 8 h 30</span>
-                    </div>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between text-[13.5px]">
-                    <span className="text-[#6c6a61]">À régler</span>
-                    <b className="text-[16px]">45,00 €</b>
-                  </div>
-                  <div className="mt-3 flex items-center justify-center rounded-xl bg-[#25d366] py-2.5 text-[13.5px] font-bold text-white">
-                    Réserver sur WhatsApp
-                  </div>
-                </div>
+                <div className="grid">
+                  {DEMANDES.map((d, i) => (
+                    <div
+                      key={d.cle}
+                      role="tabpanel"
+                      aria-hidden={i !== onglet}
+                      className={`col-start-1 row-start-1 px-5 pb-5 pt-4 transition-opacity duration-500 ${
+                        i === onglet ? "opacity-100" : "invisible opacity-0"
+                      }`}
+                    >
+                      <div className="rounded-2xl border border-black/10 px-4 pb-4 pt-3.5">
+                        <p className="text-[14.5px] font-bold">{d.titre}</p>
+                        <div className="mt-2.5 space-y-1.5 text-[13px]">
+                          {d.lignes.map(([nom, valeur]) => (
+                            <div
+                              key={nom}
+                              className="flex justify-between gap-3 rounded-xl border border-black/10 px-3 py-2"
+                            >
+                              <span className="font-semibold">{nom}</span>
+                              <span className="shrink-0 text-[#4a4842]">{valeur}</span>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="mt-3 flex items-center justify-between text-[13.5px]">
+                          <span className="text-[#6c6a61]">{d.piedLabel}</span>
+                          <b className="text-[16px]">{d.pied}</b>
+                        </div>
+                        <div className="mt-3 flex items-center justify-center rounded-xl bg-[#25d366] py-2.5 text-[13.5px] font-bold text-white">
+                          {d.bouton}
+                        </div>
+                      </div>
 
-                {/* Réservation */}
-                <div className="rf-scen rf-scen-3 col-start-1 row-start-1 px-4 pb-5 pt-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[15px] font-bold">Votre réservation</p>
-                    <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-zinc-500">
-                      Location
-                    </span>
-                  </div>
-                  <div className="mt-3 space-y-2 text-[13px]">
-                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
-                      <span className="font-semibold">Case créole · 2 pers.</span>
-                      <span>95,00 € / nuit</span>
+                      <div className="mt-3.5 flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#8c8679]">
+                        <span aria-hidden="true" className="h-px flex-1 bg-black/10" />
+                        Le message part sur WhatsApp
+                        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                      </div>
+
+                      <div className="mt-3 flex justify-end">
+                        <div className="max-w-[94%] rounded-2xl rounded-br-md bg-[#d9fdd3] px-4 py-3 shadow-[0_10px_24px_-18px_rgba(19,35,29,.55)]">
+                          <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#007956]">
+                            Sur votre WhatsApp
+                          </p>
+                          <p className="mt-1 text-[12.5px] leading-snug text-[#0b2a1f]">
+                            {d.message}
+                          </p>
+                          <p className="mt-1 text-right text-[10px] text-[#007956]/70">
+                            {d.heure} ✓✓
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex justify-between rounded-xl border border-black/10 px-3 py-2">
-                      <span className="font-semibold">Du 12 au 14 juin</span>
-                      <span>2 nuits</span>
-                    </div>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between text-[13.5px]">
-                    <span className="text-[#6c6a61]">Total</span>
-                    <b className="text-[16px]">190,00 €</b>
-                  </div>
-                  <div className="mt-3 flex items-center justify-center rounded-xl bg-[#25d366] py-2.5 text-[13.5px] font-bold text-white">
-                    Réserver sur WhatsApp
-                  </div>
+                  ))}
                 </div>
               </div>
 
