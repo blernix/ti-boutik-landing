@@ -467,7 +467,7 @@ export default function LandingRefonte() {
                 viewport={{ once: true, amount: 0.8 }}
                 transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div className="max-w-[94%] rounded-2xl rounded-br-md bg-[#d9fdd3] px-4 py-3 shadow-[0_10px_24px_-18px_rgba(19,35,29,.55)]">
+                <div className="max-w-[94%] rounded-2xl rounded-br-md bg-[#e8f3ec] px-4 py-3 shadow-[0_10px_24px_-18px_rgba(19,35,29,.55)]">
                   <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#007956]">
                     Reçu sur votre WhatsApp
                   </p>
@@ -674,7 +674,7 @@ export default function LandingRefonte() {
                           <span className="text-[#6c6a61]">{d.piedLabel}</span>
                           <b className="text-[16px]">{d.pied}</b>
                         </div>
-                        <div className="mt-3 flex items-center justify-center rounded-xl bg-[#25d366] py-2.5 text-[13.5px] font-bold text-white">
+                        <div className="mt-3 flex items-center justify-center rounded-xl bg-[#007956] py-2.5 text-[13.5px] font-bold text-white">
                           {d.bouton}
                         </div>
                       </div>
@@ -686,7 +686,7 @@ export default function LandingRefonte() {
                       </div>
 
                       <div className="mt-3 flex justify-end">
-                        <div className="max-w-[94%] rounded-2xl rounded-br-md bg-[#d9fdd3] px-4 py-3 shadow-[0_10px_24px_-18px_rgba(19,35,29,.55)]">
+                        <div className="max-w-[94%] rounded-2xl rounded-br-md bg-[#e8f3ec] px-4 py-3 shadow-[0_10px_24px_-18px_rgba(19,35,29,.55)]">
                           <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#007956]">
                             Sur votre WhatsApp
                           </p>
