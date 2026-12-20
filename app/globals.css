@@ -126,28 +126,6 @@ body {
   letter-spacing: -0.5px;
 }
 
-/* Le carrousel des habillages : défilable à la main (scroll natif + aimant),
-   avec une avance douce en JS qui s'arrête dès qu'on y touche. */
-.rf-rail {
-  display: flex;
-  gap: 14px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.rf-rail::-webkit-scrollbar {
-  display: none;
-}
-.rf-rail > * {
-  scroll-snap-align: start;
-}
-@media (min-width: 1024px) {
-  .rf-rail {
-    gap: 20px;
-  }
-}
-
 /* Le parcours en section bloquante : la scène reste collée à l'écran et
    chaque étape entre en fondu quand le scroll change de cran. */
 @keyframes rf-etape {
@@ -201,11 +179,3 @@ body {
   .rf-spot::before { display: none; }
 }
 
-/* La mosaïque des habillages (bureau) : les cartes se soulèvent au survol. */
-.rf-bento a {
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
-}
-.rf-bento a:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 26px 46px -30px rgba(19, 35, 29, 0.55);
-}

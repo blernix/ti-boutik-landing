@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Archivo_Black } from "next/font/google";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   motion,
   useMotionValueEvent,
@@ -12,39 +11,24 @@ import {
 import { ArrowRight, Check } from "lucide-react";
 import SiteHeader from "@/components/site-header";
 import { FAQ, INCLUS, Footer, MobileBar } from "@/components/landing-app";
+import { archivo } from "@/components/landing-refonte-fonts";
+import {
+  EspaceCommercant,
+  Transformation,
+} from "@/components/landing-refonte-sections";
 
 /* Accueil refondu (19/12/2026) — maquette validée par Killian.
  *
- * Les visuels sont les vraies boutiques de l'application montrées en iframe
- * (non cliquables, non défilables : une miniature). Le carrousel mélange les
- * trois familles et se fait défiler à la main. Le bloc vivant montre les trois
- * familles tour à tour dans une section bloquante : la scène reste à l'écran
- * pendant le scroll et l'histoire avance en quatre temps (la boutique, le
- * choix, le message, la réception) — elle parle à tous les métiers.
+ * Les trois familles sont montrées en iframe (non cliquables, non défilables :
+ * une miniature). La transformation recode en design pur les trois boutiques
+ * d'exemple (Rétro, Zetwal, Lagon) dans un cadre unique qui change au scroll.
+ * Le Parcours montre le parcours de commande réel en section bloquante, puis
+ * l'espace commerçant (Commandes / Rendez-vous / Locations) en onglets.
  */
 
 const APP_URL = "https://app.ti-boutik.fr";
 const LIEN_CREER = `${APP_URL}/inscription`;
 const exemple = (peau: string) => `${APP_URL}/exemples/${peau}`;
-
-/* Les quinze modèles (7 commande, 4 rendez-vous, 4 location), mélangés. */
-const HABILLAGES: { peau: string; nom: string }[] = [
-  { peau: "zetwal", nom: "Zetwal" },
-  { peau: "retro", nom: "Rétro" },
-  { peau: "lagon", nom: "Lagon" },
-  { peau: "woule", nom: "Woulé" },
-  { peau: "neon", nom: "Néon" },
-  { peau: "kay", nom: "Kay" },
-  { peau: "kannot", nom: "Kannòt" },
-  { peau: "papier", nom: "Papier" },
-  { peau: "sable", nom: "Sable" },
-  { peau: "bwaflote", nom: "Bwa Floté" },
-  { peau: "magazine", nom: "Magazine" },
-  { peau: "lagune", nom: "Lagune" },
-  { peau: "nature", nom: "Bistrot nature" },
-  { peau: "brutaliste", nom: "Brutaliste" },
-  { peau: "demo", nom: "Design simple" },
-];
 
 const FAMILLES: { titre: string; texte: string; peau: string; nom: string }[] = [
   {
@@ -140,119 +124,6 @@ function Miniature({
   );
 }
 
-/* Le carrousel des habits : défilable à la main (scroll natif, aimant des
-   cartes), avec une avance douce toutes les 3,2 s qui se met en pause au
-   survol, au toucher, à la molette et au focus. */
-function Rail() {
-  const rail = useRef<HTMLDivElement>(null);
-  const pause = useRef(false);
-
-  useEffect(() => {
-    const el = rail.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const minuteur = window.setInterval(() => {
-      if (pause.current) return;
-      const carte = el.querySelector<HTMLElement>("[data-carte]");
-      const pas = (carte?.offsetWidth ?? 300) + 16;
-      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
-        el.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        el.scrollBy({ left: pas, behavior: "smooth" });
-      }
-    }, 3200);
-    return () => window.clearInterval(minuteur);
-  }, []);
-
-  const bouger = (sens: number) => {
-    const el = rail.current;
-    if (!el) return;
-    pause.current = true;
-    const carte = el.querySelector<HTMLElement>("[data-carte]");
-    el.scrollBy({ left: sens * ((carte?.offsetWidth ?? 300) + 16), behavior: "smooth" });
-    window.setTimeout(() => (pause.current = false), 1200);
-  };
-
-  return (
-    <>
-      <div
-        ref={rail}
-        className="rf-rail px-4 pt-2 pb-3 lg:px-6"
-        onMouseEnter={() => (pause.current = true)}
-        onMouseLeave={() => (pause.current = false)}
-        onTouchStart={() => (pause.current = true)}
-        onPointerDown={() => (pause.current = true)}
-        onWheel={() => (pause.current = true)}
-        onFocusCapture={() => (pause.current = true)}
-      >
-        {HABILLAGES.map((h) => (
-          <a
-            key={h.peau}
-            data-carte
-            href={exemple(h.peau)}
-            aria-label={`Ouvrir la boutique du modèle ${h.nom}`}
-            className="relative h-[176px] w-[280px] shrink-0 overflow-hidden rounded-2xl border border-black/10 bg-[#0f2a22] shadow-[0_24px_50px_-34px_rgba(19,35,29,.5)] lg:h-[213px] lg:w-[340px]"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`/apercus/${h.peau}.jpg`}
-              alt=""
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-            <span className="absolute bottom-3 left-3 rounded-full bg-[rgba(10,24,20,.78)] px-2.5 py-1.5 text-[12px] font-bold text-white">
-              {h.nom}
-            </span>
-          </a>
-        ))}
-      </div>
-      <div className="flex items-center justify-between gap-3 px-4 pt-1 lg:px-6">
-        <p className="text-[12.5px] text-[#8c8679]">
-          Quinze modèles. Chaque carte ouvre une boutique d&apos;exemple.
-        </p>
-        <div className="flex shrink-0 gap-1.5">
-          <button
-            type="button"
-            onClick={() => bouger(-1)}
-            aria-label="Modèles précédents"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-[#13231d] transition hover:border-black/30"
-          >
-            <ArrowRight className="h-4 w-4 rotate-180" />
-          </button>
-          <button
-            type="button"
-            onClick={() => bouger(1)}
-            aria-label="Modèles suivants"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-[#13231d] transition hover:border-black/30"
-          >
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-    </>
-  );
-}
-
-/* Les dimensions de la mosaïque (bureau) : cinq cartes doublées, dix simples
-   = 20 cases, cinq rangées de quatre sans trou. */
-const SPANS = [
-  "row-span-2",
-  "",
-  "col-span-2",
-  "",
-  "",
-  "",
-  "",
-  "col-span-2",
-  "row-span-2",
-  "",
-  "",
-  "col-span-2",
-  "",
-  "",
-  "",
-];
-
 /* Le parcours en section bloquante — le vrai mécanisme de commande, rejoué
    avec le modèle Rétro (« Viyé Tan »).
 
@@ -267,8 +138,6 @@ const SPANS = [
    Aucune 3D : des états qui se remplacent au fil du scroll (useScroll +
    useMotionValueEvent). En prefers-reduced-motion, plus de collage : les sept
    étapes sont posées à plat, lisibles d'un coup. */
-
-const archivo = Archivo_Black({ weight: "400", subsets: ["latin"] });
 
 const PARCOURS_ETAPES = [
   {
@@ -1088,53 +957,13 @@ export default function LandingRefonte() {
         </div>
       </section>
 
-      {/* ============ CARROUSEL DES HABILLAGES ============ */}
-      <section className="border-t border-black/10 py-14 lg:py-20">
-        <div className="mx-auto max-w-6xl px-4">
-          <Eyebrow>Les habillages</Eyebrow>
-          <h2 className="mt-3 max-w-[760px] text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[40px] lg:tracking-[-1.2px]">
-            Chaque boutique a <span className="rf-serif">son allure.</span>
-          </h2>
-          <p className="mt-3.5 max-w-[600px] text-[14.5px] leading-[1.5] text-[#6c6a61] lg:text-[16px]">
-            Quinze modèles pour trois familles. Vous changez d&apos;habillage depuis votre
-            téléphone : vos articles, vos prix et vos photos restent.
-          </p>
-        </div>
-
-        <div className="mt-4 lg:hidden">
-          <Rail />
-        </div>
-
-        {/* Bureau : la mosaïque, quinze aperçus réels — pas de défilement. */}
-        <div className="mx-auto hidden max-w-6xl px-4 lg:block">
-          <p className="mt-5 text-[12.5px] text-[#8c8679]">
-            Quinze modèles. Chaque carte ouvre une boutique d&apos;exemple.
-          </p>
-          <div className="rf-bento mt-3 grid auto-rows-[150px] grid-cols-4 gap-4 [grid-auto-flow:dense]">
-            {HABILLAGES.map((h, i) => (
-              <a
-                key={h.peau}
-                href={exemple(h.peau)}
-                aria-label={`Ouvrir la boutique du modèle ${h.nom}`}
-                className={`relative overflow-hidden rounded-2xl border border-black/10 bg-[#0f2a22] shadow-[0_24px_50px_-34px_rgba(19,35,29,.5)] ${SPANS[i]}`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`/apercus/${h.peau}.jpg`}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-                <span className="absolute bottom-3 left-3 rounded-full bg-[rgba(10,24,20,.78)] px-2.5 py-1.5 text-[12px] font-bold text-white">
-                  {h.nom}
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ============ TRANSFORMATION (Rétro → Zetwal → Lagon) ============ */}
+      <Transformation />
 
       <Parcours />
+
+      {/* ============ ESPACE COMMERÇANT (Commandes / RDV / Locations) ============ */}
+      <EspaceCommercant />
 
       {/* ============ CE QUI TOURNE SANS VOUS ============ */}
       <section className="border-t border-black/10 py-14 lg:py-20">
