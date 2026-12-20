@@ -890,7 +890,7 @@ export default function LandingRefonte() {
         {/* Sur mobile, le texte occupe seul la premiere hauteur d'ecran : le header
             (65 px) et la barre basse (77 px) sont retires, et la carte commerçant
             passe entierement sous la ligne de flottaison. */}
-        <div className="flex min-h-[calc(100svh-174px)] flex-col justify-between lg:block lg:min-h-0">
+        <div className="flex min-h-[calc(100svh-174px)] flex-col justify-center gap-7 lg:block lg:min-h-0">
           <div className="lg:contents">
             <Eyebrow>Commandes, rendez-vous, locations</Eyebrow>
           <h1 className="mt-2.5 text-[33px] font-bold leading-[1.04] tracking-[-1.1px] sm:text-[46px] lg:text-[44px] lg:leading-[1.05]">
@@ -913,7 +913,7 @@ export default function LandingRefonte() {
           </h1>
           </div>
           <div className="lg:contents">
-          <p className="mt-3.5 max-w-[500px] text-[16px] leading-[1.5] text-[#6c6a61] lg:mt-5 lg:text-[18.5px]">
+          <p className="mt-0 max-w-[500px] text-[16px] leading-[1.5] text-[#6c6a61] lg:mt-5 lg:text-[18.5px]">
             Vos articles, vos prix, vos horaires. Le client choisit, et la demande
             arrive déjà rédigée sur votre WhatsApp.
           </p>
@@ -927,7 +927,7 @@ export default function LandingRefonte() {
           </div>
           </div>
           <div className="lg:contents">
-          <div className="mt-5 flex flex-wrap items-center gap-4">
+          <div className="mt-0 flex flex-wrap items-center gap-4 lg:mt-5">
             <a
               href={LIEN_CREER}
               className="inline-flex items-center gap-2.5 rounded-full bg-[#0b3b2e] px-6 py-3.5 text-[15px] font-bold text-white transition hover:bg-[#0d4a3a]"
