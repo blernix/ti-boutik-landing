@@ -148,74 +148,17 @@ body {
   }
 }
 
-/* Le bloc vivant : un cycle de 6 s. Le panier se remplit, le bouton
-   s'allume, puis les trois reçus du commerçant s'allument en cascade
-   (0,3 s d'écart) et restent allumés jusqu'à 5,2 s. Puis on rejoue. */
-.rf-v {
-  animation-duration: 9s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-fill-mode: both;
-  animation-play-state: paused;
+/* Le parcours en section bloquante : la scène reste collée à l'écran et
+   chaque étape entre en fondu quand le scroll change de cran. */
+@keyframes rf-etape {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
-.est-en-vue .rf-v { animation-play-state: running; }
-.rf-v1 { animation-name: rf-v1; }
-.rf-v2 { animation-name: rf-v2; }
-.rf-v3 { animation-name: rf-v3; }
-.rf-v4 { animation-name: rf-v4; }
-.rf-v5 { animation-name: rf-v5; }
-.rf-v6 { animation-name: rf-v6; }
-
-@keyframes rf-v1 {
-  0%, 3% { opacity: 0; transform: translateY(8px); }
-  6%, 88% { opacity: 1; transform: none; }
-  94%, 100% { opacity: 0; transform: translateY(8px); }
+.rf-etape {
+  animation: rf-etape 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-@keyframes rf-v2 {
-  0%, 8% { opacity: 0; transform: translateY(8px); }
-  11%, 88% { opacity: 1; transform: none; }
-  94%, 100% { opacity: 0; transform: translateY(8px); }
-}
-@keyframes rf-v3 {
-  0%, 13% { opacity: 0.35; transform: scale(0.98); }
-  16%, 88% { opacity: 1; transform: scale(1); }
-  94%, 100% { opacity: 0.35; transform: scale(0.98); }
-}
-@keyframes rf-v4 {
-  0%, 20% { opacity: 0.22; transform: scale(0.985); box-shadow: none; }
-  24%, 88% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 2px rgba(0,121,86,.55), 0 18px 36px -22px rgba(0,121,86,.45); }
-  94%, 100% { opacity: 0.22; transform: scale(0.985); box-shadow: none; }
-}
-@keyframes rf-v5 {
-  0%, 25% { opacity: 0.22; transform: scale(0.985); box-shadow: none; }
-  29%, 88% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 2px rgba(0,121,86,.55), 0 18px 36px -22px rgba(0,121,86,.45); }
-  94%, 100% { opacity: 0.22; transform: scale(0.985); box-shadow: none; }
-}
-@keyframes rf-v6 {
-  0%, 30% { opacity: 0.22; transform: scale(0.985); box-shadow: none; }
-  34%, 88% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 2px rgba(0,121,86,.55), 0 18px 36px -22px rgba(0,121,86,.45); }
-  94%, 100% { opacity: 0.22; transform: scale(0.985); box-shadow: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .rf-v { animation: none; }
-}
-
-
-/* Le parcours : l'onglet actif porte une barre fine qui se remplit en 4,5 s,
-   le temps que la famille suivante prenne la main (minuteur JS). */
-@keyframes rf-prog {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-.rf-prog {
-  transform-origin: left;
-  animation: rf-prog 4.5s linear both;
-  animation-play-state: paused;
-}
-.est-en-vue .rf-prog { animation-play-state: running; }
-@media (prefers-reduced-motion: reduce) {
-  .rf-prog { animation: none; }
+  .rf-etape { animation: none; }
 }
 
 /* Le spotlight des cartes métiers : un halo jaune pâle qui suit le pointeur

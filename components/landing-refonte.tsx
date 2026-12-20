@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import SiteHeader from "@/components/site-header";
 import { FAQ, INCLUS, Footer, MobileBar } from "@/components/landing-app";
@@ -12,9 +17,9 @@ import { FAQ, INCLUS, Footer, MobileBar } from "@/components/landing-app";
  * Les visuels sont les vraies boutiques de l'application montrées en iframe
  * (non cliquables, non défilables : une miniature). Le carrousel mélange les
  * trois familles et se fait défiler à la main. Le bloc vivant montre les trois
- * familles tour à tour dans une carte « demande » (ce que le client remplit,
- * puis le message qui part sur WhatsApp) et le trajet côté commerçant en texte
- * générique — il parle à tous les métiers.
+ * familles tour à tour dans une section bloquante : la scène reste à l'écran
+ * pendant le scroll et l'histoire avance en quatre temps (la boutique, le
+ * choix, le message, la réception) — elle parle à tous les métiers.
  */
 
 const APP_URL = "https://app.ti-boutik.fr";
@@ -61,67 +66,6 @@ const FAMILLES: { titre: string; texte: string; peau: string; nom: string }[] = 
       "Le client choisit ses dates. Le prix se calcule, et la demande part sur WhatsApp avec la référence.",
     peau: "lagon",
     nom: "Lagon",
-  },
-];
-
-/* Le parcours en trois onglets : ce que le client a rempli, puis le message
-   déjà rédigé qui part sur votre WhatsApp. Un exemple par famille, repris
-   des boutiques d'exemple (La Kaz à Nana, Salon Kawé, Kaz Lagon). */
-const DEMANDES: {
-  cle: string;
-  onglet: string;
-  titre: string;
-  lignes: [string, string][];
-  piedLabel: string;
-  pied: string;
-  bouton: string;
-  message: string;
-  heure: string;
-}[] = [
-  {
-    cle: "commande",
-    onglet: "Commande",
-    titre: "Votre panier",
-    lignes: [
-      ["Poulet boucané ×1", "18,00 €"],
-      ["Fricassée de chatrou ×1", "22,00 €"],
-    ],
-    piedLabel: "Total",
-    pied: "40,00 €",
-    bouton: "Commander via WhatsApp",
-    message:
-      "Bonjou ! Commande : Poulet boucané ×1, Fricassée de chatrou ×1 — retrait 12 h 30. Total 40,00 €.",
-    heure: "12:31",
-  },
-  {
-    cle: "rendez-vous",
-    onglet: "Rendez-vous",
-    titre: "Votre rendez-vous",
-    lignes: [
-      ["Tresses longues", "90 min · 45,00 €"],
-      ["Créneau", "mar. 22 · 8 h 30"],
-    ],
-    piedLabel: "À régler",
-    pied: "45,00 €",
-    bouton: "Réserver sur WhatsApp",
-    message:
-      "Bonjou ! Rendez-vous : Tresses longues, mardi 22 à 8 h 30. À régler sur place : 45,00 €.",
-    heure: "08:12",
-  },
-  {
-    cle: "reservation",
-    onglet: "Réservation",
-    titre: "Votre réservation",
-    lignes: [
-      ["Case créole · 2 pers.", "95,00 € / nuit"],
-      ["Du 12 au 14 juin", "2 nuits"],
-    ],
-    piedLabel: "Total",
-    pied: "190,00 €",
-    bouton: "Réserver sur WhatsApp",
-    message:
-      "Bonjou ! Réservation : Case créole, du 12 au 14 juin (2 nuits). Total 190,00 €.",
-    heure: "17:48",
   },
 ];
 
@@ -308,43 +252,327 @@ const SPANS = [
   "",
 ];
 
+/* Le parcours en section bloquante : la section fait trois écrans de haut, la
+   scène reste collée à l'écran pendant le scroll et l'histoire avance en
+   quatre temps — la boutique, le choix, le message, la réception. Aucune 3D :
+   des états simples qui se remplacent au fil du scroll. En
+   prefers-reduced-motion, plus de collage : les quatre étapes sont posées à
+   plat, lisibles d'un coup, la boutique dans son état final. */
+
+const ETAPES = [
+  {
+    n: "01",
+    titre: "La boutique est à vous.",
+    texte:
+      "Votre nom, vos articles, vos prix, vos photos, vos horaires : une adresse publique, en ligne en dix minutes. Vous changez de modèle quand vous voulez, depuis votre téléphone.",
+  },
+  {
+    n: "02",
+    titre: "Le client choisit.",
+    texte:
+      "Sur son téléphone, sans compte à créer. Une commande, un rendez-vous ou une réservation : ce que votre métier demande. Le prix se calcule tout seul.",
+  },
+  {
+    n: "03",
+    titre: "La demande part, déjà rédigée.",
+    texte:
+      "Il valide : le message arrive sur votre WhatsApp avec ce qu'il a choisi, son créneau ou ses dates, le prix. Rien à recopier.",
+  },
+  {
+    n: "04",
+    titre: "Vous recevez tout, et vous pilotez.",
+    texte:
+      "La demande est dans votre espace. Le client reçoit sa confirmation, son rappel et une demande d'avis Google. Vous êtes prévenu sur WhatsApp, et par e-mail à chaque rendez-vous, réservation ou commande payée.",
+  },
+];
+
+const CANAUX = ["Dans l'espace", "E-mail", "WhatsApp"];
+
+function Parcours() {
+  const sceneRef = useRef<HTMLElement>(null);
+  const [etape, setEtape] = useState(0);
+  const reduit = useReducedMotion() === true;
+  const { scrollYProgress } = useScroll({
+    target: sceneRef,
+    offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const due = v < 0.27 ? 0 : v < 0.51 ? 1 : v < 0.75 ? 2 : 3;
+    setEtape((avant) => (avant === due ? avant : due));
+  });
+
+  const e = reduit ? 3 : etape;
+  const etapeEnCours = ETAPES[e];
+
+  return (
+    <section
+      ref={sceneRef}
+      id="parcours"
+      className={`border-t border-black/10 ${
+        reduit ? "py-14 lg:py-20" : "h-[300vh] lg:h-[360vh]"
+      }`}
+    >
+      <div
+        className={
+          reduit
+            ? "mx-auto max-w-6xl px-4"
+            : "sticky top-0 flex h-[100svh] items-center overflow-hidden pb-[88px] sm:pb-0"
+        }
+      >
+        <div className="mx-auto w-full max-w-6xl px-4">
+          <div className="hidden lg:block">
+            <Eyebrow>Du choix du client à votre WhatsApp</Eyebrow>
+          </div>
+          <h2 className="max-w-[760px] text-[20px] font-bold leading-[1.06] tracking-[-0.5px] lg:mt-3 lg:text-[36px] lg:tracking-[-1.1px]">
+            Ce que votre client fait.{" "}
+            <span className="rf-serif">Ce que vous recevez.</span>
+          </h2>
+
+          <div className="mt-3 grid gap-3 lg:mt-7 lg:grid-cols-[.9fr_1.1fr] lg:items-start lg:gap-12">
+            {/* Côté client : une boutique, ce qu'il choisit, le message qui part. */}
+            <div className="order-2 lg:order-none">
+              <p className="mb-2 hidden text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679] lg:block">
+                Côté client
+              </p>
+
+              <div className="rounded-3xl border border-black/10 bg-white p-3 shadow-[0_34px_64px_-46px_rgba(11,59,46,.5)] lg:p-5">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-2 text-[13px] font-bold text-[#13231d]">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#007956] text-[10px] font-extrabold text-white">
+                      ti
+                    </span>
+                    La Kaz à Nana
+                  </span>
+                  <span className="rounded-full bg-black/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6c6a61]">
+                    Boutique d&apos;exemple
+                  </span>
+                </div>
+                <p className="mt-1.5 hidden text-[12px] text-[#6c6a61] lg:block">
+                  Cuisine créole à emporter · Le Gosier
+                </p>
+
+                <div className="mt-2.5 space-y-1.5 text-[12.5px] lg:mt-3 lg:text-[13px]">
+                  {[
+                    ["Poulet boucané", "18,00 €"],
+                    ["Fricassée de chatrou", "22,00 €"],
+                  ].map(([nom, prix]) => (
+                    <div
+                      key={nom}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-black/10 px-3 py-1 lg:py-2"
+                    >
+                      <span className="flex items-center gap-2 font-semibold">
+                        <span
+                          aria-hidden="true"
+                          className={`rounded-md px-1.5 py-0.5 text-[10.5px] font-bold transition-all duration-500 ${
+                            e >= 1
+                              ? "bg-[#e8f3ec] text-[#007956] opacity-100"
+                              : "bg-[#e8f3ec] opacity-0"
+                          }`}
+                        >
+                          ×1
+                        </span>
+                        {nom}
+                      </span>
+                      <span className="shrink-0 text-[#4a4842]">{prix}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-2 flex items-center justify-between text-[13px] lg:mt-3 lg:text-[13.5px]">
+                  <span className="text-[#6c6a61]">Total</span>
+                  <span className="relative block h-[22px] w-[72px] text-right">
+                    <span
+                      className={`absolute right-0 top-[2px] text-[13px] font-semibold text-[#8c8679] transition-all duration-500 ${
+                        e >= 1 ? "translate-y-1 opacity-0" : "opacity-100"
+                      }`}
+                    >
+                      0,00 €
+                    </span>
+                    <b
+                      className={`absolute right-0 top-0 text-[16px] transition-all duration-500 ${
+                        e >= 1 ? "opacity-100" : "translate-y-1 opacity-0"
+                      }`}
+                    >
+                      40,00 €
+                    </b>
+                  </span>
+                </div>
+
+                <div
+                  className={`mt-2.5 flex items-center justify-center rounded-xl bg-[#007956] py-2 text-[12.5px] font-bold text-white transition-colors duration-500 lg:mt-3 lg:py-2.5 lg:text-[13.5px] ${
+                    e >= 2 ? "bg-[#0b3b2e]" : ""
+                  }`}
+                >
+                  {e >= 2 ? "Envoyé sur WhatsApp" : "Commander via WhatsApp"}
+                </div>
+              </div>
+
+              {/* La bulle reste dans le flux (opacité 0 avant l'étape 3) : la
+                  scène ne saute pas de hauteur quand elle apparaît. */}
+              <div
+                aria-hidden={e < 2}
+                className={`mt-2 flex justify-end transition-all duration-500 lg:mt-2.5 ${
+                  e >= 2 ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+                }`}
+              >
+                <div className="max-w-[94%] rounded-2xl rounded-br-md bg-[#e8f3ec] px-3.5 py-2.5 shadow-[0_10px_24px_-18px_rgba(19,35,29,.55)] lg:px-4 lg:py-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#007956] lg:text-[10.5px]">
+                    Sur votre WhatsApp
+                  </p>
+                  <p className="mt-0.5 text-[12px] leading-snug text-[#0b2a1f] lg:mt-1 lg:text-[12.5px]">
+                    Bonjou ! Commande : Poulet boucané ×1, Fricassée de chatrou ×1 —
+                    retrait 12 h 30. Total 40,00 €.
+                  </p>
+                  <p className="mt-1 text-right text-[10px] text-[#007956]/70">
+                    12:31 ✓✓
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Côté commerçant : l'étape en cours, puis là où ça arrive. */}
+            <div className="order-1 lg:order-none">
+              <p className="mb-2 hidden text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679] lg:block">
+                Côté commerçant{" "}
+                <span className="font-semibold normal-case tracking-normal">
+                  — votre espace, votre e-mail, votre WhatsApp
+                </span>
+              </p>
+
+              {reduit ? (
+                <ol className="mt-3 flex flex-col gap-4">
+                  {ETAPES.map((x) => (
+                    <li key={x.n}>
+                      <p className="text-[11px] font-bold tabular-nums tracking-[0.08em] text-[#007956]">
+                        {x.n} / 04
+                      </p>
+                      <h3 className="mt-0.5 text-[17px] font-bold leading-[1.15]">
+                        {x.titre}
+                      </h3>
+                      <p className="mt-1 text-[14px] leading-[1.5] text-[#4a4842]">
+                        {x.texte}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <>
+                  <div className="flex items-center gap-3">
+                    <span className="text-[12px] font-extrabold tabular-nums tracking-[0.08em] text-[#007956]">
+                      {etapeEnCours.n} / 04
+                    </span>
+                    <span aria-hidden="true" className="flex flex-1 gap-1">
+                      {ETAPES.map((x, i) => (
+                        <span
+                          key={x.n}
+                          className={`h-[3px] flex-1 rounded-full transition-colors duration-300 ${
+                            i <= e ? "bg-[#007956]" : "bg-black/10"
+                          }`}
+                        />
+                      ))}
+                    </span>
+                  </div>
+                  {/* Les quatre textes restent dans le DOM (SEO, lecteurs
+                      d'écran) ; seule l'étape en cours est visible. */}
+                  <div className="grid">
+                    {ETAPES.map((x, i) => (
+                      <div
+                        key={x.n}
+                        aria-hidden={i !== e}
+                        className={`col-start-1 row-start-1 transition-opacity duration-300 ${
+                          i === e ? "rf-etape opacity-100" : "invisible opacity-0"
+                        }`}
+                      >
+                        <h3 className="mt-1.5 text-[17.5px] font-bold leading-[1.1] tracking-[-0.3px] lg:mt-2 lg:text-[26px] lg:tracking-[-0.4px]">
+                          {x.titre}
+                        </h3>
+                        <p className="mt-1 max-w-[54ch] text-[12.5px] leading-[1.45] text-[#4a4842] lg:mt-2.5 lg:text-[15.5px] lg:leading-[1.5]">
+                          {x.texte}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {/* En bureau : les trois cartes s'allument à la dernière étape. */}
+              <div className="mt-4 hidden flex-col gap-3 lg:flex">
+                {[
+                  {
+                    titre: "Dans votre espace",
+                    badge: "Nouvelle",
+                    texte:
+                      "Dès que le client envoie, la demande est là : ce qu'il a choisi, son créneau ou ses dates, le prix.",
+                  },
+                  {
+                    titre: "Par e-mail",
+                    badge: "Envoyé",
+                    texte:
+                      "Le client reçoit sa confirmation par e-mail, puis son rappel avant l'heure et une demande d'avis Google. Vous, vous êtes notifié à cette adresse à chaque rendez-vous, réservation ou commande payée.",
+                  },
+                  {
+                    titre: "Sur votre WhatsApp",
+                    badge: "Reçu",
+                    texte:
+                      "Le message arrive déjà rédigé : ce que le client a choisi, le créneau ou les dates, la référence. Vous n'avez rien à recopier.",
+                  },
+                ].map((c, i) => (
+                  <div
+                    key={c.titre}
+                    style={{ transitionDelay: e >= 3 ? `${i * 140}ms` : "0ms" }}
+                    className={`rounded-2xl border bg-white px-5 py-3.5 transition-all duration-500 ${
+                      e >= 3
+                        ? "border-black/10 opacity-100 shadow-[0_0_0_2px_rgba(0,121,86,.45),0_18px_36px_-26px_rgba(0,121,86,.4)]"
+                        : "border-black/5 opacity-35"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <p className="text-[12px] font-extrabold uppercase tracking-[0.09em] text-[#8c8679]">
+                        {c.titre}
+                      </p>
+                      <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[11px] font-semibold text-[#007956]">
+                        {c.badge}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[13.5px] leading-[1.5] text-zinc-700">
+                      {c.texte}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Sur mobile : trois pastilles sous la carte, à la place des
+                trois cartes de bureau. */}
+            <div
+              aria-hidden="true"
+              className={`order-3 flex flex-wrap gap-1.5 transition-opacity duration-500 lg:hidden ${
+                e >= 3 ? "opacity-100" : "opacity-40"
+              }`}
+            >
+              {CANAUX.map((t) => (
+                <span
+                  key={t}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#13231d]"
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full transition-colors duration-500 ${
+                      e >= 3 ? "bg-[#007956]" : "bg-black/20"
+                    }`}
+                  />
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function LandingRefonte() {
-  const vivantRef = useRef<HTMLDivElement>(null);
-  const [vivant, setVivant] = useState(false);
-
-  /* Le parcours : les trois familles défilent toutes les 4,5 s tant que la
-     section est à l'écran. Un clic sur un onglet fige le choix. */
-  const [onglet, setOnglet] = useState(0);
-  const [choisi, setChoisi] = useState(false);
-  const [reduit, setReduit] = useState(false);
-
-  useEffect(() => {
-    const el = vivantRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVivant(e.isIntersecting), {
-      threshold: 0.25,
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const maj = () => setReduit(mq.matches);
-    maj();
-    mq.addEventListener("change", maj);
-    return () => mq.removeEventListener("change", maj);
-  }, []);
-
-  useEffect(() => {
-    if (!vivant || choisi || reduit) return;
-    const t = window.setInterval(
-      () => setOnglet((o) => (o + 1) % DEMANDES.length),
-      4500,
-    );
-    return () => window.clearInterval(t);
-  }, [vivant, choisi, reduit]);
-
   return (
     <div className="min-h-screen bg-cream pb-24 text-[#13231d] sm:pb-0">
       <SiteHeader clair />
@@ -589,193 +817,7 @@ export default function LandingRefonte() {
         </div>
       </section>
 
-      {/* ============ PARCOURS (bloc vivant) ============ */}
-      <section className="border-t border-black/10 py-14 lg:py-20">
-        <div className="mx-auto max-w-6xl px-4">
-          <Eyebrow>Du choix du client à votre WhatsApp</Eyebrow>
-          <h2 className="mt-3 max-w-[760px] text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[40px] lg:tracking-[-1.2px]">
-            Ce que votre client fait.{" "}
-            <span className="rf-serif">Ce que vous recevez.</span>
-          </h2>
-
-          <div
-            ref={vivantRef}
-            className={`mt-6 grid gap-8 lg:mt-9 lg:grid-cols-[.85fr_1.15fr] lg:gap-12 ${vivant ? "est-en-vue" : ""}`}
-          >
-            {/* Côté client : ce qu'il remplit, puis le message qui part. */}
-            <div>
-              <p className="mb-3.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679]">
-                Côté client
-              </p>
-
-              <div className="overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_34px_64px_-46px_rgba(11,59,46,.5)]">
-                <div
-                  role="tablist"
-                  aria-label="Les trois familles"
-                  className="flex border-b border-black/5"
-                >
-                  {DEMANDES.map((d, i) => {
-                    const actif = i === onglet;
-                    return (
-                      <button
-                        key={d.cle}
-                        type="button"
-                        role="tab"
-                        aria-selected={actif}
-                        onClick={() => {
-                          setOnglet(i);
-                          setChoisi(true);
-                        }}
-                        className={`relative flex-1 px-2 pb-3 pt-3.5 text-center text-[12.5px] font-bold transition-colors sm:text-[13px] ${
-                          actif
-                            ? "text-[#0b3b2e]"
-                            : "text-[#6c6a61] hover:text-[#13231d]"
-                        }`}
-                      >
-                        {d.onglet}
-                        {actif && (
-                          <span
-                            key={choisi || reduit ? "fixe" : `prog-${onglet}`}
-                            aria-hidden="true"
-                            className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#007956] ${
-                              choisi || reduit ? "" : "rf-prog"
-                            }`}
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="grid">
-                  {DEMANDES.map((d, i) => (
-                    <div
-                      key={d.cle}
-                      role="tabpanel"
-                      aria-hidden={i !== onglet}
-                      className={`col-start-1 row-start-1 px-5 pb-5 pt-4 transition-opacity duration-500 ${
-                        i === onglet ? "opacity-100" : "invisible opacity-0"
-                      }`}
-                    >
-                      <div className="rounded-2xl border border-black/10 px-4 pb-4 pt-3.5">
-                        <p className="text-[14.5px] font-bold">{d.titre}</p>
-                        <div className="mt-2.5 space-y-1.5 text-[13px]">
-                          {d.lignes.map(([nom, valeur]) => (
-                            <div
-                              key={nom}
-                              className="flex justify-between gap-3 rounded-xl border border-black/10 px-3 py-2"
-                            >
-                              <span className="font-semibold">{nom}</span>
-                              <span className="shrink-0 text-[#4a4842]">{valeur}</span>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="mt-3 flex items-center justify-between text-[13.5px]">
-                          <span className="text-[#6c6a61]">{d.piedLabel}</span>
-                          <b className="text-[16px]">{d.pied}</b>
-                        </div>
-                        <div className="mt-3 flex items-center justify-center rounded-xl bg-[#007956] py-2.5 text-[13.5px] font-bold text-white">
-                          {d.bouton}
-                        </div>
-                      </div>
-
-                      <div className="mt-3.5 flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#8c8679]">
-                        <span aria-hidden="true" className="h-px flex-1 bg-black/10" />
-                        Le message part sur WhatsApp
-                        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-                      </div>
-
-                      <div className="mt-3 flex justify-end">
-                        <div className="max-w-[94%] rounded-2xl rounded-br-md bg-[#e8f3ec] px-4 py-3 shadow-[0_10px_24px_-18px_rgba(19,35,29,.55)]">
-                          <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#007956]">
-                            Sur votre WhatsApp
-                          </p>
-                          <p className="mt-1 text-[12.5px] leading-snug text-[#0b2a1f]">
-                            {d.message}
-                          </p>
-                          <p className="mt-1 text-right text-[10px] text-[#007956]/70">
-                            {d.heure} ✓✓
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <ol className="mt-4 flex flex-col gap-1.5 text-[12.5px] text-[#6c6a61] lg:text-[13px]">
-                <li>
-                  <b className="text-[#13231d]">1</b> Il choisit ce qu&apos;il veut
-                </li>
-                <li>
-                  <b className="text-[#13231d]">2</b> Il valide son créneau ou ses dates
-                </li>
-                <li>
-                  <b className="text-[#13231d]">3</b> Le message part sur WhatsApp, déjà rédigé
-                </li>
-              </ol>
-            </div>
-
-            {/* Côté commerçant */}
-            <div>
-              <p className="mb-3.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679]">
-                Côté commerçant{" "}
-                <span className="font-semibold normal-case tracking-normal text-[#8c8679]">
-                  — votre espace, votre e-mail, votre WhatsApp
-                </span>
-              </p>
-
-              <div className="flex flex-col gap-4">
-                <div className="rf-v rf-v4 rounded-2xl border border-black/10 bg-white px-5 py-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[12px] font-extrabold uppercase tracking-[0.09em] text-[#8c8679]">
-                      Dans votre espace
-                    </p>
-                    <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[11px] font-semibold text-[#007956]">
-                      Nouvelle
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[14.5px] leading-[1.5] text-zinc-700">
-                    Dès que le client envoie, la demande est là : ce qu&apos;il a choisi, son
-                    créneau ou ses dates, le prix.
-                  </p>
-                </div>
-
-                <div className="rf-v rf-v5 rounded-2xl border border-black/10 bg-white px-5 py-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[12px] font-extrabold uppercase tracking-[0.09em] text-[#8c8679]">
-                      Par e-mail
-                    </p>
-                    <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[11px] font-semibold text-[#007956]">
-                      Envoyé
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[14.5px] leading-[1.5] text-zinc-700">
-                    Le client reçoit sa confirmation par e-mail. Pour un rendez-vous, un rappel
-                    part avant l&apos;heure. Une demande d&apos;avis Google suit avec le dernier
-                    message.
-                  </p>
-                </div>
-
-                <div className="rf-v rf-v6 rounded-2xl border border-black/10 bg-white px-5 py-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[12px] font-extrabold uppercase tracking-[0.09em] text-[#8c8679]">
-                      Sur votre WhatsApp
-                    </p>
-                    <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[11px] font-semibold text-[#007956]">
-                      Reçu
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[14.5px] leading-[1.5] text-zinc-700">
-                    Le message arrive déjà rédigé : ce que le client a choisi, le créneau ou les
-                    dates, la référence. Vous n&apos;avez rien à recopier.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Parcours />
 
       {/* ============ CE QUI TOURNE SANS VOUS ============ */}
       <section className="border-t border-black/10 py-14 lg:py-20">
