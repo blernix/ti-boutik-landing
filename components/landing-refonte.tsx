@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Archivo_Black } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import {
   motion,
@@ -252,41 +253,98 @@ const SPANS = [
   "",
 ];
 
-/* Le parcours en section bloquante : la section fait trois écrans de haut, la
-   scène reste collée à l'écran pendant le scroll et l'histoire avance en
-   quatre temps — la boutique, le choix, le message, la réception. Aucune 3D :
-   des états simples qui se remplacent au fil du scroll. En
-   prefers-reduced-motion, plus de collage : les quatre étapes sont posées à
-   plat, lisibles d'un coup, la boutique dans son état final. */
+/* Le parcours en section bloquante — le vrai mécanisme de commande, rejoué
+   avec le modèle Rétro (« Viyé Tan »).
 
-const ETAPES = [
+   La scène reste collée à l'écran pendant que la section défile ; sept crans
+   font avancer la boutique d'exemple : la carte, l'article ajouté, les quatre
+   étapes du panier (service, créneau, coordonnées, récapitulatif), puis ce
+   que le commerçant reçoit — l'e-mail et le message WhatsApp. Les libellés,
+   le récap et la référence à huit caractères sont ceux de l'application
+   (components/shop/templates/retro.tsx, blocs/panier/etapes.tsx,
+   lib/whatsapp.ts `recuCommande`, lib/notifier.ts `notifierCommandeRecue`).
+
+   Aucune 3D : des états qui se remplacent au fil du scroll (useScroll +
+   useMotionValueEvent). En prefers-reduced-motion, plus de collage : les sept
+   étapes sont posées à plat, lisibles d'un coup. */
+
+const archivo = Archivo_Black({ weight: "400", subsets: ["latin"] });
+
+const PARCOURS_ETAPES = [
   {
     n: "01",
-    titre: "La boutique est à vous.",
+    court: "La carte",
+    titre: "La carte, dans le modèle Rétro.",
     texte:
-      "Votre nom, vos articles, vos prix, vos photos, vos horaires : une adresse publique, en ligne en dix minutes. Vous changez de modèle quand vous voulez, depuis votre téléphone.",
+      "La Fricassée de lambi, son prix, son bouton « Ajouter » — sur son téléphone, sans compte.",
   },
   {
     n: "02",
-    titre: "Le client choisit.",
+    court: "Le panier",
+    titre: "L'article part au panier.",
     texte:
-      "Sur son téléphone, sans compte à créer. Une commande, un rendez-vous ou une réservation : ce que votre métier demande. Le prix se calcule tout seul.",
+      "Un geste : le panier passe à 1, le total se calcule, la barre s'allume.",
   },
   {
     n: "03",
-    titre: "La demande part, déjà rédigée.",
+    court: "Mode de commande",
+    titre: "Sur place, ou à emporter ?",
     texte:
-      "Il valide : le message arrive sur votre WhatsApp avec ce qu'il a choisi, son créneau ou ses dates, le prix. Rien à recopier.",
+      "Sur place ou à emporter : la première question du panier, celle qui règle la suite.",
   },
   {
     n: "04",
-    titre: "Vous recevez tout, et vous pilotez.",
+    court: "Jour et heure",
+    titre: "Puis le créneau de retrait.",
+    texte: "Seules les heures ouvertes s'affichent. Ici, 12 h 30.",
+  },
+  {
+    n: "05",
+    court: "Coordonnées",
+    titre: "Son nom, son téléphone, son e-mail.",
     texte:
-      "La demande est dans votre espace. Le client reçoit sa confirmation, son rappel et une demande d'avis Google. Vous êtes prévenu sur WhatsApp, et par e-mail à chaque rendez-vous, réservation ou commande payée.",
+      "Son prénom, son téléphone, son e-mail — pour sa confirmation.",
+  },
+  {
+    n: "06",
+    court: "Récapitulatif",
+    titre: "Il relit, puis il valide.",
+    texte:
+      "Il relit tout : le plat, le service, le créneau, le total, le règlement.",
+  },
+  {
+    n: "07",
+    court: "Envoi",
+    titre: "Vous recevez l'e-mail et le WhatsApp.",
+    texte:
+      "E-mail au compte de la boutique, WhatsApp déjà rédigé. Le client reçoit sa confirmation.",
   },
 ];
 
-const CANAUX = ["Dans l'espace", "E-mail", "WhatsApp"];
+const TITRES_PANIER = [
+  "Mode de commande",
+  "Jour et heure",
+  "Vos coordonnées",
+  "Récapitulatif",
+];
+
+/* Le récapitulatif tel que `recuCommande` l'écrit (lib/whatsapp.ts). */
+const RECAP_WHATSAPP = [
+  "Bonjour La Kaz à Nana, je commande :",
+  "• 1 × Fricassée de lambi",
+  "",
+  "Total : 18,50 €",
+  "Paiement : espèces au retrait",
+  "À emporter",
+  "Nom : Nathalie",
+  "Téléphone : 0690 12 34 56",
+  "Retrait : 12 h 30",
+  "",
+  "Merci de me confirmer la commande",
+].join("\n");
+
+const CADRE_RETRO = "border-2 border-[#1b1512]";
+const OMBRE_RETRO = "shadow-[3px_3px_0_#1b1512]";
 
 function Parcours() {
   const sceneRef = useRef<HTMLElement>(null);
@@ -298,19 +356,28 @@ function Parcours() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    const due = v < 0.27 ? 0 : v < 0.51 ? 1 : v < 0.75 ? 2 : 3;
+    const due = Math.min(
+      PARCOURS_ETAPES.length - 1,
+      Math.floor(v * PARCOURS_ETAPES.length),
+    );
     setEtape((avant) => (avant === due ? avant : due));
   });
 
-  const e = reduit ? 3 : etape;
-  const etapeEnCours = ETAPES[e];
+  /* En mouvement réduit, la scène montre l'état final et les sept étapes
+     sont écrites à plat dans la colonne de droite. */
+  const e = reduit ? PARCOURS_ETAPES.length - 1 : etape;
+  const enCours = PARCOURS_ETAPES[e];
+  const surCarte = e <= 1;
+  const dansPanier = e >= 2 && e <= 5;
+  const pasPanier = e - 1; /* 1..4 quand e va de 2 à 5 */
+  const recu = e === 6;
 
   return (
     <section
       ref={sceneRef}
       id="parcours"
       className={`border-t border-black/10 ${
-        reduit ? "py-14 lg:py-20" : "h-[300vh] lg:h-[360vh]"
+        reduit ? "py-14 lg:py-20" : "h-[360vh] lg:h-[420vh]"
       }`}
     >
       <div
@@ -324,128 +391,36 @@ function Parcours() {
           <div className="hidden lg:block">
             <Eyebrow>Du choix du client à votre WhatsApp</Eyebrow>
           </div>
-          <h2 className="max-w-[760px] text-[20px] font-bold leading-[1.06] tracking-[-0.5px] lg:mt-3 lg:text-[36px] lg:tracking-[-1.1px]">
+          <h2 className="max-w-[760px] text-[20px] font-bold leading-[1.06] tracking-[-0.5px] lg:mt-3 lg:text-[34px] lg:tracking-[-1.1px]">
             Ce que votre client fait.{" "}
             <span className="rf-serif">Ce que vous recevez.</span>
           </h2>
 
-          <div className="mt-3 grid gap-3 lg:mt-7 lg:grid-cols-[.9fr_1.1fr] lg:items-start lg:gap-12">
-            {/* Côté client : une boutique, ce qu'il choisit, le message qui part. */}
-            <div className="order-2 lg:order-none">
-              <p className="mb-2 hidden text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679] lg:block">
-                Côté client
-              </p>
-
-              <div className="rounded-3xl border border-black/10 bg-white p-3 shadow-[0_34px_64px_-46px_rgba(11,59,46,.5)] lg:p-5">
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-[13px] font-bold text-[#13231d]">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#007956] text-[10px] font-extrabold text-white">
-                      ti
-                    </span>
-                    La Kaz à Nana
-                  </span>
-                  <span className="rounded-full bg-black/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6c6a61]">
-                    Boutique d&apos;exemple
-                  </span>
-                </div>
-                <p className="mt-1.5 hidden text-[12px] text-[#6c6a61] lg:block">
-                  Cuisine créole à emporter · Le Gosier
-                </p>
-
-                <div className="mt-2.5 space-y-1.5 text-[12.5px] lg:mt-3 lg:text-[13px]">
-                  {[
-                    ["Poulet boucané", "18,00 €"],
-                    ["Fricassée de chatrou", "22,00 €"],
-                  ].map(([nom, prix]) => (
-                    <div
-                      key={nom}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-black/10 px-3 py-1 lg:py-2"
-                    >
-                      <span className="flex items-center gap-2 font-semibold">
-                        <span
-                          aria-hidden="true"
-                          className={`rounded-md px-1.5 py-0.5 text-[10.5px] font-bold transition-all duration-500 ${
-                            e >= 1
-                              ? "bg-[#e8f3ec] text-[#007956] opacity-100"
-                              : "bg-[#e8f3ec] opacity-0"
-                          }`}
-                        >
-                          ×1
-                        </span>
-                        {nom}
-                      </span>
-                      <span className="shrink-0 text-[#4a4842]">{prix}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-2 flex items-center justify-between text-[13px] lg:mt-3 lg:text-[13.5px]">
-                  <span className="text-[#6c6a61]">Total</span>
-                  <span className="relative block h-[22px] w-[72px] text-right">
-                    <span
-                      className={`absolute right-0 top-[2px] text-[13px] font-semibold text-[#8c8679] transition-all duration-500 ${
-                        e >= 1 ? "translate-y-1 opacity-0" : "opacity-100"
-                      }`}
-                    >
-                      0,00 €
-                    </span>
-                    <b
-                      className={`absolute right-0 top-0 text-[16px] transition-all duration-500 ${
-                        e >= 1 ? "opacity-100" : "translate-y-1 opacity-0"
-                      }`}
-                    >
-                      40,00 €
-                    </b>
-                  </span>
-                </div>
-
-                <div
-                  className={`mt-2.5 flex items-center justify-center rounded-xl bg-[#007956] py-2 text-[12.5px] font-bold text-white transition-colors duration-500 lg:mt-3 lg:py-2.5 lg:text-[13.5px] ${
-                    e >= 2 ? "bg-[#0b3b2e]" : ""
-                  }`}
-                >
-                  {e >= 2 ? "Envoyé sur WhatsApp" : "Commander via WhatsApp"}
-                </div>
-              </div>
-
-              {/* La bulle reste dans le flux (opacité 0 avant l'étape 3) : la
-                  scène ne saute pas de hauteur quand elle apparaît. */}
-              <div
-                aria-hidden={e < 2}
-                className={`mt-2 flex justify-end transition-all duration-500 lg:mt-2.5 ${
-                  e >= 2 ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
-                }`}
-              >
-                <div className="max-w-[94%] rounded-2xl rounded-br-md bg-[#e8f3ec] px-3.5 py-2.5 shadow-[0_10px_24px_-18px_rgba(19,35,29,.55)] lg:px-4 lg:py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#007956] lg:text-[10.5px]">
-                    Sur votre WhatsApp
-                  </p>
-                  <p className="mt-0.5 text-[12px] leading-snug text-[#0b2a1f] lg:mt-1 lg:text-[12.5px]">
-                    Bonjou ! Commande : Poulet boucané ×1, Fricassée de chatrou ×1 —
-                    retrait 12 h 30. Total 40,00 €.
-                  </p>
-                  <p className="mt-1 text-right text-[10px] text-[#007956]/70">
-                    12:31 ✓✓
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Côté commerçant : l'étape en cours, puis là où ça arrive. */}
-            <div className="order-1 lg:order-none">
-              <p className="mb-2 hidden text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679] lg:block">
-                Côté commerçant{" "}
-                <span className="font-semibold normal-case tracking-normal">
-                  — votre espace, votre e-mail, votre WhatsApp
+          <div className="mt-2.5 grid gap-3 lg:mt-6 lg:grid-cols-[.95fr_1.05fr] lg:items-center lg:gap-12">
+            {/* Colonne de droite : l'étape en cours (première sur mobile). */}
+            <div className="order-1 lg:order-2">
+              <div className="flex items-center gap-3">
+                <span className="text-[12px] font-extrabold tabular-nums tracking-[0.08em] text-[#007956]">
+                  {enCours.n} / 07
                 </span>
-              </p>
+                <span aria-hidden="true" className="flex flex-1 gap-1">
+                  {PARCOURS_ETAPES.map((x, i) => (
+                    <span
+                      key={x.n}
+                      className={`h-[3px] flex-1 rounded-full transition-colors duration-300 ${
+                        i <= e ? "bg-[#007956]" : "bg-black/10"
+                      }`}
+                    />
+                  ))}
+                </span>
+              </div>
 
               {reduit ? (
                 <ol className="mt-3 flex flex-col gap-4">
-                  {ETAPES.map((x) => (
+                  {PARCOURS_ETAPES.map((x) => (
                     <li key={x.n}>
                       <p className="text-[11px] font-bold tabular-nums tracking-[0.08em] text-[#007956]">
-                        {x.n} / 04
+                        {x.n} / 07
                       </p>
                       <h3 className="mt-0.5 text-[17px] font-bold leading-[1.15]">
                         {x.titre}
@@ -458,25 +433,10 @@ function Parcours() {
                 </ol>
               ) : (
                 <>
-                  <div className="flex items-center gap-3">
-                    <span className="text-[12px] font-extrabold tabular-nums tracking-[0.08em] text-[#007956]">
-                      {etapeEnCours.n} / 04
-                    </span>
-                    <span aria-hidden="true" className="flex flex-1 gap-1">
-                      {ETAPES.map((x, i) => (
-                        <span
-                          key={x.n}
-                          className={`h-[3px] flex-1 rounded-full transition-colors duration-300 ${
-                            i <= e ? "bg-[#007956]" : "bg-black/10"
-                          }`}
-                        />
-                      ))}
-                    </span>
-                  </div>
-                  {/* Les quatre textes restent dans le DOM (SEO, lecteurs
+                  {/* Les sept textes restent dans le DOM (SEO, lecteurs
                       d'écran) ; seule l'étape en cours est visible. */}
                   <div className="grid">
-                    {ETAPES.map((x, i) => (
+                    {PARCOURS_ETAPES.map((x, i) => (
                       <div
                         key={x.n}
                         aria-hidden={i !== e}
@@ -484,86 +444,434 @@ function Parcours() {
                           i === e ? "rf-etape opacity-100" : "invisible opacity-0"
                         }`}
                       >
-                        <h3 className="mt-1.5 text-[17.5px] font-bold leading-[1.1] tracking-[-0.3px] lg:mt-2 lg:text-[26px] lg:tracking-[-0.4px]">
+                        <h3 className="mt-1.5 text-[17px] font-bold leading-[1.12] tracking-[-0.3px] lg:mt-2 lg:text-[24px]">
                           {x.titre}
                         </h3>
-                        <p className="mt-1 max-w-[54ch] text-[12.5px] leading-[1.45] text-[#4a4842] lg:mt-2.5 lg:text-[15.5px] lg:leading-[1.5]">
+                        <p className="mt-1 max-w-[54ch] text-[12.5px] leading-[1.45] text-[#4a4842] lg:mt-2 lg:text-[15px] lg:leading-[1.5]">
                           {x.texte}
                         </p>
                       </div>
                     ))}
                   </div>
+
+                  {/* En bureau : le fil des sept étapes, celle en cours en gras. */}
+                  <ol className="mt-5 hidden flex-col gap-1.5 lg:flex">
+                    {PARCOURS_ETAPES.map((x, i) => (
+                      <li key={x.n} className="flex items-center gap-2.5">
+                        <span
+                          className={`w-4 text-[11.5px] font-bold tabular-nums ${
+                            i <= e ? "text-[#007956]" : "text-[#b5aea0]"
+                          }`}
+                        >
+                          {x.n}
+                        </span>
+                        <span
+                          className={`text-[12.5px] ${
+                            i === e
+                              ? "font-bold text-[#13231d]"
+                              : i < e
+                                ? "text-[#6c6a61]"
+                                : "text-[#a8a193]"
+                          }`}
+                        >
+                          {x.court}
+                        </span>
+                        {i < e && (
+                          <Check
+                            aria-hidden="true"
+                            className="h-3 w-3 text-[#007956]"
+                            strokeWidth={3}
+                          />
+                        )}
+                      </li>
+                    ))}
+                  </ol>
                 </>
               )}
-
-              {/* En bureau : les trois cartes s'allument à la dernière étape. */}
-              <div className="mt-4 hidden flex-col gap-3 lg:flex">
-                {[
-                  {
-                    titre: "Dans votre espace",
-                    badge: "Nouvelle",
-                    texte:
-                      "Dès que le client envoie, la demande est là : ce qu'il a choisi, son créneau ou ses dates, le prix.",
-                  },
-                  {
-                    titre: "Par e-mail",
-                    badge: "Envoyé",
-                    texte:
-                      "Le client reçoit sa confirmation par e-mail, puis son rappel avant l'heure et une demande d'avis Google. Vous, vous êtes notifié à cette adresse à chaque rendez-vous, réservation ou commande payée.",
-                  },
-                  {
-                    titre: "Sur votre WhatsApp",
-                    badge: "Reçu",
-                    texte:
-                      "Le message arrive déjà rédigé : ce que le client a choisi, le créneau ou les dates, la référence. Vous n'avez rien à recopier.",
-                  },
-                ].map((c, i) => (
-                  <div
-                    key={c.titre}
-                    style={{ transitionDelay: e >= 3 ? `${i * 140}ms` : "0ms" }}
-                    className={`rounded-2xl border bg-white px-5 py-3.5 transition-all duration-500 ${
-                      e >= 3
-                        ? "border-black/10 opacity-100 shadow-[0_0_0_2px_rgba(0,121,86,.45),0_18px_36px_-26px_rgba(0,121,86,.4)]"
-                        : "border-black/5 opacity-35"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <p className="text-[12px] font-extrabold uppercase tracking-[0.09em] text-[#8c8679]">
-                        {c.titre}
-                      </p>
-                      <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[11px] font-semibold text-[#007956]">
-                        {c.badge}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-[13.5px] leading-[1.5] text-zinc-700">
-                      {c.texte}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
 
-            {/* Sur mobile : trois pastilles sous la carte, à la place des
-                trois cartes de bureau. */}
-            <div
-              aria-hidden="true"
-              className={`order-3 flex flex-wrap gap-1.5 transition-opacity duration-500 lg:hidden ${
-                e >= 3 ? "opacity-100" : "opacity-40"
-              }`}
-            >
-              {CANAUX.map((t) => (
-                <span
-                  key={t}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#13231d]"
+            {/* Scène : la boutique Rétro, puis ce que le commerçant reçoit. */}
+            <div className="order-2 lg:order-1">
+              <p className="mb-2 hidden text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679] lg:block">
+                {recu ? (
+                  <>
+                    Côté commerçant{" "}
+                    <span className="font-semibold normal-case tracking-normal">
+                      — votre e-mail, votre WhatsApp
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    Côté client{" "}
+                    <span className="font-semibold normal-case tracking-normal">
+                      — boutique d&apos;exemple · La Kaz à Nana · modèle Rétro
+                    </span>
+                  </>
+                )}
+              </p>
+
+              <div
+                aria-hidden="true"
+                className="relative mx-auto h-[392px] w-full max-w-[360px] lg:mx-0 lg:h-[412px] lg:max-w-[400px]"
+              >
+                {/* ---- La boutique Rétro (crans 1 à 6) ---- */}
+                <div
+                  className={`absolute inset-0 flex flex-col overflow-hidden transition-opacity duration-300 ${CADRE_RETRO} ${
+                    surCarte || dansPanier
+                      ? "opacity-100"
+                      : "invisible opacity-0"
+                  }`}
+                  style={{
+                    background:
+                      "radial-gradient(rgba(27,21,18,.13) 1.4px, transparent 1.5px) 0 0 / 13px 13px, #f7e9c9",
+                    color: "#1b1512",
+                  }}
                 >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full transition-colors duration-500 ${
-                      e >= 3 ? "bg-[#007956]" : "bg-black/20"
-                    }`}
-                  />
-                  {t}
-                </span>
-              ))}
+                  {/* Barre d'en-tête noire */}
+                  <div className="flex items-center justify-between bg-[#1b1512] px-3 py-2">
+                    <span
+                      className={`flex items-center gap-2 text-[11px] leading-none text-white ${archivo.className}`}
+                    >
+                      <span className="inline-block h-2.5 w-2.5 rotate-45 bg-[#f0c24a]" />
+                      LA KAZ À NANA
+                    </span>
+                    <span className="flex items-center gap-1.5 rounded-[3px] border-2 border-[#f7e9c9]/20 bg-[#b4280e] px-2 py-0.5 text-[9.5px] font-bold leading-none text-white">
+                      PANIER
+                      <span className="grid h-4 w-4 place-items-center rounded-full bg-[#fffaf0] text-[9px] font-bold text-[#1b1512]">
+                        {surCarte && e === 0 ? 0 : 1}
+                      </span>
+                    </span>
+                  </div>
+
+                  <div className="relative flex-1 overflow-hidden">
+                    {/* Cran 1-2 : la carte, puis l'article ajouté */}
+                    {surCarte && (
+                      <div
+                        className={`flex h-full items-center px-3 ${
+                          e >= 1 ? "pb-[52px]" : ""
+                        }`}
+                      >
+                        <article
+                          className={`overflow-hidden bg-[#fffaf0] ${CADRE_RETRO} shadow-[4px_4px_0_#1b1512]`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src="/refonte/retro-lambi.jpg"
+                            alt=""
+                            className="h-[124px] w-full border-b-2 border-[#1b1512] object-cover lg:h-[148px]"
+                          />
+                          <div className="px-3 pb-3 pt-2.5">
+                            <p
+                              className={`text-[12.5px] uppercase leading-none lg:text-[14px] ${archivo.className}`}
+                            >
+                              Fricassée de lambi
+                            </p>
+                            <div className="mt-2.5 flex items-center gap-2.5">
+                              <span
+                                className={`grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full border-2 border-[#1b1512] bg-[#f0c24a] text-[10px] lg:text-[11px] ${archivo.className}`}
+                              >
+                                18,50 €
+                              </span>
+                              <span
+                                className={`flex flex-1 items-center justify-center border-2 px-2 py-[9px] text-[10.5px] uppercase transition-all duration-500 ${archivo.className} ${
+                                  e >= 1
+                                    ? "border-[#1c5754] bg-[#1c5754] text-white shadow-[3px_3px_0_#f0c24a]"
+                                    : "border-[#1b1512] bg-[#1b1512] text-white shadow-[3px_3px_0_#b4280e]"
+                                }`}
+                              >
+                                {e >= 1 ? "Ajouté ✓" : "Ajouter"}
+                              </span>
+                            </div>
+                          </div>
+                        </article>
+                      </div>
+                    )}
+
+                    {/* Crans 3 à 6 : le panier, ses quatre étapes */}
+                    {dansPanier && (
+                      <div className="flex h-full flex-col px-3 pb-[44px] pt-2">
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <p
+                              className={`text-[14px] leading-none ${archivo.className}`}
+                            >
+                              Votre panier
+                            </p>
+                            <p className="mt-1 text-[10.5px] text-[#5f5143] italic">
+                              À retirer chez La Kaz à Nana.
+                            </p>
+                          </div>
+                          <span className="text-[13px] leading-none text-[#5f5143]">
+                            ✕
+                          </span>
+                        </div>
+
+                        {/* La ligne du panier */}
+                        <div
+                          className={`mt-2 flex items-center gap-2 rounded-[4px] bg-[#fffaf0] px-2 py-1.5 ${CADRE_RETRO}`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src="/refonte/retro-lambi.jpg"
+                            alt=""
+                            className="h-8 w-8 rounded-[3px] border border-[#1b1512] object-cover"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p
+                              className={`truncate text-[10px] uppercase leading-none ${archivo.className}`}
+                            >
+                              Fricassée de lambi
+                            </p>
+                            <p className="mt-1 text-[10px] leading-none text-[#5f5143]">
+                              18,50 €
+                            </p>
+                          </div>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            <span className="grid h-5 w-5 place-items-center rounded-full border-2 border-[#1b1512] text-[12px] font-bold leading-none">
+                              −
+                            </span>
+                            <span className="text-[11px] font-bold">1</span>
+                            <span className="grid h-5 w-5 place-items-center rounded-full border-2 border-[#1b1512] text-[11px] font-bold leading-none">
+                              +
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="mt-2 flex items-baseline justify-between border-b-2 border-dashed border-[#1b1512]/25 pb-2">
+                          <span
+                            className={`text-[10.5px] uppercase ${archivo.className}`}
+                          >
+                            Total
+                          </span>
+                          <b className={`text-[14px] ${archivo.className}`}>
+                            18,50 €
+                          </b>
+                        </div>
+
+                        {/* 1/4 2/4 3/4 4/4 */}
+                        <div className="mt-2 flex items-center gap-2">
+                          <span className="flex items-center gap-1">
+                            {[1, 2, 3, 4].map((n) => (
+                              <span
+                                key={n}
+                                className={`h-[5px] w-4 rounded-full transition-colors duration-300 ${
+                                  n <= pasPanier ? "bg-[#b4280e]" : "bg-[#1b1512]/25"
+                                }`}
+                              />
+                            ))}
+                          </span>
+                          <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-[#5f5143]">
+                            {pasPanier}/4 · {TITRES_PANIER[pasPanier - 1]}
+                          </span>
+                        </div>
+
+                        <div
+                          key={pasPanier}
+                          className="rf-etape mt-2 flex min-h-0 flex-1 flex-col"
+                        >
+                          {pasPanier === 1 && (
+                            <div className="space-y-1.5">
+                              {[
+                                ["Sur place", "Vous mangez sur place."],
+                                ["À emporter", "Vous retirez au comptoir."],
+                              ].map(([titre, detail], i) => {
+                                const actif = i === 1;
+                                return (
+                                  <div
+                                    key={titre}
+                                    className={`flex items-center gap-2.5 rounded-[4px] border-2 px-2.5 py-1.5 ${
+                                      actif
+                                        ? "border-[#b4280e] bg-[#f0c24a]/35"
+                                        : "border-[#1b1512]/40 bg-[#fffaf0]"
+                                    }`}
+                                  >
+                                    <div className="min-w-0 flex-1">
+                                      <p className="text-[11.5px] font-bold leading-none">
+                                        {titre}
+                                      </p>
+                                      <p className="mt-1 text-[10px] leading-none text-[#5f5143]">
+                                        {detail}
+                                      </p>
+                                    </div>
+                                    <span
+                                      className={`grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border-2 ${
+                                        actif
+                                          ? "border-[#b4280e] bg-[#b4280e]"
+                                          : "border-[#1b1512]/45"
+                                      }`}
+                                    >
+                                      {actif && (
+                                        <span className="h-1 w-1 rounded-full bg-white" />
+                                      )}
+                                    </span>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+
+                          {pasPanier === 2 && (
+                            <div>
+                              <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-[#5f5143]">
+                                Aujourd&apos;hui
+                              </p>
+                              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                                {["11 h 30", "12 h", "12 h 30", "18 h"].map(
+                                  (h) => (
+                                    <span
+                                      key={h}
+                                      className={`border-2 px-2 py-1 text-[10.5px] font-bold ${
+                                        h === "12 h 30"
+                                          ? "border-[#b4280e] bg-[#b4280e] text-white"
+                                          : "border-[#1b1512]/40 bg-[#fffaf0]"
+                                      }`}
+                                    >
+                                      {h}
+                                    </span>
+                                  ),
+                                )}
+                              </div>
+                              <p className="mt-2 text-[10px] text-[#5f5143] italic">
+                                Seules les heures ouvertes s&apos;affichent.
+                              </p>
+                            </div>
+                          )}
+
+                          {pasPanier === 3 && (
+                            <div className="space-y-1.5">
+                              {[
+                                ["Prénom", "Nathalie"],
+                                ["Téléphone", "0690 12 34 56"],
+                                ["E-mail", "nathalie@exemple.fr"],
+                              ].map(([libelle, valeur]) => (
+                                <div key={libelle}>
+                                  <p className="text-[8.5px] font-bold uppercase tracking-[0.1em] text-[#5f5143]">
+                                    {libelle}
+                                  </p>
+                                  <p className="mt-0.5 border-2 border-[#1b1512]/40 bg-[#fffaf0] px-2 py-1 text-[11px] font-semibold leading-none">
+                                    {valeur}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {pasPanier === 4 && (
+                            <div className="flex min-h-0 flex-1 flex-col">
+                              <div className="space-y-1 text-[10.5px]">
+                                <p className="flex justify-between gap-2">
+                                  <span className="text-[#5f5143]">Service</span>
+                                  <b>À emporter</b>
+                                </p>
+                                <p className="flex justify-between gap-2">
+                                  <span className="text-[#5f5143]">Retrait</span>
+                                  <b>Aujourd&apos;hui, 12 h 30</b>
+                                </p>
+                                <p className="flex justify-between gap-2">
+                                  <span className="text-[#5f5143]">
+                                    1 × Fricassée de lambi
+                                  </span>
+                                  <b>18,50 €</b>
+                                </p>
+                                <p className="flex justify-between gap-2">
+                                  <span className="text-[#5f5143]">
+                                    Règlement
+                                  </span>
+                                  <b>Espèces au retrait</b>
+                                </p>
+                              </div>
+                              <div className="mt-auto">
+                                <p className="flex items-baseline justify-between border-t-2 border-[#1b1512] pt-1.5">
+                                  <span
+                                    className={`text-[11px] uppercase ${archivo.className}`}
+                                  >
+                                    Total
+                                  </span>
+                                  <b
+                                    className={`text-[15px] ${archivo.className}`}
+                                  >
+                                    18,50 €
+                                  </b>
+                                </p>
+                                <div
+                                  className={`mt-2 flex items-center justify-center border-2 border-[#1b1512] bg-[#1b1512] py-2 text-[10.5px] text-white shadow-[3px_3px_0_#b4280e] ${archivo.className}`}
+                                >
+                                  Envoyer la commande · 18,50 €
+                                </div>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Barre du panier, en bas */}
+                    <div
+                      className={`absolute inset-x-0 bottom-0 flex items-center justify-between border-t-2 border-[#1b1512] bg-[#f7e9c9] px-3 py-2 transition-all duration-300 ${
+                        e >= 1 && !recu
+                          ? "translate-y-0 opacity-100"
+                          : "pointer-events-none translate-y-3 opacity-0"
+                      }`}
+                    >
+                      <span
+                        className={`text-[9.5px] leading-none ${archivo.className}`}
+                      >
+                        1 ARTICLE{" "}
+                        <b className="text-[12px]">18,50 €</b>
+                      </span>
+                      <span
+                        className={`border-2 border-[#1b1512] bg-[#1b1512] px-3 py-1 text-[9.5px] leading-none text-white shadow-[3px_3px_0_#b4280e] ${archivo.className}`}
+                      >
+                        VOIR LE PANIER
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* ---- Ce que le commerçant reçoit (cran 7) ---- */}
+                <div
+                  className={`absolute inset-0 flex flex-col justify-center gap-2.5 rounded-2xl border border-black/10 bg-white p-3.5 transition-opacity duration-300 ${
+                    recu ? "opacity-100" : "invisible opacity-0"
+                  }`}
+                >
+                  <div>
+                    <p className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8c8679]">
+                      Par e-mail — votre compte
+                      <span className="rounded-full bg-[#e8f3ec] px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-[#007956]">
+                        Reçue
+                      </span>
+                    </p>
+                    <div className="mt-1.5 rounded-xl border border-black/10 p-2.5">
+                      <p className="text-[12px] font-bold">
+                        Nouvelle commande — 18,50 €{" "}
+                        <span className="font-medium text-[#6c6a61]">
+                          (réf K7m2QpXa)
+                        </span>
+                      </p>
+                      <p className="mt-1 text-[11px] leading-snug text-zinc-700">
+                        Nathalie a commandé sur La Kaz à Nana : 1 × Fricassée de
+                        lambi. Retrait 12 h 30.
+                      </p>
+                      <span className="mt-1.5 inline-block rounded-full bg-[#007956] px-2.5 py-1 text-[10px] font-bold text-white">
+                        Voir et confirmer
+                      </span>
+                    </div>
+                  </div>
+                  <div>
+                    <p className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8c8679]">
+                      Sur votre WhatsApp
+                      <span className="rounded-full bg-[#e8f3ec] px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-[#007956]">
+                        Reçu
+                      </span>
+                    </p>
+                    <div className="mt-1.5 rounded-2xl rounded-br-md bg-[#e8f3ec] px-3 py-2">
+                      <p className="whitespace-pre-line text-[10.5px] leading-[1.35] text-[#0b2a1f]">
+                        {RECAP_WHATSAPP}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
