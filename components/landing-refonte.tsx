@@ -890,8 +890,9 @@ export default function LandingRefonte() {
         {/* Sur mobile, le texte occupe seul la premiere hauteur d'ecran : le header
             (65 px) et la barre basse (77 px) sont retires, et la carte commerçant
             passe entierement sous la ligne de flottaison. */}
-        <div className="flex min-h-[calc(100svh-158px)] flex-col justify-center lg:block lg:min-h-0">
-          <Eyebrow>Commandes, rendez-vous, locations</Eyebrow>
+        <div className="flex min-h-[calc(100svh-174px)] flex-col justify-between lg:block lg:min-h-0">
+          <div className="lg:contents">
+            <Eyebrow>Commandes, rendez-vous, locations</Eyebrow>
           <h1 className="mt-2.5 text-[33px] font-bold leading-[1.04] tracking-[-1.1px] sm:text-[46px] lg:text-[44px] lg:leading-[1.05]">
             <motion.span
               className="block"
@@ -910,6 +911,8 @@ export default function LandingRefonte() {
               reliée à votre WhatsApp.
             </motion.span>
           </h1>
+          </div>
+          <div className="lg:contents">
           <p className="mt-3.5 max-w-[500px] text-[16px] leading-[1.5] text-[#6c6a61] lg:mt-5 lg:text-[18.5px]">
             Vos articles, vos prix, vos horaires. Le client choisit, et la demande
             arrive déjà rédigée sur votre WhatsApp.
@@ -922,7 +925,8 @@ export default function LandingRefonte() {
               1<sup className="text-[.6em]">er</sup> mois offert, sans carte
             </Fait>
           </div>
-
+          </div>
+          <div className="lg:contents">
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <a
               href={LIEN_CREER}
@@ -940,6 +944,7 @@ export default function LandingRefonte() {
           <p className="mt-3 text-[14.5px] font-medium text-[#3f3d37]">
             Puis 39 €/mois. Trois commandes de 15 € dépassent le prix du mois.
           </p>
+          </div>
         </div>
 
         {/* L'espace commerçant, vu du téléphone (carte sobre, plus de cadre noir). */}
