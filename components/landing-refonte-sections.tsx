@@ -6,7 +6,18 @@ import {
   useReducedMotion,
   useScroll,
 } from "framer-motion";
-import { CalendarDays, ClipboardList, KeyRound } from "lucide-react";
+import {
+  CalendarDays,
+  ClipboardList,
+  CreditCard,
+  ExternalLink,
+  House,
+  KeyRound,
+  MessageCircle,
+  ShoppingBag,
+  Store,
+  User,
+} from "lucide-react";
 import { archivo, cormorant, instrument } from "@/components/landing-refonte-fonts";
 
 /* Deux sections de la landing refondue, recodées en design pur (aucune
@@ -436,7 +447,22 @@ export function Transformation() {
   );
 }
 
-/* ---------- Espace commerçant : Commandes / RDV / Locations ---------- */
+/* ---------- Espace commerçant : Commandes / Rendez-vous / Locations ----------
+
+   Les écrans recodent l'app mobile telle qu'elle est en prod (coque
+   `components/espace/coque.tsx` : barre du haut crème, logo vert, nom de la
+   boutique + « Ouverte », bouton assistant et bouton « Voir ma boutique » ;
+   barre du bas à pastille derrière l'icône active ; fond crème #fdf9f2, vert
+   #16a34a). Les écrans reprennent les libellés réels :
+   - Commandes : bandeau « SERVICE DU JOUR » (heure, à sortir, prête), ligne du
+     jour, pastilles de filtre, section « À confirmer » et cartes ambre avec
+     « Accepter » + « ⋯ » (components/espace/commande-carte.tsx),
+     « Le service d'aujourd'hui » et « C'est prêt — prévenir » ;
+   - Rendez-vous : « Carnet de rendez-vous », la semaine, « À confirmer · 3 » ;
+   - Locations : « Planning des séjours », les quatre chiffres (À confirmer,
+     Séjours, En cours, Occupation), la boîte « 1 demande à confirmer » et la
+     barre Mois / + Réserver.
+   Instantané : à recaler si l'app change. */
 
 const ESPACE = [
   {
@@ -445,7 +471,7 @@ const ESPACE = [
     nom: "La Kaz à Nana",
     titre: "Une commande arrive, vous confirmez.",
     texte:
-      "La demande est dans l'onglet Commandes, avec les articles, l'heure de retrait et le montant. Un geste, et le client est prévenu.",
+      "La demande arrive en ambre, avec le client, les articles et l'heure de retrait. Un geste sur Accepter : le client est prévenu, la commande passe au service du jour.",
   },
   {
     cle: "rdv",
@@ -453,7 +479,7 @@ const ESPACE = [
     nom: "Salon Kawé",
     titre: "Une demande posée, vous acceptez.",
     texte:
-      "La prestation, la durée, le créneau demandé : vous acceptez depuis votre téléphone et le client reçoit sa confirmation.",
+      "Le carnet montre la semaine et les demandes à confirmer, avec la prestation, la durée, le nom et le téléphone. Accepter envoie la confirmation au client.",
   },
   {
     cle: "locations",
@@ -461,195 +487,399 @@ const ESPACE = [
     nom: "Kaz Lagon",
     titre: "Des dates réservées, vous confirmez.",
     texte:
-      "Les dates, les nuits, le prix calculé : le planning montre qui arrive et qui part. Vous confirmez, la réservation est prise.",
+      "Le planning des séjours : les demandes tiennent leurs dates en attendant votre réponse, les chiffres du mois, et qui arrive aujourd'hui.",
   },
 ];
 
-function Pastille({
-  children,
-  ton = "neutre",
-}: {
-  children: React.ReactNode;
-  ton?: "neutre" | "vert" | "or";
-}) {
-  const styles =
-    ton === "vert"
-      ? "bg-[#e8f3ec] text-[#007956]"
-      : ton === "or"
-        ? "bg-[#fdf1dc] text-[#8a5a12]"
-        : "bg-black/5 text-[#6c6a61]";
-  return (
-    <span className={`inline-block rounded-full px-2 py-0.5 text-[9.5px] font-semibold ${styles}`}>
-      {children}
-    </span>
-  );
-}
+type OngletApp = {
+  icone: typeof House;
+  label: string;
+  actif?: boolean;
+  badge?: number;
+};
+
+const BARRE: Record<string, OngletApp[]> = {
+  commandes: [
+    { icone: House, label: "Accueil" },
+    { icone: Store, label: "Ma boutique" },
+    { icone: ShoppingBag, label: "Commandes", actif: true, badge: 2 },
+    { icone: CreditCard, label: "Paiements" },
+    { icone: User, label: "Mon compte" },
+  ],
+  rdv: [
+    { icone: House, label: "Accueil" },
+    { icone: Store, label: "Ma boutique" },
+    { icone: CalendarDays, label: "Rendez-vous", actif: true, badge: 3 },
+    { icone: CreditCard, label: "Paiements" },
+    { icone: User, label: "Mon compte" },
+  ],
+  /* La famille location n'a pas d'onglet Accueil : le planning des séjours
+     est son écran de travail (app/boutique/layout.tsx). */
+  locations: [
+    { icone: CalendarDays, label: "Séjours", actif: true, badge: 1 },
+    { icone: Store, label: "Ma boutique" },
+    { icone: CreditCard, label: "Paiements" },
+    { icone: User, label: "Mon compte" },
+  ],
+};
 
 function EcranCommandes() {
   return (
-    <>
-      <div className="flex flex-wrap gap-1.5">
-        {["Toutes", "À confirmer · 1", "À préparer", "Prêtes", "Historique"].map((f, i) => (
+    <div>
+      {/* Le bandeau de service (components/espace/bandeau-service.tsx). */}
+      <div className="flex items-baseline justify-between gap-2">
+        <p className="flex items-baseline gap-1.5">
+          <span className="font-mono text-[13px] font-semibold leading-none tabular-nums text-[#171717]">
+            13:51
+          </span>
+          <span className="text-[8px] font-semibold uppercase leading-none tracking-[.12em] text-[#6f6a61]">
+            service du jour
+          </span>
+        </p>
+        <p className="whitespace-nowrap text-[9px] text-[#6f6a61]">
+          <b className="text-[10.5px] text-[#171717]">2</b> à sortir{" "}
+          <b className="text-[10.5px] text-[#171717]">1</b> prête
+        </p>
+      </div>
+      <p className="mt-1.5 truncate text-[9.5px] text-[#6f6a61]">
+        8 commandes aujourd&apos;hui · 10,50 € encaissés
+      </p>
+
+      {/* Les pastilles de filtre. */}
+      <div className="mt-2 flex gap-1.5">
+        {[
+          ["Toutes", "16"],
+          ["À confirmer", "2"],
+          ["À préparer", "2"],
+        ].map(([t, n], i) => (
           <span
-            key={f}
-            className={`rounded-full px-2.5 py-1 text-[9.5px] font-semibold leading-none ${
-              i === 1 ? "bg-[#007956] text-white" : "bg-[#f4f0e6] text-[#6c6a61]"
+            key={t}
+            className={`inline-flex h-6 shrink-0 items-center gap-1 rounded-full px-2.5 text-[9px] ${
+              i === 0
+                ? "border border-[#16a34a] bg-[#16a34a] font-semibold text-white"
+                : "border border-black/5 bg-white text-[#6f6a61]"
             }`}
           >
-            {f}
+            {t}
+            <span className="font-mono text-[8.5px] opacity-60">{n}</span>
           </span>
         ))}
       </div>
 
-      <div className="mt-3 rounded-2xl border border-black/10 p-3">
-        <p className="text-[8.5px] font-bold uppercase leading-tight tracking-[0.08em] text-[#8a5a12]">
-          Demande · il y a 2 min · pour aujourd&apos;hui 12 h 30
-        </p>
-        <div className="mt-1 flex items-baseline justify-between gap-2">
-          <p className="text-[13px] font-bold">Nathalie</p>
-          <p className="text-[13.5px] font-bold tabular-nums">40,00 €</p>
+      {/* 1. Ce qui attend une réponse : une carte ambre. */}
+      <h3 className="mt-2.5 flex items-baseline gap-1.5 text-[9px] font-semibold uppercase tracking-wide text-[#8a5a12]">
+        À confirmer <span className="font-mono text-[9px] font-normal opacity-60">2</span>
+      </h3>
+      <div className="mt-1 overflow-hidden rounded-lg bg-[rgba(181,120,32,.07)] shadow-[inset_4px_0_0_#b57820] ring-1 ring-[#b57820]/30">
+        <div className="px-2.5 pb-0.5 pt-1">
+          <p className="text-[8px] font-semibold uppercase leading-[13px] tracking-[.08em] text-[#8a5a12]">
+            Demande · reçue à 11 h 06 · pour 12 h 59
+          </p>
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="truncate text-[12px] font-semibold text-[#171717]">
+              Mélissa Grégoire
+            </p>
+            <p className="shrink-0 text-[12px] font-semibold tabular-nums text-[#171717]">
+              30,00 €
+            </p>
+          </div>
+          <p className="truncate text-[10px] text-[#171717]">sur place · 2 × Poulet boucané</p>
         </div>
-        <p className="mt-0.5 text-[11px] leading-snug text-[#6c6a61]">
-          sur place · Poulet boucané ×1, Fricassée de chatrou ×1
-        </p>
-        <div className="mt-2 flex items-center justify-between gap-2">
-          <Pastille ton="vert">Payé par carte</Pastille>
-          <span className="flex items-center gap-1.5">
-            <span className="rounded-full bg-[#007956] px-3 py-1.5 text-[10.5px] font-bold leading-none text-white">
-              Confirmer
-            </span>
-            <span className="grid h-6 w-6 place-items-center rounded-full border border-black/10 text-[13px] leading-none text-[#6c6a61]">
-              ⋯
-            </span>
-          </span>
-        </div>
-      </div>
-
-      <div className="mt-2 rounded-2xl border border-black/10 p-3">
-        <p className="text-[8.5px] font-bold uppercase leading-tight tracking-[0.08em] text-[#8c8679]">
-          Aujourd&apos;hui · 18 h 00
-        </p>
-        <div className="mt-1 flex items-baseline justify-between gap-2">
-          <p className="text-[12.5px] font-bold">Kévin</p>
-          <p className="text-[12.5px] font-semibold tabular-nums">30,00 €</p>
-        </div>
-        <p className="mt-0.5 text-[10.5px] leading-snug text-[#6c6a61]">
-          Lambi grillé ×1, Jus local ×2 · Sur place
-        </p>
-      </div>
-    </>
-  );
-}
-
-function EcranRdv() {
-  return (
-    <>
-      <p className="text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#8c8679]">
-        À confirmer · 1
-      </p>
-
-      <div className="mt-1.5 rounded-2xl border border-black/10 p-3">
-        <p className="text-[8.5px] font-bold uppercase leading-tight tracking-[0.08em] text-[#8a5a12]">
-          Demande · il y a 12 min
-        </p>
-        <div className="mt-1 flex items-baseline justify-between gap-2">
-          <p className="text-[13px] font-bold">Tresses collées</p>
-          <p className="text-[13.5px] font-bold tabular-nums">45 €</p>
-        </div>
-        <p className="mt-0.5 text-[11px] text-[#6c6a61]">Jeudi 18 juin · 9 h 00 · 2 h</p>
-        <p className="mt-0.5 text-[10.5px] text-[#6c6a61]">Nathalie · 0690 12 34 56</p>
-        <div className="mt-2 flex items-center justify-end gap-1.5">
-          <span className="rounded-full bg-[#007956] px-3 py-1.5 text-[10.5px] font-bold leading-none text-white">
+        <div className="mt-1 flex items-center gap-1.5 border-t border-[#b57820]/15 px-1.5 py-1.5">
+          <span className="flex h-7 flex-1 items-center justify-center rounded-full bg-[#8a5a12] text-[10px] font-semibold text-white">
             Accepter
           </span>
-          <span className="grid h-6 w-6 place-items-center rounded-full border border-black/10 text-[13px] leading-none text-[#6c6a61]">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-[11px] leading-none text-[#6f6a61] ring-1 ring-black/5">
             ⋯
           </span>
         </div>
       </div>
 
-      <div className="mt-2 rounded-2xl border border-black/10 p-3">
-        <div className="flex items-baseline justify-between gap-2">
-          <p className="text-[12.5px] font-bold">Coupe + brushing</p>
-          <p className="text-[12.5px] font-semibold tabular-nums">35 €</p>
+      {/* 2. Le service du jour : la carte blanche avec sa gouttière d'heure. */}
+      <h3 className="mt-2.5 flex items-baseline gap-1.5 text-[9px] font-semibold uppercase tracking-wide text-[#6f6a61]">
+        Le service d&apos;aujourd&apos;hui{" "}
+        <span className="font-mono text-[9px] font-normal opacity-60">3</span>
+      </h3>
+      <div className="mt-1 overflow-hidden rounded-xl bg-white ring-1 ring-black/5">
+        <div className="flex items-start gap-2 px-2.5 pb-0.5 pt-1">
+          <p className="w-[34px] shrink-0 font-mono text-[11.5px] font-semibold leading-[15px] tabular-nums text-[#171717]">
+            13:04
+          </p>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-baseline justify-between gap-2">
+              <p className="truncate text-[12px] font-semibold text-[#171717]">
+                Jean-Marc Dévarieux
+              </p>
+              <p className="shrink-0 text-[12px] font-semibold tabular-nums text-[#171717]">
+                33,00 €
+              </p>
+            </div>
+            <p className="truncate text-[10px] text-[#171717]">
+              1 × Colombo de cabri · 1 × Poulet boucané
+            </p>
+          </div>
         </div>
-        <p className="mt-0.5 text-[10.5px] text-[#6c6a61]">Vendredi 19 juin · 10 h 30 · 1 h</p>
-        <div className="mt-1.5 flex items-center justify-between gap-2">
-          <span className="text-[10.5px] text-[#6c6a61]">Kévin</span>
-          <Pastille ton="vert">Confirmé</Pastille>
+        <div className="mt-1 flex items-center gap-1.5 border-t border-black/5 px-1.5 py-1.5">
+          <span className="flex h-7 flex-1 items-center justify-center rounded-full bg-[#16a34a] text-[10px] font-semibold text-white">
+            C&apos;est prêt — prévenir
+          </span>
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-[11px] leading-none text-[#6f6a61] ring-1 ring-black/5">
+            ⋯
+          </span>
         </div>
       </div>
-    </>
+    </div>
+  );
+}
+
+function EcranRdv() {
+  const jours = [
+    ["LUN", "15"],
+    ["MAR", "16"],
+    ["MER", "17"],
+    ["JEU", "18"],
+    ["VEN", "19"],
+    ["SAM", "20"],
+    ["DIM", "21"],
+  ];
+  const demandes = [
+    { quand: "jeu. 18", heure: "9:00", soin: "Tresses collées", duree: "2 h", qui: "Nathalie", tel: "0690 12 34 56" },
+    { quand: "ven. 19", heure: "10:30", soin: "Coupe + brushing", duree: "1 h", qui: "Kévin", tel: "0690 98 76 54" },
+    { quand: "sam. 20", heure: "15:00", soin: "Soin du visage", duree: "45 min", qui: "Laurence", tel: "0690 28 51 33" },
+  ];
+
+  return (
+    <div>
+      <h2 className="text-[18px] font-bold leading-tight tracking-[-0.3px] text-[#171717]">
+        Carnet de rendez-vous
+      </h2>
+      <p className="mt-0.5 text-[10px] leading-snug text-[#6f6a61]">
+        Rien aujourd&apos;hui. 3 demandes de rendez-vous à confirmer.
+      </p>
+      <p className="mt-1.5 text-[10px] font-medium text-[#6f6a61] underline underline-offset-2">
+        Ouvrir ma boutique
+      </p>
+
+      {/* La semaine, le jour en cours en vert plein. */}
+      <div className="mt-2.5 flex gap-1">
+        {jours.map(([j, n], i) => (
+          <span
+            key={j}
+            className={`flex min-w-0 flex-1 flex-col items-center rounded-xl px-0.5 py-1.5 text-[7px] font-semibold uppercase leading-none ${
+              i === 3
+                ? "bg-[#16a34a] text-white"
+                : "bg-white text-[6.5px] text-[#6f6a61] ring-1 ring-black/5"
+            }`}
+          >
+            {j}
+            <b className={`mt-1 text-[11px] font-bold ${i === 3 ? "text-white" : "text-[#171717]"}`}>
+              {n}
+            </b>
+            <span className={`mt-1 text-[6px] font-medium normal-case ${i === 3 ? "text-white/85" : "text-[#a8a29a]"}`}>
+              {i === 3 ? "1 place" : "—"}
+            </span>
+          </span>
+        ))}
+      </div>
+
+      {/* « À confirmer · 3 » : le groupe unique de la journée. */}
+      <div className="mt-2.5 overflow-hidden rounded-2xl bg-white ring-1 ring-black/5">
+        <p className="border-b border-black/5 px-2.5 py-2 text-[10.5px] font-semibold text-[#171717]">
+          À confirmer · 3
+        </p>
+        {demandes.map((r) => (
+          <div
+            key={r.soin}
+            className="flex items-center gap-1.5 border-t border-black/5 px-2 py-2 first:border-t-0"
+          >
+            <div className="w-[42px] shrink-0 text-[8px] leading-tight text-[#6f6a61]">
+              {r.quand}
+              <b className="block text-[10px] font-semibold tabular-nums text-[#171717]">
+                {r.heure}
+              </b>
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[11px] font-semibold leading-tight text-[#171717]">
+                {r.soin}
+              </p>
+              <p className="truncate text-[8px] leading-tight text-[#6f6a61]">
+                {r.duree} · {r.qui}
+              </p>
+              <p className="truncate text-[8px] leading-tight text-[#6f6a61]">{r.tel}</p>
+            </div>
+            <span className="flex h-6 shrink-0 items-center rounded-full bg-[#16a34a] px-2.5 text-[9px] font-semibold text-white">
+              Accepter
+            </span>
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white text-[10px] leading-none text-[#6f6a61] ring-1 ring-black/5">
+              ⋯
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
 function EcranLocations() {
   return (
-    <>
-      <p className="text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#8c8679]">
-        Demandes · 1
+    <div>
+      <p className="text-[8.5px] font-semibold uppercase leading-none tracking-[.14em] text-[#6f6a61]">
+        Kaz Lagon
+      </p>
+      <h2 className="mt-0.5 text-[19px] font-extrabold leading-tight tracking-tight text-[#171717]">
+        Planning des séjours
+      </h2>
+      <p className="mt-0.5 text-[10px] text-[#6f6a61]">1 arrivée · 1 départ aujourd&apos;hui.</p>
+      <p className="mt-1.5 text-[10px] font-medium text-[#6f6a61] underline underline-offset-2">
+        Ouvrir ma boutique
       </p>
 
-      <div className="mt-1.5 rounded-2xl border border-black/10 p-3">
-        <p className="text-[8.5px] font-bold uppercase leading-tight tracking-[0.08em] text-[#8a5a12]">
-          Demande · hier
-        </p>
-        <div className="mt-1 flex items-baseline justify-between gap-2">
-          <p className="text-[13px] font-bold">Villa lagon — 6 personnes</p>
-          <p className="text-[13.5px] font-bold tabular-nums">630 €</p>
+      {/* Les quatre chiffres (components/boutique/locations/planning.tsx). */}
+      <div className="mt-2.5 grid grid-cols-2 gap-2">
+        <div className="rounded-2xl bg-white p-2.5 ring-1 ring-black/5">
+          <p className="text-[7.5px] font-semibold uppercase tracking-[.12em] text-[#8a8578]">
+            À confirmer
+          </p>
+          <p className="mt-1 text-[18px] font-extrabold leading-none tabular-nums text-[#8a6420]">
+            1
+          </p>
+          <p className="mt-1 text-[8px] leading-tight text-[#a8a29a]">tenues en attendant votre réponse</p>
         </div>
-        <p className="mt-0.5 text-[11px] text-[#6c6a61]">12 → 15 juin · 3 nuits</p>
-        <p className="mt-0.5 text-[10.5px] text-[#6c6a61]">Nathalie · 0690 12 34 56</p>
-        <div className="mt-2 flex items-center justify-end gap-1.5">
-          <span className="rounded-full bg-[#007956] px-3 py-1.5 text-[10.5px] font-bold leading-none text-white">
-            Confirmer
-          </span>
-          <span className="rounded-full border border-black/10 px-3 py-1.5 text-[10.5px] font-semibold leading-none text-[#6c6a61]">
-            Refuser
-          </span>
+        <div className="rounded-2xl bg-white p-2.5 ring-1 ring-black/5">
+          <p className="text-[7.5px] font-semibold uppercase tracking-[.12em] text-[#8a8578]">
+            Séjours
+          </p>
+          <p className="mt-1 text-[18px] font-extrabold leading-none tabular-nums text-[#171717]">
+            2
+          </p>
+          <p className="mt-1 truncate text-[8px] text-[#a8a29a]">sur la période affichée</p>
+        </div>
+        <div className="rounded-2xl bg-white p-2.5 ring-1 ring-black/5">
+          <p className="text-[7.5px] font-semibold uppercase tracking-[.12em] text-[#8a8578]">
+            En cours
+          </p>
+          <p className="mt-1 text-[18px] font-extrabold leading-none tabular-nums text-[#171717]">
+            1
+          </p>
+          <p className="mt-1 truncate text-[8px] text-[#a8a29a]">séjour sur place</p>
+        </div>
+        <div className="rounded-2xl bg-white p-2.5 ring-1 ring-black/5">
+          <p className="text-[7.5px] font-semibold uppercase tracking-[.12em] text-[#8a8578]">
+            Occupation
+          </p>
+          <div className="mt-1 flex items-baseline gap-1.5">
+            <span className="text-[18px] font-extrabold leading-none tabular-nums text-[#171717]">
+              67%
+            </span>
+            <span className="text-[8px] text-[#8a8578]">612 €</span>
+          </div>
+          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-black/10">
+            <div className="h-full w-2/3 rounded-full bg-[#16a34a]" />
+          </div>
         </div>
       </div>
 
-      <div className="mt-2 rounded-2xl border border-black/10 p-3">
-        <div className="flex items-baseline justify-between gap-2">
-          <p className="text-[12.5px] font-bold">Case créole — 2 personnes</p>
-          <p className="text-[12.5px] font-semibold tabular-nums">285 €</p>
+      {/* La demande qui attend une réponse : les dates sont tenues. */}
+      <div className="mt-2 rounded-2xl border border-[#e8d9b5] bg-[#fdf7e9] p-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[9.5px] font-semibold text-[#8a6420]">1 demande à confirmer</p>
+          <span className="text-[8px] text-[#b08a3c]">les dates sont tenues</span>
         </div>
-        <p className="mt-0.5 text-[10.5px] text-[#6c6a61]">20 → 23 juin · 3 nuits</p>
-        <div className="mt-1.5 flex items-center justify-between gap-2">
-          <span className="text-[10.5px] text-[#6c6a61]">Kévin</span>
-          <Pastille ton="vert">Confirmée</Pastille>
+        <div className="mt-1.5 rounded-xl bg-white px-2.5 py-2 ring-1 ring-[#eadfc6]">
+          <p className="truncate text-[11px] font-semibold text-[#171717]">
+            Villa lagon — 6 personnes
+          </p>
+          <p className="mt-0.5 truncate text-[9px] text-[#6f6a61]">12 → 15 juin · 3 nuits</p>
         </div>
       </div>
-    </>
+
+      {/* La barre d'outils du planning. */}
+      <div className="mt-2.5 flex items-center gap-1.5">
+        <span className="grid h-6 w-6 place-items-center rounded-full bg-white text-[11px] leading-none text-[#3f3b36] ring-1 ring-black/10">
+          ‹
+        </span>
+        <span className="grid h-6 w-6 place-items-center rounded-full bg-white text-[11px] leading-none text-[#3f3b36] ring-1 ring-black/10">
+          ›
+        </span>
+        <p className="ml-1 text-[12px] font-bold text-[#171717]">Juin 2026</p>
+        <span className="ml-auto inline-flex h-6 items-center rounded-full bg-[#16a34a] px-2.5 text-[8.5px] font-semibold text-white">
+          + Réserver
+        </span>
+      </div>
+    </div>
   );
 }
 
+/* La coque de l'app sur téléphone : barre du haut, contenu, barre du bas.
+   Le contenu est coupé net sous la barre du bas avec un fondu — comme un écran
+   qui continue de défiler. */
 function Telephone({ actif }: { actif: number }) {
   const t = ESPACE[actif];
+  const onglets = BARRE[t.cle];
+
   return (
-    <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-[30px] border border-black/10 bg-white shadow-[0_40px_80px_-48px_rgba(11,59,46,.45)]">
-      <div className="flex items-center justify-between border-b border-black/5 px-4 py-3">
-        <span className="flex items-center gap-2 text-[12.5px] font-bold">
-          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#007956] text-[10px] font-extrabold text-white">
-            ti
+    <div className="mx-auto flex h-[480px] w-full max-w-[340px] flex-col overflow-hidden rounded-[32px] border border-black/10 bg-[#fdf9f2] shadow-[0_40px_80px_-48px_rgba(11,59,46,.45)] lg:h-[500px]">
+      {/* barre du haut (components/espace/coque.tsx) */}
+      <div className="flex shrink-0 items-center gap-2.5 px-3.5 pb-2.5 pt-3 shadow-[inset_0_-1px_0_rgba(23,23,23,.06)]">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#16a34a] text-[13px] font-extrabold text-white shadow-sm">
+          ti
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[13px] font-semibold leading-tight text-[#171717]">{t.nom}</p>
+          <p className="flex items-center gap-1.5 text-[10.5px] leading-tight text-[#6f6a61]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#16a34a]" />
+            Ouverte
+          </p>
+        </div>
+        <span
+          aria-hidden="true"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[#16a34a] shadow-sm ring-1 ring-black/5"
+        >
+          <MessageCircle className="h-[15px] w-[15px]" />
+        </span>
+        <span
+          aria-hidden="true"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[#6f6a61] shadow-sm ring-1 ring-black/5"
+        >
+          <ExternalLink className="h-[14px] w-[14px]" />
+        </span>
+      </div>
+
+      {/* le contenu de l'écran */}
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        <div key={actif} className="rf-etape h-full overflow-hidden px-3.5 pt-3">
+          {actif === 0 && <EcranCommandes />}
+          {actif === 1 && <EcranRdv />}
+          {actif === 2 && <EcranLocations />}
+        </div>
+      </div>
+
+      {/* barre du bas : la pastille derrière l'icône active */}
+      <div
+        className="grid shrink-0 bg-white shadow-[inset_0_1px_0_rgba(23,23,23,.06)]"
+        style={{ gridTemplateColumns: `repeat(${onglets.length}, minmax(0, 1fr))` }}
+      >
+        {onglets.map(({ icone: Icone, label, actif: ici, badge }) => (
+          <span
+            key={label}
+            className="flex min-h-[52px] flex-col items-center justify-center gap-0.5 pb-1.5 pt-1 text-[9px] font-semibold tracking-tight"
+            style={{ color: ici ? "#16a34a" : "#8a8578" }}
+          >
+            <span
+              className="relative grid h-[28px] w-[46px] place-items-center rounded-full"
+              style={{ background: ici ? "rgba(22,163,74,.12)" : "transparent" }}
+            >
+              <Icone className="h-[18px] w-[18px]" />
+              {badge ? (
+                <span className="absolute right-0 top-[-1px] grid h-[15px] min-w-[15px] place-items-center rounded-full bg-[#16a34a] px-1 text-[8.5px] font-bold leading-none text-white">
+                  {badge}
+                </span>
+              ) : null}
+            </span>
+            <span className="max-w-full truncate px-0.5">{label}</span>
           </span>
-          {t.nom}
-        </span>
-        <span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[9.5px] font-bold uppercase leading-none tracking-[0.08em] text-[#007956]">
-          {t.onglet}
-        </span>
+        ))}
       </div>
-
-      <div key={actif} className="rf-etape min-h-[318px] px-4 pb-5 pt-3.5">
-        {actif === 0 && <EcranCommandes />}
-        {actif === 1 && <EcranRdv />}
-        {actif === 2 && <EcranLocations />}
-      </div>
-
-      <p className="border-t border-black/5 bg-[#faf6ee] px-4 py-2 text-[9.5px] text-[#a8a29e]">
-        Démonstration — montants d&apos;exemple.
-      </p>
     </div>
   );
 }
@@ -665,8 +895,7 @@ export function EspaceCommercant() {
       <div className="mx-auto max-w-6xl px-4">
         <Surtitre>Espace commerçant</Surtitre>
         <h2 className="mt-3 max-w-[760px] text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[40px] lg:tracking-[-1.2px]">
-          Chaque demande a{" "}
-          <span className="rf-serif">son onglet.</span>
+          Chaque demande a <span className="rf-serif">son onglet.</span>
         </h2>
         <p className="mt-3.5 max-w-[600px] text-[14.5px] leading-[1.5] text-[#6c6a61] lg:text-[16px]">
           Deux minutes entre deux clients : vous confirmez, le client est prévenu, le
@@ -708,7 +937,7 @@ export function EspaceCommercant() {
                     className={`rounded-2xl border p-4 text-left transition ${
                       i === actif
                         ? "border-[#007956]/30 bg-white shadow-[0_18px_36px_-30px_rgba(11,59,46,.5)]"
-                        : "border-transparent hover:border-black/10"
+                        : "border-black/10 hover:border-black/20"
                     }`}
                   >
                     <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#007956]">
