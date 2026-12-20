@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import SiteHeader from "@/components/site-header";
 import { FAQ, INCLUS, Footer, MobileBar } from "@/components/landing-app";
@@ -225,7 +226,40 @@ function Rail() {
   );
 }
 
+/* Les dimensions de la mosaïque (bureau) : cinq cartes doublées, dix simples
+   = 20 cases, cinq rangées de quatre sans trou. */
+const SPANS = [
+  "row-span-2",
+  "",
+  "col-span-2",
+  "",
+  "",
+  "",
+  "",
+  "col-span-2",
+  "row-span-2",
+  "",
+  "",
+  "col-span-2",
+  "",
+  "",
+  "",
+];
+
 export default function LandingRefonte() {
+  const vivantRef = useRef<HTMLDivElement>(null);
+  const [vivant, setVivant] = useState(false);
+
+  useEffect(() => {
+    const el = vivantRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVivant(e.isIntersecting), {
+      threshold: 0.25,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen bg-cream pb-24 text-[#13231d] sm:pb-0">
       <SiteHeader clair />
@@ -235,9 +269,22 @@ export default function LandingRefonte() {
         <div>
           <Eyebrow>Commandes, rendez-vous, locations</Eyebrow>
           <h1 className="mt-2.5 text-[33px] font-bold leading-[1.04] tracking-[-1.1px] sm:text-[46px] lg:text-[44px] lg:leading-[1.05]">
-            Votre boutique en ligne,
-            <br />
-            <span className="rf-serif text-[1.02em]">reliée à votre WhatsApp.</span>
+            <motion.span
+              className="block"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            >
+              Votre boutique en ligne,
+            </motion.span>
+            <motion.span
+              className="rf-serif block text-[1.02em]"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            >
+              reliée à votre WhatsApp.
+            </motion.span>
           </h1>
           <p className="mt-3.5 max-w-[500px] text-[16px] leading-[1.5] text-[#6c6a61] lg:mt-5 lg:text-[18.5px]">
             Vos articles, vos prix, vos horaires. Le client choisit, et la demande
@@ -328,15 +375,48 @@ export default function LandingRefonte() {
                 </p>
               </div>
 
-              <p className="mt-3 text-[12px] text-[#8c8679]">
-                Au clic sur Confirmer, le client reçoit son e-mail.
-              </p>
+              <motion.div
+                className="mt-4 flex justify-end"
+                initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.8 }}
+                transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="max-w-[94%] rounded-2xl rounded-br-md bg-[#d9fdd3] px-4 py-3 shadow-[0_10px_24px_-18px_rgba(19,35,29,.55)]">
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#007956]">
+                    Reçu sur votre WhatsApp
+                  </p>
+                  <p className="mt-1 text-[12.5px] leading-snug text-[#0b2a1f]">
+                    Bonjou ! Commande : Poulet boucané ×1, Fricassée de chatrou ×1 — retrait
+                    12 h 30. Total 40,00 €.
+                  </p>
+                  <p className="mt-1 text-right text-[10px] text-[#007956]/70">12:31 ✓✓</p>
+                </div>
+              </motion.div>
             </div>
           </div>
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl border-t border-black/10" />
+
+      {/* Bande de réassurance : défile en boucle, contenu doublé. */}
+      <div className="overflow-hidden border-b border-black/10 bg-[#0b3b2e] py-3 text-white">
+        <div className="rf-bande gap-8 pr-8 text-[14px] font-bold uppercase tracking-[0.12em] whitespace-nowrap">
+          {[0, 1].map((k) => (
+            <div key={k} className="flex shrink-0 gap-8 pr-8" aria-hidden={k === 1}>
+              {["0 % de commission", "1er mois offert, sans carte", "Puis 39 €/mois", "Boutique en ligne en 10 minutes", "Demande déjà rédigée sur WhatsApp"].map(
+                (t) => (
+                  <span key={t} className="flex items-center gap-8">
+                    {t}
+                    <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full bg-[#ffe586]" />
+                  </span>
+                ),
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ============ TROIS FAMILLES ============ */}
       <section className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
@@ -350,7 +430,12 @@ export default function LandingRefonte() {
           {FAMILLES.map((f) => (
             <article
               key={f.titre}
-              className="overflow-hidden rounded-3xl border border-black/10 bg-white"
+              className="rf-spot overflow-hidden rounded-3xl border border-black/10 bg-white"
+              onPointerMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+                e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+              }}
             >
               <div className="h-[300px] overflow-hidden border-b border-black/10 bg-[#fdf9f2] lg:h-[330px]">
                 <Miniature peau={f.peau} nom={f.nom} />
@@ -386,8 +471,36 @@ export default function LandingRefonte() {
           </p>
         </div>
 
-        <div className="mt-4 lg:mt-5">
+        <div className="mt-4 lg:hidden">
           <Rail />
+        </div>
+
+        {/* Bureau : la mosaïque, quinze aperçus réels — pas de défilement. */}
+        <div className="mx-auto hidden max-w-6xl px-4 lg:block">
+          <p className="mt-5 text-[12.5px] text-[#8c8679]">
+            Quinze modèles. Chaque carte ouvre une boutique d&apos;exemple.
+          </p>
+          <div className="rf-bento mt-3 grid auto-rows-[150px] grid-cols-4 gap-4 [grid-auto-flow:dense]">
+            {HABILLAGES.map((h, i) => (
+              <a
+                key={h.peau}
+                href={exemple(h.peau)}
+                aria-label={`Ouvrir la boutique du modèle ${h.nom}`}
+                className={`relative overflow-hidden rounded-2xl border border-black/10 bg-[#0f2a22] shadow-[0_24px_50px_-34px_rgba(19,35,29,.5)] ${SPANS[i]}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/apercus/${h.peau}.jpg`}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <span className="absolute bottom-3 left-3 rounded-full bg-[rgba(10,24,20,.78)] px-2.5 py-1.5 text-[12px] font-bold text-white">
+                  {h.nom}
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -400,7 +513,10 @@ export default function LandingRefonte() {
             <span className="rf-serif">Ce que vous recevez.</span>
           </h2>
 
-          <div className="mt-6 grid gap-8 lg:mt-9 lg:grid-cols-[.85fr_1.15fr] lg:gap-12">
+          <div
+            ref={vivantRef}
+            className={`mt-6 grid gap-8 lg:mt-9 lg:grid-cols-[.85fr_1.15fr] lg:gap-12 ${vivant ? "est-en-vue" : ""}`}
+          >
             {/* Côté client : le téléphone montre tour à tour les trois familles. */}
             <div>
               <p className="mb-3.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8c8679]">

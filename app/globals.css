@@ -156,7 +156,9 @@ body {
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-fill-mode: both;
+  animation-play-state: paused;
 }
+.est-en-vue .rf-v { animation-play-state: running; }
 .rf-v1 { animation-name: rf-v1; }
 .rf-v2 { animation-name: rf-v2; }
 .rf-v3 { animation-name: rf-v3; }
@@ -209,10 +211,61 @@ body {
 }
 .rf-scen {
   animation: rf-scen 9s ease-in-out infinite both;
+  animation-play-state: paused;
 }
+.est-en-vue .rf-scen { animation-play-state: running; }
 .rf-scen-2 { animation-delay: 3s; }
 .rf-scen-3 { animation-delay: 6s; }
 @media (prefers-reduced-motion: reduce) {
   .rf-scen { animation: none; opacity: 1; transform: none; }
   .rf-scen-2, .rf-scen-3 { display: none; }
+}
+
+/* Le spotlight des cartes métiers : un halo jaune pâle qui suit le pointeur
+   (variables --mx / --my posées par le composant). Inactif sans survol. */
+.rf-spot {
+  position: relative;
+}
+.rf-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 229, 134, 0.32),
+    transparent 62%
+  );
+}
+@media (hover: hover) {
+  .rf-spot:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Bande de réassurance qui défile en boucle (le contenu est doublé). */
+@keyframes rf-defile {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.rf-bande {
+  display: flex;
+  width: max-content;
+  animation: rf-defile 38s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rf-bande { animation: none; }
+  .rf-spot::before { display: none; }
+}
+
+/* La mosaïque des habillages (bureau) : les cartes se soulèvent au survol. */
+.rf-bento a {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+.rf-bento a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 46px -30px rgba(19, 35, 29, 0.55);
 }
