@@ -947,8 +947,9 @@ export default function LandingRefonte() {
           </div>
         </div>
 
-        {/* L'espace commerçant, vu du téléphone (carte sobre, plus de cadre noir). */}
-        <div className="mx-auto w-full max-w-[380px]">
+        {/* L'espace commerçant, vu du téléphone (carte sobre, plus de cadre noir).
+            Sortie du hero sur mobile : le texte occupe seul le premier écran. */}
+        <div className="mx-auto hidden w-full max-w-[380px] lg:block">
           <div className="overflow-hidden rounded-[28px] border border-black/10 bg-white shadow-[0_40px_80px_-48px_rgba(11,59,46,.45)]">
             <div className="flex items-center justify-between border-b border-black/5 px-5 py-3.5">
               <span className="flex items-center gap-2 text-[13px] font-bold text-[#13231d]">
