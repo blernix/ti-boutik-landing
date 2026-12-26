@@ -114,33 +114,44 @@ export default function SuiviParcours() {
     };
 
     // --- profondeur de lecture (25 / 50 / 75 / 100 %) ---
-    let palier = 0;
+    // Un saut (ancre, retour en haut) traverse plusieurs paliers d'un coup :
+    // on envoie tous ceux qui sont atteints, pas seulement le premier manquant.
     const surDefilement = () => {
       const doc = document.documentElement;
       const hauteur = doc.scrollHeight - window.innerHeight;
       const pourcent = hauteur <= 0 ? 100 : Math.round((window.scrollY / hauteur) * 100);
-      const suivant = [25, 50, 75, 100].find((p) => pourcent >= p && !envoyes.has(`p${p}`));
-      if (suivant === undefined || suivant === palier) return;
-      palier = suivant;
-      envoyes.add(`p${suivant}`);
-      envoyer("profondeur", { pourcent: String(suivant), page: chemin });
+      for (const palier of [25, 50, 75, 100]) {
+        const cle = `p${palier}`;
+        if (pourcent < palier || envoyes.has(cle)) continue;
+        envoyes.add(cle);
+        envoyer("profondeur", { pourcent: String(palier), page: chemin });
+      }
     };
 
     // --- zones vues ---
+    // Un seuil unique à 0,4 ne voit jamais une section plus haute qu'un écran :
+    // elle ne peut pas être visible à 40 %. Mesuré sur mobile en 360×640 :
+    // « Trois façons de travailler » fait 1757 px (ratio max 0,36) et le
+    // parcours 2304 px → zone-vue ne partait jamais. On demande 40 % de la
+    // section, ou 35 % de l'écran quand la section est plus haute que lui.
     const observateur =
       typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(
             (entrees) => {
               for (const entree of entrees) {
                 if (!entree.isIntersecting) continue;
-                if (entree.intersectionRatio < 0.4) continue;
                 const zone = nomZone(entree.target);
                 if (vus.has(zone)) continue;
+                const seuil = Math.min(
+                  entree.boundingClientRect.height * 0.4,
+                  window.innerHeight * 0.35,
+                );
+                if (entree.intersectionRect.height < seuil) continue;
                 vus.add(zone);
                 envoyer("zone-vue", { zone, page: chemin });
               }
             },
-            { threshold: [0.4] },
+            { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
           )
         : null;
 

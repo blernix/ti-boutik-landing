@@ -29,6 +29,10 @@ import {
 const APP_URL = "https://app.ti-boutik.fr";
 const LIEN_CREER = `${APP_URL}/inscription`;
 const exemple = (peau: string) => `${APP_URL}/exemples/${peau}`;
+/* Une boutique montrée en iframe : `?embed=1` éteint le tracker Umami de l'app
+   (chaque visiteur de la landing créait sinon une session « app » par iframe).
+   Un lien cliqué ouvre, lui, la page normale — donc suivie. */
+const exempleIframe = (peau: string) => `${exemple(peau)}?embed=1`;
 
 const FAMILLES: { titre: string; texte: string; peau: string; nom: string }[] = [
   {
@@ -113,7 +117,7 @@ function Miniature({
 }) {
   return (
     <iframe
-      src={exemple(peau)}
+      src={exempleIframe(peau)}
       title={`Boutique d'exemple ${nom}`}
       loading="lazy"
       tabIndex={-1}
@@ -755,7 +759,7 @@ export default function LandingRefonte() {
       <SiteHeader clair />
 
       {/* ============ HERO ============ */}
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-4 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-12 lg:pb-20 lg:pt-12">
+      <section id="hero" className="mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-4 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-12 lg:pb-20 lg:pt-12">
         {/* Sur mobile, le texte occupe seul la premiere hauteur d'ecran : le header
             (65 px) et la barre basse (77 px) sont retires, et la carte commerçant
             passe entierement sous la ligne de flottaison. */}
@@ -918,7 +922,7 @@ export default function LandingRefonte() {
       </div>
 
       {/* ============ TROIS FAMILLES ============ */}
-      <section className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
+      <section id="familles" className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
         <Eyebrow>Trois façons de travailler</Eyebrow>
         <h2 className="mt-3 max-w-[760px] text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[40px] lg:tracking-[-1.2px]">
           Vous vendez, recevez ou louez.{" "}
@@ -966,7 +970,7 @@ export default function LandingRefonte() {
       <EspaceCommercant />
 
       {/* ============ CE QUI TOURNE SANS VOUS ============ */}
-      <section className="border-t border-black/10 py-14 lg:py-20">
+      <section id="piloter" className="border-t border-black/10 py-14 lg:py-20">
         <div className="mx-auto max-w-6xl px-4">
           <Eyebrow>Paiement, rappels, Google</Eyebrow>
           <h2 className="mt-3 max-w-[760px] text-[29px] font-bold leading-[1.06] tracking-[-0.8px] lg:text-[40px] lg:tracking-[-1.2px]">
@@ -1092,7 +1096,7 @@ export default function LandingRefonte() {
       </section>
 
       {/* ============ APPEL FINAL ============ */}
-      <section className="bg-[#0b3b2e] px-4 py-16 text-white lg:py-20">
+      <section id="final" className="bg-[#0b3b2e] px-4 py-16 text-white lg:py-20">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="max-w-[640px] text-[27px] font-bold leading-[1.08] tracking-[-0.6px] lg:text-[36px]">
