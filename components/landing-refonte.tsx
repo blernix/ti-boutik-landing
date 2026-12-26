@@ -884,6 +884,41 @@ function Parcours() {
   );
 }
 
+/* Les deux bulles WhatsApp du hero (mobile) : la preuve visuelle du produit,
+   comme dans le hero d'avant la refonte. Retirees le 20/12, il ne restait que
+   du texte : 27 % des visites scrollaient a plus de 100 px (38 % avant) et
+   aucune ne cliquait le bouton. Elles s'affichent au chargement, l'une apres
+   l'autre. */
+function BullesHero() {
+  return (
+    <div className="mt-1 w-full max-w-[330px] lg:hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="mr-9 rounded-2xl rounded-bl-md border border-black/5 bg-white px-3.5 py-2 text-left shadow-[0_14px_34px_-22px_rgba(19,35,29,.45)]"
+      >
+        <p className="text-[14px] leading-snug text-[#13231d]">
+          Bonjour, voici ce que j&apos;ai choisi sur votre boutique.
+        </p>
+        <p className="mt-1 text-right text-[10.5px] font-medium text-[#8c8679]">14:32</p>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 1.15, ease: [0.16, 1, 0.3, 1] }}
+        className="ml-9 mt-2 rounded-2xl rounded-br-md bg-[#d9fdd3] px-3.5 py-2 text-left"
+      >
+        <p className="text-[14px] leading-snug text-[#0b3b2e]">
+          Merci, c&apos;est noté. À bientôt !
+        </p>
+        <p className="mt-1 text-right text-[10.5px] font-medium text-[#007956]/70">14:32 ✓✓</p>
+      </motion.div>
+    </div>
+  );
+}
+
 export default function LandingRefonte() {
   return (
     <div className="min-h-screen bg-cream pb-24 text-[#13231d] sm:pb-0">
@@ -894,10 +929,10 @@ export default function LandingRefonte() {
         {/* Sur mobile, le texte occupe seul la premiere hauteur d'ecran : le header
             (65 px) et la barre basse (77 px) sont retires, et la carte commerçant
             passe entierement sous la ligne de flottaison. */}
-        <div className="flex min-h-[calc(100svh-174px)] flex-col justify-center gap-7 lg:block lg:min-h-0">
+        <div className="flex min-h-[calc(100svh-174px)] flex-col justify-center gap-4 lg:block lg:min-h-0">
           <div className="lg:contents">
             <Eyebrow>Commandes, rendez-vous, locations</Eyebrow>
-          <h1 className="mt-2.5 text-[33px] font-bold leading-[1.04] tracking-[-1.1px] sm:text-[46px] lg:text-[44px] lg:leading-[1.05]">
+          <h1 className="mt-2.5 text-[30px] font-bold leading-[1.04] tracking-[-1.1px] sm:text-[46px] lg:text-[44px] lg:leading-[1.05]">
             <motion.span
               className="block"
               initial={{ opacity: 0, y: 16 }}
@@ -922,7 +957,9 @@ export default function LandingRefonte() {
             arrive déjà rédigée sur votre WhatsApp.
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5">
+          {/* Sur mobile les trois « Fait » sont retires : la barre basse porte
+              deja « 1er mois offert · puis 39 €/mois », et la place va aux bulles. */}
+          <div className="mt-4 hidden flex-wrap gap-x-5 gap-y-1.5 sm:flex">
             <Fait>En ligne en 10 minutes</Fait>
             <Fait>0 % de commission</Fait>
             <Fait>
@@ -945,9 +982,10 @@ export default function LandingRefonte() {
               Voir la démo
             </Link>
           </div>
-          <p className="mt-3 text-[14.5px] font-medium text-[#3f3d37]">
+          <p className="mt-2 text-[14.5px] font-medium text-[#3f3d37]">
             Puis 39 €/mois. Trois commandes de 15 € dépassent le prix du mois.
           </p>
+          <BullesHero />
           </div>
         </div>
 
