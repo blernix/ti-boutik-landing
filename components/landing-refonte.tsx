@@ -97,21 +97,43 @@ const ESSENTIEL = [
   },
 ];
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Eyebrow({
+  children,
+  clair = false,
+}: {
+  children: React.ReactNode;
+  clair?: boolean;
+}) {
   return (
-    <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c8679]">
+    <p
+      className={`flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] ${
+        clair ? "text-emerald-100/75" : "text-[#8c8679]"
+      }`}
+    >
       <span aria-hidden="true" className="inline-block h-[2px] w-3.5 rounded-full bg-[#ffe586]" />
       {children}
     </p>
   );
 }
 
-function Fait({ children }: { children: React.ReactNode }) {
+function Fait({
+  children,
+  clair = false,
+}: {
+  children: React.ReactNode;
+  clair?: boolean;
+}) {
   return (
-    <span className="flex items-center gap-2 text-[14.5px] font-semibold text-[#13231d]">
+    <span
+      className={`flex items-center gap-2 text-[14.5px] font-semibold ${
+        clair ? "text-emerald-50" : "text-[#13231d]"
+      }`}
+    >
       <span
         aria-hidden="true"
-        className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#007956] text-white"
+        className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${
+          clair ? "bg-[#ffe586] text-[#0b3b2e]" : "bg-[#007956] text-white"
+        }`}
       >
         <Check className="h-3 w-3" strokeWidth={3} />
       </span>
@@ -922,16 +944,28 @@ function BullesHero() {
 export default function LandingRefonte() {
   return (
     <div className="min-h-screen bg-cream pb-24 text-[#13231d] sm:pb-0">
-      <SiteHeader clair />
+      <SiteHeader />
 
       {/* ============ HERO ============ */}
-      <section id="hero" className="mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-4 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-12 lg:pb-20 lg:pt-12">
+      <section
+        id="hero"
+        className="relative overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-amber-400/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 -left-10 h-72 w-72 rounded-full bg-teal-300/15 blur-3xl"
+        />
+        <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-4 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:gap-12 lg:pb-20 lg:pt-12">
         {/* Sur mobile, le texte occupe seul la premiere hauteur d'ecran : le header
             (65 px) et la barre basse (77 px) sont retires, et la carte commerçant
             passe entierement sous la ligne de flottaison. */}
         <div className="flex min-h-[calc(100svh-174px)] flex-col justify-center gap-4 lg:block lg:min-h-0">
           <div className="lg:contents">
-            <Eyebrow>Commandes, rendez-vous, locations</Eyebrow>
+            <Eyebrow clair>Commandes, rendez-vous, locations</Eyebrow>
           <h1 className="mt-2.5 text-[30px] font-bold leading-[1.04] tracking-[-1.1px] sm:text-[46px] lg:text-[44px] lg:leading-[1.05]">
             <motion.span
               className="block"
@@ -952,7 +986,7 @@ export default function LandingRefonte() {
           </h1>
           </div>
           <div className="lg:contents">
-          <p className="mt-0 max-w-[500px] text-[16px] leading-[1.5] text-[#6c6a61] lg:mt-5 lg:text-[18.5px]">
+          <p className="mt-0 max-w-[500px] text-[16px] leading-[1.5] text-emerald-50/85 lg:mt-5 lg:text-[18.5px]">
             Vos articles, vos prix, vos horaires. Le client choisit, et la demande
             arrive déjà rédigée sur votre WhatsApp.
           </p>
@@ -960,9 +994,9 @@ export default function LandingRefonte() {
           {/* Sur mobile les trois « Fait » sont retires : la barre basse porte
               deja « 1er mois offert · puis 39 €/mois », et la place va aux bulles. */}
           <div className="mt-4 hidden flex-wrap gap-x-5 gap-y-1.5 sm:flex">
-            <Fait>En ligne en 10 minutes</Fait>
-            <Fait>0 % de commission</Fait>
-            <Fait>
+            <Fait clair>En ligne en 10 minutes</Fait>
+            <Fait clair>0 % de commission</Fait>
+            <Fait clair>
               1<sup className="text-[.6em]">er</sup> mois offert, sans carte
             </Fait>
           </div>
@@ -971,18 +1005,18 @@ export default function LandingRefonte() {
           <div className="mt-0 flex flex-wrap items-center gap-4 lg:mt-5">
             <a
               href={LIEN_CREER}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#0b3b2e] px-6 py-3.5 text-[15px] font-bold text-white transition hover:bg-[#0d4a3a]"
+              className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-[15px] font-bold text-[#0b3b2e] transition hover:bg-emerald-50"
             >
               Créer ma boutique <ArrowRight className="h-4 w-4" />
             </a>
             <Link
               href="/demo"
-              className="inline-flex min-h-[44px] items-center px-1 text-[15px] font-bold text-[#13231d] underline decoration-black/35 underline-offset-[5px] transition hover:decoration-black"
+              className="inline-flex min-h-[44px] items-center px-1 text-[15px] font-bold text-white underline decoration-white/40 underline-offset-[5px] transition hover:decoration-white"
             >
               Voir la démo
             </Link>
           </div>
-          <p className="mt-2 text-[14.5px] font-medium text-[#3f3d37]">
+          <p className="mt-2 text-[14.5px] font-medium text-emerald-50/85">
             Puis 39 €/mois. Trois commandes de 15 € dépassent le prix du mois.
           </p>
           <BullesHero />
@@ -1067,6 +1101,7 @@ export default function LandingRefonte() {
               </motion.div>
             </div>
           </div>
+        </div>
         </div>
       </section>
 
