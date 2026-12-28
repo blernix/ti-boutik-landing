@@ -71,7 +71,7 @@ export default function MurHabillages({
   background = "#F4EFE5",
   ink = "#13231D",
   accent = "#FFE586",
-  drift = 2.2,
+  drift = 5.5,
   hauteur = "clamp(260px, min(78vw, 46vh), 480px)",
   className = "",
 }: {
@@ -126,7 +126,7 @@ export default function MurHabillages({
       if (!drag) {
         if (!reduced) spin += ((drift * Math.PI) / 180) * dt;
         spin += vel * dt;
-        vel *= Math.pow(0.04, dt);
+        vel *= Math.pow(0.12, dt);
       }
       const cardH = H;
       const R = Math.max(W * 0.62, 420);
@@ -200,7 +200,7 @@ export default function MurHabillages({
       if (Math.abs(dx) > 3) aGlisse.current = true;
       const R = Math.max(W * 0.62, 420);
       spin += dx / R;
-      vel = (dx / R) * 60;
+      vel = (dx / R) * 100;
     };
     const up = () => {
       drag = false;
