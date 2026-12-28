@@ -1053,14 +1053,14 @@ export function MobileBar() {
       <div className="flex items-center gap-2">
         <Link
           href="/demo"
-          className="sautille flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#f0c24a] px-3 py-2.5 text-[13.5px] font-extrabold text-[#241a0c] shadow-[0_1px_0_rgba(0,0,0,.12)]"
+          className="sautille flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#ffe586] px-3 py-2.5 text-[13.5px] font-extrabold text-[#13231d] shadow-[0_1px_0_rgba(0,0,0,.12)]"
         >
           <Play className="h-4 w-4" />
           Voir la démo
         </Link>
         <a
           href={LIEN_CREER}
-          className="flex flex-1 flex-col items-center justify-center rounded-xl bg-emerald-800 px-3 py-1.5 text-[13.5px] font-bold leading-tight text-white"
+          className="flex flex-1 flex-col items-center justify-center rounded-xl bg-[#0b3b2e] px-3 py-1.5 text-[13.5px] font-bold leading-tight text-white"
         >
           Créer ma boutique
           <span className="text-[11px] font-semibold text-white/75">1<sup>er</sup> mois offert · puis 39 €/mois</span>
