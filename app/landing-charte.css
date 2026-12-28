@@ -73,15 +73,11 @@
 .lc .fam-c p{font-size:14.5px;color:var(--gris);margin:12px 0 0;line-height:1.5}
 .lc .lnk{margin-top:auto;padding-top:20px;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(19,35,29,.28)}
 /* habillages */
-.lc .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
-.lc .tile{display:flex;flex-direction:column;justify-content:space-between;height:132px;padding:14px 16px;border-radius:var(--r-carte);border:1px solid var(--filet);background:#fff}
-.lc .tile .n{font-family:var(--font-geist-mono),monospace;font-size:10.5px;color:var(--gris-clair)}
-.lc .tile .m{font-size:19px;font-weight:600;letter-spacing:-.4px}
-.lc .tile.s{background:var(--sable)}
-.lc .tile.b{background:var(--bouteille);color:var(--creme);border-color:transparent}
-.lc .tile.b .n{color:#8fae9f}
-.lc .tile.j{background:var(--soleil);border-color:transparent}
-.lc .tile.i .m{font-family:var(--font-instrument),Georgia,serif;font-style:italic;font-weight:400;font-size:24px}
+.lc .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.lc .tile{display:flex;flex-direction:column;border-radius:var(--r-carte);border:1px solid var(--filet);background:#fff;overflow:hidden;transition:box-shadow .15s, transform .15s}
+.lc .tile:hover{box-shadow:0 14px 28px -20px rgba(11,59,46,.45);transform:translateY(-1px)}
+.lc .tile img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;background:var(--sable)}
+.lc .tile .m{padding:10px 13px;font-size:14px;font-weight:600;letter-spacing:-.2px}
 .lc .tile-pied{display:flex;align-items:center;justify-content:space-between;margin-top:22px;font-size:13.5px;color:var(--gris)}
 /* parcours */
 .lc .parc{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;margin-top:40px}
@@ -163,11 +159,8 @@
 .lc .g3{grid-template-columns:1fr;gap:14px;margin-top:28px}
 .lc .fam-c{min-height:0;padding:20px}
 .lc .fam-c h3{font-size:21px}
-.lc .tiles{grid-template-columns:repeat(3,1fr);gap:9px;margin-top:26px}
-.lc .tile{height:96px;padding:10px 11px;border-radius:12px}
-.lc .tile .m{font-size:14.5px}
-.lc .tile .n{font-size:9px}
-.lc .tile.i .m{font-size:18px}
+.lc .tiles{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
+.lc .tile .m{font-size:13px;padding:9px 11px}
 .lc .tile-pied{margin-top:16px;font-size:12.5px;flex-direction:column;align-items:flex-start;gap:6px}
 .lc .parc{grid-template-columns:1fr;gap:30px;margin-top:26px}
 .lc .steps li{grid-template-columns:32px 1fr;gap:10px;padding:13px 0}

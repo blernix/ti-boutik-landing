@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import { FAQ, INCLUS, MobileBar } from "@/components/landing-app";
@@ -115,8 +116,6 @@ const PILOTER: [string, string][] = [
     "10 €/mois ou 90 €/an (trois mois offerts à l’année), offert deux mois avec l’abonnement annuel. Il modifie votre boutique à votre place ; il ne répond pas à vos clients. Il s’appuie sur une IA externe (DeepSeek) : les consignes que vous écrivez lui sont transmises.",
   ],
 ];
-
-const TEINTES = ["", "s", "b", "j", "i"];
 
 /** Un écran de l'espace commerçant dans un cadre de téléphone (iframe non cliquable). */
 function Ecran({
@@ -279,14 +278,20 @@ export default function LandingCharte() {
             </p>
           </div>
           <div className="tiles">
-            {MODELES.map(([nom, peau], i) => (
+            {MODELES.map(([nom, peau]) => (
               <a
-                className={`tile ${TEINTES[i % TEINTES.length]}`}
+                className="tile"
                 href={exemple(peau)}
                 key={peau}
                 title={`Boutique d’exemple — ${nom}`}
               >
-                <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                <Image
+                  src={`/apercus/mini/${peau}.jpg`}
+                  alt=""
+                  width={480}
+                  height={300}
+                  loading="lazy"
+                />
                 <span className="m">{nom}</span>
               </a>
             ))}
