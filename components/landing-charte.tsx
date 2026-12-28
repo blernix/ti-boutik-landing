@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import MurHabillages from "@/components/mur-habillages";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import { FAQ, INCLUS, MobileBar } from "@/components/landing-app";
@@ -277,27 +277,20 @@ export default function LandingCharte() {
               restent.
             </p>
           </div>
-          <div className="tiles">
-            {MODELES.map(([nom, peau]) => (
-              <a
-                className="tile"
-                href={exemple(peau)}
-                key={peau}
-                title={`Boutique d’exemple — ${nom}`}
-              >
-                <Image
-                  src={`/apercus/mini/${peau}.jpg`}
-                  alt=""
-                  width={480}
-                  height={300}
-                  loading="lazy"
-                />
-                <span className="m">{nom}</span>
-              </a>
-            ))}
-          </div>
+          <MurHabillages
+            habillages={MODELES.map(([nom, peau]) => ({
+              src: `/apercus/mini/${peau}.jpg`,
+              w: 480,
+              h: 300,
+              nom,
+              href: exemple(peau),
+            }))}
+          />
           <div className="tile-pied">
-            <span>Quinze modèles. Chaque carte ouvre une boutique d’exemple.</span>
+            <span>
+              Quinze modèles. Faites tourner le mur : chaque carte ouvre une
+              boutique d’exemple.
+            </span>
             <Link className="lk" href="/modeles">
               Voir les modèles ↗
             </Link>
