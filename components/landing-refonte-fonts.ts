@@ -25,4 +25,5 @@ export const instrument = Instrument_Serif({
   style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
+  variable: "--font-instrument",
 });

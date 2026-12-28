@@ -1,0 +1,105 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=390, initial-scale=1"><title>ti-boutik — carnet</title><link rel="stylesheet" href="kit.css"><style>html,body{margin:0;background:#FDF9F2}</style></head><body><div class="frame m">
+  <style>
+    .btn.sec{margin-top:0}
+    .rdv{display:inline-block;background:#E8F2EC;color:var(--bouteille);border-radius:999px;padding:1px 6px;font-size:10px;font-weight:700}
+    .mc{border-right:1px solid var(--filet);padding:8px 1px 10px;text-align:center}
+    .mc:last-child{border-right:0}
+    .mc.off{background:var(--sable)}
+    .md{font-size:13.5px;font-weight:700;margin:3px 0 4px;line-height:1}
+    .seg .on,.seg .it{padding:5px 10px;font-size:12px}
+  </style>
+  <div class="m-top">
+    <div class="brand"><i>ti</i> Nadège Coiffure</div>
+    <span class="pill" style="padding:5px 10px;font-size:11px"><span class="dot ok"></span> Ouvert · jusqu'à 18 h</span>
+  </div>
+
+  <div class="m-body">
+    <span class="eyebrow">Carnet · Semaine</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px">
+      <h1>La semaine</h1>
+      <span class="seg"><span class="on">Semaine</span><span class="it">Mois</span></span>
+    </div>
+
+    <div class="card" style="display:grid;grid-template-columns:repeat(7,1fr);margin-top:12px">
+      <div class="mc off">
+        <div class="tiny" style="font-size:9.5px">Lun</div>
+        <div class="md" style="color:var(--gris-clair)">29</div>
+        <span class="tiny" style="font-size:10px">—</span>
+      </div>
+      <div class="mc">
+        <div class="tiny" style="font-size:9.5px;color:var(--bouteille);font-weight:700">Mar</div>
+        <div style="width:24px;height:24px;border-radius:999px;background:var(--bouteille);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;margin:2px auto 4px">30</div>
+        <span class="rdv">4 rdv</span>
+      </div>
+      <div class="mc">
+        <div class="tiny" style="font-size:9.5px">Mer</div>
+        <div class="md">31</div>
+        <span class="rdv">3 rdv</span>
+      </div>
+      <div class="mc off">
+        <div class="tiny" style="font-size:9.5px">Jeu</div>
+        <div class="md" style="color:var(--gris-clair)">1</div>
+        <span class="tiny" style="font-size:10px">—</span>
+      </div>
+      <div class="mc">
+        <div class="tiny" style="font-size:9.5px">Ven</div>
+        <div class="md">2</div>
+        <span class="rdv">2 rdv</span>
+      </div>
+      <div class="mc">
+        <div class="tiny" style="font-size:9.5px">Sam</div>
+        <div class="md">3</div>
+        <span class="rdv">5 rdv</span>
+      </div>
+      <div class="mc off">
+        <div class="tiny" style="font-size:9.5px">Dim</div>
+        <div class="md" style="color:var(--gris-clair)">4</div>
+        <span class="tiny" style="font-size:10px">—</span>
+      </div>
+    </div>
+
+    <div class="sec-h" style="margin:14px 0 6px"><h2>Aujourd'hui, mardi 30</h2><span class="tiny">4 rendez-vous</span></div>
+    <div class="card">
+      <div class="row" style="padding:10px 14px">
+        <b style="font-size:13.5px">09:30 · Coupe femme</b>
+        <span class="tiny">Lise B. · 45 min</span>
+      </div>
+      <div class="row" style="padding:10px 14px">
+        <b style="font-size:13.5px">11:00 · Brushing</b>
+        <span class="tiny">Ketty R. · 30 min</span>
+      </div>
+      <div class="row" style="padding:10px 14px">
+        <b style="font-size:13.5px">14:00 · Tresses</b>
+        <span class="tiny">Aïcha M. · 2 h</span>
+      </div>
+      <div class="row" style="padding:10px 14px">
+        <b style="font-size:13.5px">16:30 · Coupe homme</b>
+        <span class="tiny">Yannick P. · 30 min</span>
+      </div>
+    </div>
+
+    <div class="sec-h" style="margin:14px 0 6px"><h2>Demandes à confirmer</h2><span class="tiny">2</span></div>
+    <div class="card" style="padding:11px 14px">
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <div><b style="font-size:13.5px">Olivier R.</b><div class="tiny">Coupe homme, barbe · mardi 5, 09:00</div></div>
+        <span class="tag conf">À confirmer</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:9px"><span class="btn primary sm" style="flex:1">Confirmer</span><span class="btn sec sm">Refuser</span></div>
+    </div>
+    <div class="card" style="padding:11px 14px;margin-top:8px">
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <div><b style="font-size:13.5px">Mélissa G.</b><div class="tiny">Tresses · mercredi 6, 10:30</div></div>
+        <span class="tag conf">À confirmer</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:9px"><span class="btn sec sm" style="flex:1">Confirmer</span><span class="btn ghost sm">Refuser</span></div>
+    </div>
+  </div>
+
+  <nav class="tabbar">
+    <span><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Accueil</span>
+    <span class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Carnet</span>
+    <span><svg viewBox="0 0 24 24"><path d="M5 4h14l1 16H4z"/><path d="M9 9a3 3 0 0 0 6 0"/></svg>Ma boutique</span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Paiements</span>
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Compte</span>
+  </nav>
+</div></body></html>

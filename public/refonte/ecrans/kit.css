@@ -1,0 +1,160 @@
+/* ti-boutik — kit de maquettes (charte v1.0, décembre 2026)
+   À charger dans chaque écran : <link rel="stylesheet" href="kit.css">
+   Un écran = <div class="frame d"> (1440×900) ou <div class="frame m"> (390×844)
+   Aucune valeur hors des jetons ci-dessous. */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root{
+  --bouteille:#0B3B2E;
+  --ti:#007956;
+  --creme:#FDF9F2;
+  --soleil:#FFE586;
+  --encre:#13231D;
+  --blanc:#FFFFFF;
+  --sable:#F4EFE5;
+  --filet:rgba(19,35,29,.10);
+  --filet-fort:rgba(19,35,29,.18);
+  --gris:#6C6A61;
+  --gris-clair:#8C8679;
+  --succes:#1A7F5A;
+  --alerte:#9A3412;
+  --erreur:#B42318;
+  --r-champ:10px;
+  --r-carte:16px;
+  --r-feuille:22px;
+  --ombre:0 24px 48px -32px rgba(11,59,46,.38);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--encre);background:var(--creme);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ---------- cadre ---------- */
+.frame{position:relative;overflow:hidden;background:var(--creme);color:var(--encre);font-size:14px;line-height:1.45}
+.frame.d{width:1440px;height:900px}
+.frame.m{width:390px;height:844px}
+
+/* ---------- coque bureau ---------- */
+.app{display:grid;grid-template-columns:232px 1fr;height:100%}
+.rail{display:flex;flex-direction:column;gap:22px;padding:24px 16px 20px;border-right:1px solid var(--filet);background:var(--creme)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px;font-weight:700;font-size:17px;letter-spacing:-.2px}
+.brand i{width:32px;height:32px;border-radius:10px;background:var(--ti);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:11px;color:#4a4842;font-size:14px}
+.nav a.on{background:#fff;color:var(--encre);font-weight:600;box-shadow:0 0 0 1px var(--filet)}
+.nav a .n{background:var(--bouteille);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;font-weight:700}
+.nav a .n.soft{background:var(--sable);color:var(--gris);}
+.rail-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:0 10px;font-size:12.5px;color:var(--gris)}
+.rail-foot .who{display:flex;align-items:center;gap:8px;color:var(--encre);font-weight:600}
+.dot{width:7px;height:7px;border-radius:999px;background:#b3aea3;display:inline-block}
+.dot.ok{background:#1a8f5a}
+.dot.warn{background:#b57820}
+
+.main{padding:28px 44px 40px;overflow:hidden}
+.main.narrow{max-width:980px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:34px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.top .right{display:flex;align-items:center;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--filet);border-radius:999px;padding:6px 12px;font-size:12.5px;color:#4a4842;background:#fff}
+.link{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(19,35,29,.3)}
+
+h1,h2,h3{letter-spacing:-.02em;margin:0}
+.h-page{font-size:30px;font-weight:700;line-height:1.04;letter-spacing:-1.1px;margin:14px 0 6px}
+.h-page em,.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.2px}
+.lead{font-size:15px;line-height:1.5;color:var(--gris);margin:0;max-width:58ch}
+.sec{margin-top:22px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.sec-h h2{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris-clair)}
+
+/* ---------- surfaces ---------- */
+.card{background:#fff;border:1px solid var(--filet);border-radius:var(--r-carte);overflow:hidden}
+.card.pad{padding:20px}
+.card.flat{background:transparent;border:0}
+.hair{border-top:1px solid var(--filet)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-top:1px solid var(--filet)}
+.row:first-child{border-top:0}
+.row .who b{display:block;font-weight:600;font-size:14.5px}
+.row .sub{display:block;font-size:12.5px;color:var(--gris);margin-top:2px}
+.row .right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.row .amt{font-weight:600;font-variant-numeric:tabular-nums}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:18px 22px;border-right:1px solid var(--filet)}
+.stat:last-child{border-right:0}
+.stat .k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris-clair)}
+.stat b{display:block;font-size:36px;font-weight:700;letter-spacing:-1.4px;line-height:1;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.stat .s{font-size:12.5px;color:var(--gris)}
+
+/* ---------- boutons / pastilles ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid transparent;background:transparent;white-space:nowrap}
+.btn.primary{background:var(--bouteille);color:#fff}
+.btn.sec{background:#fff;border-color:rgba(19,35,29,.16);color:var(--encre)}
+.btn.ghost{color:var(--encre);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(19,35,29,.3);padding:0 6px;min-height:36px}
+.btn.danger{background:#fff;border-color:rgba(180,35,24,.32);color:var(--erreur)}
+.btn.sm{min-height:36px;padding:0 13px;font-size:12.5px}
+.btn.full{width:100%}
+.btn[disabled],.btn.dis{background:var(--sable);color:#A39D90;border-color:transparent}
+
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.tag:before{content:"";width:5px;height:5px;border-radius:999px;background:currentColor}
+.tag.conf{background:var(--soleil);color:var(--encre)}
+.tag.prep{background:#E8F2EC;color:var(--bouteille)}
+.tag.pret{background:var(--succes);color:#fff}
+.tag.ret{background:#F1EFE9;color:var(--gris)}
+.tag.ref{background:rgba(180,35,24,.10);color:var(--erreur)}
+.tag.verif{background:rgba(234,88,12,.12);color:var(--alerte)}
+.tag.neutre{background:var(--sable);color:var(--gris)}
+
+/* ---------- champs ---------- */
+.field label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gris-clair);margin-bottom:6px}
+.input{border:1px solid var(--filet-fort);border-radius:var(--r-champ);background:#fff;padding:11px 14px;font-size:14px;color:var(--encre)}
+.input.focus{border-color:var(--ti);box-shadow:0 0 0 3px rgba(0,121,86,.16)}
+.switch{width:42px;height:24px;border-radius:999px;background:var(--ti);position:relative;flex:0 0 auto}
+.switch:after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:999px;background:#fff}
+.switch.off{background:#d7d1c5}
+.switch.off:after{left:3px;right:auto}
+
+/* ---------- onglets / filtres ---------- */
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg .on{background:var(--bouteille);color:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600}
+.seg .it{border:1px solid var(--filet);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--gris);background:#fff}
+
+/* ---------- coque mobile ---------- */
+.m-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px}
+.m-top .brand{padding:0;font-size:15px}
+.m-top .brand i{width:28px;height:28px;border-radius:9px;font-size:11px}
+.m-body{padding:6px 16px 90px}
+.m-body.tight{padding-bottom:70px}
+.m-body h1{font-size:26px;letter-spacing:-.8px;line-height:1.05;font-weight:700}
+.tabbar{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(253,249,242,.96);border-top:1px solid var(--filet);padding:7px 4px 10px}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--gris-clair)}
+.tabbar span.on{color:var(--ti);font-weight:700}
+.tabbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- feuille / toast / fond ---------- */
+.backdrop{position:absolute;inset:0;background:rgba(11,30,24,.44)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px 20px;box-shadow:0 -20px 40px -24px rgba(11,59,46,.5)}
+.sheet .grip{width:36px;height:4px;border-radius:999px;background:var(--filet-fort);margin:0 auto 14px}
+.sheet h3{font-size:17px;font-weight:700}
+.sheet .sub{font-size:13px;color:var(--gris);margin-top:3px}
+.sheet .acts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:var(--bouteille);color:var(--creme);border-radius:12px;padding:11px 14px;font-size:13px;box-shadow:var(--ombre)}
+.toast.desk{left:auto;right:32px;bottom:32px;width:320px}
+
+/* ---------- divers ---------- */
+.muted{color:var(--gris)}
+.tiny{font-size:11.5px;color:var(--gris-clair)}
+.mono{font-family:"Geist Mono",monospace}
+.empty{border:1px dashed var(--filet-fort);border-radius:var(--r-carte);padding:22px;text-align:center}
+.empty b{display:block;font-size:14.5px}
+.empty p{margin:4px 0 0;font-size:12.5px;color:var(--gris)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.avatar{width:34px;height:34px;border-radius:999px;background:var(--sable);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--gris)}
+.alert{border:1px solid rgba(180,35,24,.28);background:rgba(180,35,24,.06);border-radius:var(--r-carte);padding:13px 16px;font-size:13px;color:var(--erreur)}
+
+/* .sec (marge de section) ne doit pas s'appliquer aux boutons secondaires */
+.btn.sec{margin-top:0}
